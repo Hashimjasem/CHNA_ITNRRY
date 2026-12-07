@@ -85,12 +85,20 @@
 19:30 | Return to Shenzhen via Luohu port | Hong Kong → Shenzhen | Port closes 24:00. | 罗湖口岸 #hk
 
 
-== 2026-12-11 | Fri 11 Dec · Hong Kong #2 (Disney) | shenzhen
+== 2026-12-11 | Fri 11 Dec · Lantau: Ngong Ping + Disney | shenzhen
 07:00 | HSR: Futian → West Kowloon | Shenzhen → Hong Kong | ~14 min, ¥68. Book ahead — peak trains sell out. | 福田站 #hk
 
-08:30 | To Disneyland | West Kowloon → Disneyland | ~40 min from West Kowloon. | gm:Hong Kong Disneyland #hk
+09:00 | To Tung Chung | West Kowloon → Tung Chung | ~30 min. Buy Ngong Ping 360 tickets online first — the cable-car queue is the time sink. | gm:Tung Chung Station #hk
 
-10:00 | Hong Kong Disneyland | Lantau | ~10:00–20:30. Weekday = cheaper tier (from HK$669) and quieter than a weekend. | gm:Hong Kong Disneyland #hk
+10:00 | Ngong Ping 360 cable car — up | Tung Chung Terminal | 5.7 km, ~25 min over the bay and mountains. Opens 10:00 on weekdays. ~HK$295 return (standard) / HK$365 (crystal, glass floor). | gm:Ngong Ping 360 Tung Chung #hk
+
+10:30 | Tian Tan Buddha + Po Lin Monastery | Ngong Ping plateau | 268 steps up to the Big Buddha; monastery halls free. Vegetarian lunch at the monastery. | gm:Tian Tan Buddha #hk
+
+13:00 | Cable car — back down | Ngong Ping → Tung Chung | ~25 min. Afternoon queue is usually shorter. | gm:Ngong Ping 360 #hk
+
+13:45 | To Disneyland | Tung Chung → Disneyland | ~20 min. | gm:Hong Kong Disneyland #hk
+
+14:15 | Hong Kong Disneyland | Lantau | Arrive early afternoon — half day + evening. Park runs ~10:00–20:30. | gm:Hong Kong Disneyland #hk
 
 21:00 | Return — HSR to Futian | Hong Kong → Shenzhen | Last HSR ~23:30. | gm:West Kowloon Station #hk
 

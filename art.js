@@ -54,5 +54,18 @@ const ART = {
   landmark: `<svg viewBox="0 0 120 90" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
     <path d="M18 76V52h14v24M40 76V32h16v44M64 76V44h14v32M86 76V58h14v18"/>
     <path d="M14 76h92"/>
-    <path d="M48 24v-8"/></svg>`
+    <path d="M48 24v-8"/></svg>`,
+
+  cablecar: `<svg viewBox="0 0 120 90" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M8 16l104-8"/>
+    <path d="M44 15l6 12M76 12l-6 12"/>
+    <rect x="34" y="30" width="52" height="34" rx="8"/>
+    <path d="M46 42h10M64 42h10"/>
+    <path d="M52 64v12M68 64v12"/></svg>`,
+
+  buddha: `<svg viewBox="0 0 120 90" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="60" cy="26" r="11"/>
+    <path d="M60 37v20M44 46h32M46 66l14-9 14 9"/>
+    <path d="M30 78h60"/>
+    <path d="M60 15v-6M52 12a11 11 0 0116 0"/></svg>`
 };

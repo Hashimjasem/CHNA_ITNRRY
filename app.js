@@ -50,6 +50,8 @@ const dayBlock = date =>
 function kindOf(it){
   const t=(it.title||"").toLowerCase(), tags=it.tags||[];
   if(/disney/.test(t)) return "disney";
+  if(/ngong ping|cable car/.test(t)) return "cablecar";
+  if(/buddha|monastery/.test(t)) return "buddha";
   if(/flight|airport/.test(t)) return "flight";
   if(/check in|check out|hotel/.test(t)) return "hotel";
   if(/didi|taxi|port\b/.test(t)) return "taxi";
