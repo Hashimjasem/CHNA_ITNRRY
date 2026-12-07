@@ -11,79 +11,137 @@
 #   Times are local (China, UTC+8).
 #   Days are grouped by LOCATION so you stay in one area per day.
 #   Travel is by Didi/taxi — no metro directions.
+#   Formatting: one blank line between stops, two between days.
 # ============================================================
+
 
 == 2026-12-07 | Mon 7 Dec · Luohu (arrive) | shenzhen
 14:00 | Check out — Guangzhou hotel | Guangzhou | Head to a mainline station (Guangzhou East / Guangzhou Station).
+
 14:30 | Train to Shenzhen (Luohu) | Guangzhou → Shenzhen | Intercity, ¥72, ~57–87 min. Passport is your ticket; use the staffed gate lane. | 深圳站 #train
+
 16:15 | Arrive Shenzhen — Didi to hotel | Shenzhen Station (Luohu) → Sungang | ~5 km, 10–15 min. Follow signs to the ride-hailing pickup zone. | 深圳站
+
 17:00 | Check in — drop bags | Zhongmin Shidai Plaza A, Sungang East Rd, Luohu | Drop bags and freshen up before dinner. | 中民时代广场
+
 18:30 | Dinner — Shenzhen Muslim Hotel Restaurant | Wenjin Rd, Luohu | Halal. ~¥150–260 for two. | 穆斯林宾馆清真餐厅 #halal
+
 20:00 | Dongmen pedestrian street (stroll) | Dongmen, Luohu | 1.3 km from hotel — walkable. | 东门步行街
+
 
 == 2026-12-08 | Tue 8 Dec · Futian | shenzhen
 09:30 | Huaqiangbei electronics market | Futian | GPU repair drop-off here — expect ¥150–700, done same/next day. | 华强北
+
 11:00 | Retro cameras & CCDs — Modern Windows | 华强北路1080号 | Second-hand film cameras, CCD compacts, retro digital. The vintage pick of Huaqiangbei. | 现代之窗数码广场 #vintage
+
 12:30 | Lunch — halal (Futian) | Meilin / Huaqiangbei cluster |  | 上梅林 #halal
+
 14:00 | One Avenue mall | Futian |  | 卓悦中心
+
 16:00 | Book City (bookstore) | Futian | Shenzhen Book City Central — the big one. | 深圳书城中心城
+
 17:30 | Lianhuashan Park / Ping An Free Sky | Futian | Sunset skyline. Free park; Free Sky 116F is ticketed. | 莲花山公园
+
 19:00 | Dinner — halal (Futian) | Meilin |  | 上梅林 #halal
+
 20:00 | Vintage clothing — Meilin Sculpture Garden | 梅林中康路8号 | Genuine 古着 + vinyl cluster, 13:00–22:00 (closed Mon). Same area as dinner — zero extra travel. | 雕塑家园 #vintage
+
 
 == 2026-12-09 | Wed 9 Dec · Nanshan | shenzhen
 09:30 | Window of the World | Nanshan / OCT | Theme park of world landmarks. Splendid China next door — doing both is too much. | 世界之窗
+
 12:30 | Lunch | OCT area |  | 世界之窗
+
 14:00 | Nantou Ancient City | Nanshan | Restored old town — plus a 中古 / vintage-shop cluster in the lanes. | 南头古城 #vintage
+
 16:00 | Old Paradise bookstore, OCT Loft | 华侨城创意园北区A5栋 | Second-hand books, tapes and vinyl in the art district. | 旧天堂书店 #vintage
+
 17:00 | Shenzhen Talent Park | Shenzhen Bay, Nanshan | Waterfront, skyline views. Free. | 人才公园
+
 18:30 | MixC World | Nanshan | Mall + dining + the Bay area. | 万象天地
+
 19:30 | Dinner — 1001 Western Region @ OCT Harbour | OCT Harbour, Nanshan | Halal Uyghur; waterfront. | 欢乐海岸 #halal
+
 
 == 2026-12-10 | Thu 10 Dec · Hong Kong #1 (antiques) | shenzhen
 06:45 | Didi to Luohu port | Luohu, Shenzhen | Port open 06:30–24:00. | 罗湖口岸 #hk
+
 07:00 | Cross into Hong Kong (Lo Wu) | Shenzhen → Hong Kong | ~45–55 min, HK$52.20. Passport only — no visa needed. | gm:Lo Wu Control Point #hk
+
 08:30 | Tsim Sha Tsui | Kowloon | Harbourfront, museums. | gm:Tsim Sha Tsui #hk
+
 09:30 | Star Ferry → Central | TST Pier | The classic crossing; the cheapest harbour cruise there is. | gm:Star Ferry Tsim Sha Tsui #hk
+
 10:00 | Central | Hong Kong Island | Mid-Levels escalator, IFC, harbour views. | gm:Central Hong Kong #hk
+
 11:00 | Antiques — Hollywood Road + Cat Street | Sheung Wan / Central | THE antique row: 荷李活道 + 摩罗上街 (Cat Street). Curios, jade, old cameras, Mao-era goods. Shops ~11:00–18:00, many shut Sunday. | gm:Hollywood Road Sheung Wan #hk #vintage
+
 13:00 | Lunch | Sheung Wan |  | gm:Sheung Wan #hk
+
 14:30 | Mong Kok — vintage + shopping | Kowloon | 古着 boutiques (Fa Yuen St + upstairs shops) plus the Ladies' Market. | gm:Mong Kok #hk #vintage
+
 18:00 | Dinner | Kowloon | Judged on ingredients — halal options in TST / Kowloon. | gm:Mong Kok #hk
+
 19:30 | Return to Shenzhen via Luohu port | Hong Kong → Shenzhen | Port closes 24:00. | 罗湖口岸 #hk
+
 
 == 2026-12-11 | Fri 11 Dec · Hong Kong #2 (Disney) | shenzhen
 07:00 | HSR: Futian → West Kowloon | Shenzhen → Hong Kong | ~14 min, ¥68. Book ahead — peak trains sell out. | 福田站 #hk
+
 08:30 | To Disneyland | West Kowloon → Disneyland | ~40 min from West Kowloon. | gm:Hong Kong Disneyland #hk
+
 10:00 | Hong Kong Disneyland | Lantau | ~10:00–20:30. Weekday = cheaper tier (from HK$669) and quieter than a weekend. | gm:Hong Kong Disneyland #hk
+
 21:00 | Return — HSR to Futian | Hong Kong → Shenzhen | Last HSR ~23:30. | gm:West Kowloon Station #hk
+
 
 == 2026-12-12 | Sat 12 Dec · TBC: Gankeng or Yunhai | shenzhen
 09:30 | TBC — Gankeng Hakka Townlet  OR  Yunhai Angel Bay | Gankeng (Longgang) or Yunhai (Dapeng) | Decide: restored Hakka village (half-day, closer) vs new coastal resort + cliffside capsule train (full day, ~2 h each way). | 甘坑客家小镇 #tbc
 
+
 == 2026-12-13 | Sun 13 Dec · Luohu → Guangzhou | guangzhou
 09:00 | Antique flea — Shenzhen Antiques City | 罗湖区新秀路168号 | The city's only real antique market; weekend flea at the south gate (~10:00–17:00). Ceramics, jade, coins, calligraphy. | 深圳古玩城 #vintage @shenzhen
+
 11:00 | Dongmen — last shopping | Dongmen, Luohu |  | 东门步行街@shenzhen
+
 12:00 | Halal lunch near hotel | Luohu |  | 穆斯林宾馆清真餐厅@shenzhen #halal
+
 13:55 | Check out — Shenzhen hotel | Sungang, Luohu
+
 14:20 | Didi to Futian station | Luohu → Futian | ~20 min. | 福田站@shenzhen
+
 14:45 | G-train → Guangzhou South | Shenzhen → Guangzhou | ~35 min. Confirm your train leaves from Futian. | 广州南站
+
 15:30 | Arrive Guangzhou South | Panyu, Guangzhou |  | 广州南站
+
 16:00 | TBC — Baomo Garden + Shawan Ancient Town | Shawan, Panyu | ~25 min from Guangzhou South. Deciding whether to fit this here. | 沙湾古镇 #tbc
+
 17:30 | Check in — hotel near Yongqing Fang | Liwan, Guangzhou |  | 永庆坊
+
 18:30 | Yongqing Fang | Liwan | Restored old-quarter lanes. | 永庆坊
+
 19:30 | Lizhiwan Canal — lights + dinner | Liwan |  | 荔枝湾
+
 
 == 2026-12-14 | Mon 14 Dec · Guangzhou (business + vintage) | guangzhou
 08:30 | Didi to Zhongda fabric market | Liwan → Haizhu | ~25 min. | 广州中大门
+
 09:00 | Fabric supplier tour | Zhongda market, 82 Xingang West Rd, 5F | Men's suiting fabric zone, 5th floor (whole floor). | 广州中大门
+
 10:40 | To the agent | Zhongda → Kecun | ~10 min by Didi. | 客村
+
 11:00 | Agent meeting | Caizhi Mansion, 448 Guangzhou Ave South, Haizhu | Arrive ~10:50. | 财智大厦
+
 12:30 | Lunch | Haizhu |  | 客村
+
 14:00 | Hualin Jade Street | 荔湾华林新街 / 西来正街 | Guangzhou's real jade & curio hub — Grade-A jade down to rough. | 华林玉器街 #vintage
+
 16:00 | Dongshankou vintage cluster | 庙前西街 / 恤孤院路 | The city's 古着 / 中古 boutique quarter — vintage clothing + independent design. | 东山口古着群 #vintage
+
 19:00 | Canton Tower light show — final evening | Haizhu / Liwan | Last usable evening before the flight. | 广州塔
+
 
 == 2026-12-15 | Tue 15 Dec · Fly home | guangzhou
 06:15 | Leave hotel → Baiyun Airport | Liwan → Guangzhou Baiyun (CAN) | ~50–70 min. Leave 2 h+ before an international flight. | 广州白云国际机场
+
 10:15 | Flight home to Perth | Guangzhou Baiyun (CAN)
