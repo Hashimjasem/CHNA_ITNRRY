@@ -210,8 +210,12 @@ body.tab-now.preview main{ overflow-y:auto; padding-bottom:22px; }
   background-color:rgba(255,255,255,.22); background-size:cover; background-position:center;
   display:flex; align-items:center; justify-content:center; overflow:hidden;
 }
-.nc-img svg{ width:100%; height:auto; display:block; }
-.nc-img .hero-art{ position:static; width:60%; max-width:190px; opacity:.85; }
+.nc-img .hero-art{
+  position:static; width:100%; height:100%; max-width:none; opacity:.88;
+  display:flex; align-items:center; justify-content:center;
+}
+/* every ART svg is a 120x90 viewBox — size by HEIGHT so it can't overflow the box */
+.nc-img svg{ height:72%; aspect-ratio:120 / 90; width:auto; display:block; }
 .nc-title{ font-size:20.5px; font-weight:800; line-height:1.2; }
 .nc-bar{ height:9px; border-radius:99px; background:rgba(255,255,255,.34); margin-top:12px; overflow:hidden; }
 .nc-bar > i{ display:block; height:100%; border-radius:99px; background:#8BE04E; }
