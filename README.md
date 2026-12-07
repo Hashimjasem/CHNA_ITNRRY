@@ -2,16 +2,17 @@
 
 A single-page, installable trip app: **Guangzhou · Shenzhen · Hong Kong**, December 2026.
 
-## Structure — three layers, no build step
+## Structure — no build step
 
 | File | What it is | When to touch it |
 |---|---|---|
-| `data.js` | **Content** — the itinerary + day headings | to change plans |
-| `app.js` | **Logic** — reads `data.js`, renders it | rarely |
-| `styles.css` | **Looks** — all visual styling | to make it pretty |
+| **`itinerary.txt`** | **The itinerary** — plain text, the source of truth | **to change plans** |
+| `config.js` | City names + the "Close by" picks per area | to change nearby suggestions |
+| `styles.css` | All visual styling | to make it pretty |
+| `app.js` | Logic — fetches + parses `itinerary.txt` | rarely |
 | `index.html` | Markup shell only | rarely |
 
-Zero dependencies. Nothing is compiled — edit a file, reload.
+Zero dependencies, no build. The app **fetches and parses `itinerary.txt` at load**, so editing the `.txt` and reloading is all it takes.
 
 ## Making it pretty
 
@@ -46,21 +47,20 @@ GitHub Pages from `main` (root). Push and it publishes at:
 
 Open the URL in the phone browser → **Add to Home Screen**. Opens full-screen like an app and works offline.
 
-## Editing content (`data.js`)
+## Editing the itinerary — `itinerary.txt`
 
-One object per stop:
-
-```js
-{ d:"2026-12-10", t:"14:00", title:"Nantou Ancient City",
-  place:"Nanshan", note:"…", q:"南头古城", c:"shenzhen", tag:"tbc" }
+```
+== 2026-12-10 | Thu 10 Dec · Nanshan | shenzhen
+14:00 | Nantou Ancient City | Nanshan | Restored old town | 南头古城 #tbc
 ```
 
-- `d` date `YYYY-MM-DD` · `t` time `HH:MM` (24h) · `title` · `place` · `note` (optional)
-- `q` hidden Chinese map query → drives the Amap link + **Copy name** button
-- `gm` Google Maps query instead (used for Hong Kong stops)
-- `c` city key for Amap (`shenzhen` | `guangzhou`)
-- `tag` badge: `halal` · `hk` · `tbc` · `train`
-- Day headings live in `DAY_LABEL`
+- **Day header:** `== YYYY-MM-DD | Day heading | city`
+- **Stop:** `TIME | Title | Place | Note | Map` (last fields optional)
+- **Map:** a Chinese place name → Amap · `gm:English name` → Google Maps · add `@guangzhou` to force a stop's city
+- **Tags:** `#halal` · `#hk` · `#tbc` · `#train`
+- **Comments:** lines starting with `#`, or text after `//`
+
+Malformed lines are skipped, so a typo costs one row, not the app.
 
 ## Notes
 

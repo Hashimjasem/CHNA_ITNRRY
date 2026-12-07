@@ -12,6 +12,52 @@ const esc  = s => (s||"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt
 const minutes = t => { const [a,b]=t.split(":").map(Number); return a*60+b; };
 const sorted  = list => list.slice().sort((a,b)=>minutes(a.t)-minutes(b.t));
 
+/* ---- itinerary.txt is the source of truth; parse it at load ---- */
+let ITEMS = [], DAY_LABEL = {};
+
+function parseTxt(text){
+  const items = [], labels = {};
+  let date = null, city = "shenzhen";
+  for (const raw of text.split(/\r?\n/)){
+    const line = raw.trim();
+    if (!line || line.startsWith("#")) continue;          // blank / comment
+    const body = line.split("//")[0].trim();              // strip trailing comment
+    if (!body) continue;
+    if (body.startsWith("==")){                           // day header
+      const p = body.replace(/^=+\s*/, "").split("|").map(s=>s.trim());
+      date = p[0]; labels[date] = p[1] || date; city = p[2] || "shenzhen";
+      continue;
+    }
+    if (!date || !body.includes("|")) continue;
+    const tags = (body.match(/#[a-z]+/gi) || []).map(t => t.slice(1).toLowerCase());
+    const f = body.replace(/#[a-z]+/gi, "").split("|").map(s=>s.trim());
+    const it = { d:date, t:f[0], title:f[1]||"", place:f[2]||"", note:f[3]||"" };
+    if (!/^\d{1,2}:\d{2}$/.test(it.t)) continue;          // skip malformed rows
+    if (tags.includes("tbc"))        it.tag = "tbc";
+    else if (tags.includes("hk"))    it.tag = "hk";
+    else if (tags.includes("halal")) it.tag = "halal";
+    else if (tags.includes("train")) it.tag = "train";
+    const map = f[4] || "";
+    if (map){
+      if (/^gm:/i.test(map)) it.gm = map.replace(/^gm:/i,"").trim();
+      else {
+        let q = map, c = city;
+        if (map.includes("@")){ const p = map.split("@").map(s=>s.trim()); q = p[0]; c = p[1]; }
+        it.q = q; it.c = c;
+      }
+    }
+    items.push(it);
+  }
+  return { items, labels };
+}
+
+async function loadItinerary(){
+  const res = await fetch("itinerary.txt", { cache:"no-cache" });
+  if (!res.ok) throw new Error("itinerary.txt — HTTP " + res.status);
+  const parsed = parseTxt(await res.text());
+  ITEMS = parsed.items; DAY_LABEL = parsed.labels;
+}
+
 function mapUrl(it){
   if(it.gm) return "https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(it.gm);
   if(!it.q) return null;
@@ -205,7 +251,11 @@ function tick(){
   if(el) el.textContent = hhmm(new Date());
 }
 
-tick(); paint();
+tick();
+loadItinerary().then(paint).catch(err=>{
+  document.getElementById("view").innerHTML =
+    '<div class="empty">Could not load itinerary.txt<br>' + esc(String(err && err.message || err)) + '</div>';
+});
 setInterval(tick, 15000);
 setInterval(()=>{ if(tab==="now" && nowKey()!==lastKey) paint(); }, 30000);
 
