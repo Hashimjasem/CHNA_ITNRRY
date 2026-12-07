@@ -1,8 +1,8 @@
 /* ============================================================
    app.js — LOGIC
    ------------------------------------------------------------
-   Reads the itinerary from data.js (ITEMS, DAY_LABEL, CITY_CN)
-   and renders it. Visual styling lives entirely in styles.css.
+   Reads the itinerary from data.js (ITEMS, DAY_LABEL, CITY_CN,
+   CLOSE_BY) and renders it. Visual styling lives in styles.css.
    ============================================================ */
 
 const pad  = n => String(n).padStart(2,"0");
@@ -28,27 +28,72 @@ function tagHtml(it){
   return h;
 }
 
-function itemHtml(it,cls){
+function itemButtons(it){
   const u = mapUrl(it);
-  const copy = it.q ? `<button class="btn" data-copy="${esc(it.q)}">Copy name</button>` : "";
   const nav  = u ? `<a class="btn nav" href="${u}" target="_blank" rel="noopener">${it.gm?"Google Maps":"Amap"} ↗</a>` : "";
-  const buttons = (nav||copy) ? `<div class="row">${nav}${copy}</div>` : "";
+  const copy = it.q ? `<button class="btn" data-copy="${esc(it.q)}">Copy name</button>` : "";
+  return (nav||copy) ? `<div class="row">${nav}${copy}</div>` : "";
+}
+
+function itemHtml(it,cls){
   return `<div class="item ${cls||""}">
     <div class="time">${esc(it.t)}</div>
     <div class="body">
       <div class="title">${esc(it.title)}${tagHtml(it)}</div>
       <div class="place">${esc(it.place||"")}</div>
       ${it.note?`<div class="note">${esc(it.note)}</div>`:""}
-      ${buttons}
+      ${itemButtons(it)}
     </div></div>`;
 }
-
-const hero = (k,big,m)=>
-  `<div class="hero"><div class="k">${esc(k)}</div><div class="big">${esc(big)}</div><div class="m">${esc(m||"")}</div></div>`;
 
 const dayBlock = date =>
   `<div class="day">${DAY_LABEL[date]||date}</div>`
   + sorted(ITEMS.filter(i=>i.d===date)).map(i=>itemHtml(i)).join("");
+
+/* ---- close-by quick searches ---- */
+
+function dayCity(){
+  const today=dstr(new Date());
+  let list=sorted(ITEMS.filter(i=>i.d===today));
+  if(!list.length){
+    const days=[...new Set(ITEMS.map(i=>i.d))].sort();
+    const d=days.find(x=>x>=today)||days[days.length-1];
+    list=sorted(ITEMS.filter(i=>i.d===d));
+  }
+  if(list.some(i=>i.tag==="hk")) return "hongkong";
+  const withCity=list.find(i=>i.c);
+  return withCity ? withCity.c : "shenzhen";
+}
+
+function closeByHtml(){
+  const city=dayCity();
+  const chips=(typeof CLOSE_BY!=="undefined"?CLOSE_BY:[]).map(c=>{
+    const url = city==="hongkong"
+      ? "https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(c.en+" near me")
+      : "https://uri.amap.com/search?keyword="+encodeURIComponent(c.cn)+(CITY_CN[city]?("&city="+encodeURIComponent(CITY_CN[city])):"");
+    return `<a class="chip c-${c.key}" href="${url}" target="_blank" rel="noopener"><span class="dot"></span>${esc(c.label)}</a>`;
+  }).join("");
+  if(!chips) return "";
+  return `<h2 class="section">Close by</h2><div class="chips">${chips}</div>`;
+}
+
+/* ---- the "now" panel ---- */
+
+function nowBlock(item,isCur,wait){
+  const n=new Date();
+  const dateStr=n.toLocaleDateString(undefined,{weekday:"short",day:"numeric",month:"short"});
+  return `<section class="now">
+    <div class="now-top">
+      <span class="now-time" id="nowClock">${hhmm(n)}</span>
+      <span class="now-date">${dateStr}</span>
+    </div>
+    <div class="now-k">${isCur ? "Right now" : "Up next in "+wait+" min"}</div>
+    <div class="now-title">${esc(item.title)}${tagHtml(item)}</div>
+    <div class="now-place">${esc(item.place||"")}</div>
+    ${item.note?`<div class="now-note">${esc(item.note)}</div>`:""}
+    ${itemButtons(item)}
+  </section>`;
+}
 
 /* ---- the four views ---- */
 
@@ -56,30 +101,26 @@ function renderNow(){
   const now=new Date(), today=dstr(now), mins=now.getHours()*60+now.getMinutes();
   const list=sorted(ITEMS.filter(i=>i.d===today));
   const first=ITEMS[0].d, last=ITEMS[ITEMS.length-1].d;
-  if(today<first) return hero("Before the trip","Starts "+first,"Here's Day 1.")+dayBlock(first);
-  if(today>last)  return `<div class="empty">Trip complete — safe travels home.</div>`;
-  if(!list.length) return `<div class="empty">Nothing scheduled today. See Full itinerary.</div>`;
 
-  let cur=null, nxt=null;
-  for(let i=0;i<list.length;i++){
-    const start=minutes(list[i].t);
-    const end=(i+1<list.length)?minutes(list[i+1].t):start+60;
-    if(mins>=start&&mins<end){ cur=list[i]; nxt=list[i+1]||null; break; }
-    if(mins<start){ nxt=list[i]; break; }
+  if(today<first){
+    const day1=sorted(ITEMS.filter(i=>i.d===first))[0];
+    return nowBlock(day1,false,0)+dayBlock(first)+closeByHtml();
   }
-  if(cur){
-    return hero("Happening now",cur.title,cur.place+" · from "+cur.t)
-      + itemHtml(cur,"now")
-      + (nxt?`<h2 class="section">Up next</h2>${itemHtml(nxt)}`:"");
-  }
-  if(nxt){
-    const wait=minutes(nxt.t)-mins;
-    return hero("Next up in "+wait+" min",nxt.title,DAY_LABEL[today]||today)
-      + itemHtml(nxt)
-      + `<h2 class="section">Rest of today</h2>`
-      + list.slice(list.indexOf(nxt)+1).map(i=>itemHtml(i)).join("");
-  }
-  return hero("Day's done","Nothing left on the schedule","See Up Next for tomorrow.")+dayBlock(today);
+  if(today>last)  return `<div class="empty">Trip complete — safe travels home.</div>`;
+  if(!list.length) return `<div class="empty">Nothing scheduled today.</div>`+closeByHtml();
+
+  let idx=-1;
+  for(let i=0;i<list.length;i++){ if(mins>=minutes(list[i].t)) idx=i; else break; }
+  const cur      = idx>=0 ? list[idx] : null;
+  const upcoming = idx>=0 ? list.slice(idx+1) : list.slice();
+  const focus    = cur || upcoming[0];
+  const rest     = cur ? upcoming.slice(0,2) : upcoming.slice(1,3);
+  const wait     = cur ? 0 : minutes(focus.t)-mins;
+
+  return nowBlock(focus, !!cur, wait)
+    + (rest[0] ? `<h2 class="section">Up next</h2>`+itemHtml(rest[0]) : "")
+    + closeByHtml()
+    + (rest[1] ? `<h2 class="section">After that</h2>`+itemHtml(rest[1]) : "");
 }
 
 function renderNext(){
@@ -118,11 +159,22 @@ function renderFull(){
 
 const RENDER = { now:renderNow, next:renderNext, today:renderToday, full:renderFull };
 let tab = "now";
+let lastKey = "";
+
+function nowKey(){
+  const now=new Date(), today=dstr(now), mins=now.getHours()*60+now.getMinutes();
+  const list=sorted(ITEMS.filter(i=>i.d===today));
+  if(!list.length) return today;
+  let idx=-1;
+  for(let i=0;i<list.length;i++){ if(mins>=minutes(list[i].t)) idx=i; else break; }
+  return today+"|"+idx;
+}
 
 function paint(){
   document.getElementById("view").innerHTML = RENDER[tab]();
   document.querySelectorAll(".app-nav button")
     .forEach(b=>b.classList.toggle("on", b.dataset.tab===tab));
+  if(tab==="now") lastKey = nowKey();
   window.scrollTo({top:0});
 }
 
@@ -140,15 +192,13 @@ document.addEventListener("click",e=>{
 });
 
 function tick(){
-  const n=new Date();
-  document.getElementById("clock").textContent = hhmm(n);
-  document.getElementById("clockDate").textContent =
-    n.toLocaleDateString(undefined,{weekday:"short",day:"numeric",month:"short"});
+  const el=document.getElementById("nowClock");
+  if(el) el.textContent = hhmm(new Date());
 }
 
 tick(); paint();
 setInterval(tick, 15000);
-setInterval(()=>{ if(tab==="now") paint(); }, 60000);
+setInterval(()=>{ if(tab==="now" && nowKey()!==lastKey) paint(); }, 30000);
 
 if("serviceWorker" in navigator){
   window.addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));

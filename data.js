@@ -20,6 +20,15 @@
 
 const CITY_CN = { shenzhen:"深圳", guangzhou:"广州", hongkong:"" };
 
+/* Close-by quick searches shown on the home tab.
+   cn = Amap keyword (mainland) · en = Google Maps query (Hong Kong) */
+const CLOSE_BY = [
+  { key:"halal",   label:"Halal food", cn:"清真餐厅",   en:"halal restaurant" },
+  { key:"matcha",  label:"Matcha",     cn:"抹茶",       en:"matcha cafe" },
+  { key:"dessert", label:"Dessert",    cn:"甜品",       en:"dessert" },
+  { key:"seven",   label:"7-Eleven",   cn:"7-11便利店", en:"7-Eleven" }
+];
+
 const ITEMS = [
   // ---- Mon 7 Dec : arrive Shenzhen
   {d:"2026-12-07",t:"14:00",title:"Check out — Guangzhou hotel",place:"Guangzhou",note:"Head to a mainline station (Guangzhou East / Guangzhou Station)."},

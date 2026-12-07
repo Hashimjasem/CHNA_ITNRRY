@@ -1,25 +1,23 @@
 /* ============================================================
    China Trip — styles.css
    ------------------------------------------------------------
-   Light theme: pink + cream. Mobile-first.
-
-   Everything visual lives here. Edit freely; nothing here
-   affects the itinerary data or the app logic.
+   Light theme: pink + cream. Mobile-first. Flat, not boxy.
 
    Quick start:
    1. Colours & sizing  -> the :root token block below
-   2. Card look         -> .item / .hero / .card
-   3. Bottom bar        -> .app-nav
-   4. Header            -> .app-header
+   2. Home "now" panel  -> .now
+   3. List rows         -> .item
+   4. Close-by chips    -> .chip
+   5. Bottom bar        -> .app-nav
    ============================================================ */
 
 /* ---------- 1. DESIGN TOKENS (change these first) ---------- */
 :root{
   /* surfaces */
   --bg:      #FFF6F1;   /* page background (cream)        */
-  --card:    #FFFFFF;   /* card background                */
+  --card:    #FFFFFF;
   --card-2:  #FCEDE9;   /* secondary surface (buttons)    */
-  --line:    #F1DAD4;   /* borders / hairlines            */
+  --line:    #F1DAD4;   /* hairlines / dividers           */
 
   /* text */
   --text:    #4A3A40;   /* warm charcoal                  */
@@ -27,21 +25,17 @@
   --note:    #7A6268;
 
   /* accents */
-  --accent:  #E0708F;   /* rose pink (Now, active tab)    */
-  --accent-2:#C4577C;   /* deep rose (times, clock)       */
-  --accent-soft:#FBE0E8;/* pale pink fill                 */
+  --accent:  #E0708F;   /* rose pink                      */
+  --accent-2:#C4577C;   /* deep rose                      */
+  --accent-soft:#FBE0E8;
 
   /* shape & rhythm */
   --radius:  16px;
-  --radius-sm:14px;
-  --gap:     10px;
-  --pad:     14px;
-  --max-w:   720px;     /* app column width on desktop    */
-  --gutter:  14px;      /* side padding on phones         */
+  --gutter:  16px;      /* side padding on phones         */
   --nav-h:   62px;      /* bottom bar height (excl. safe) */
   --tap:     44px;      /* minimum tap target             */
+  --max-w:   720px;     /* app column width on desktop    */
   --shadow:  0 1px 2px rgba(140,95,105,.06);
-  --shadow-lg:0 8px 26px -14px rgba(196,87,124,.55);
 
   /* type */
   --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, system-ui, sans-serif;
@@ -61,62 +55,62 @@ body{
   overscroll-behavior-y:none;
   padding-bottom:calc(var(--nav-h) + env(safe-area-inset-bottom));
 }
-main{
-  padding:0 var(--gutter) 28px;
-  max-width:var(--max-w); margin:0 auto;
-}
+main{ padding:0 var(--gutter) 28px; max-width:var(--max-w); margin:0 auto; }
 
 /* ---------- 3. HEADER ---------- */
 .app-header{
   position:sticky; top:0; z-index:10;
-  background:linear-gradient(180deg, rgba(255,246,241,.99), rgba(255,246,241,.92));
+  background:linear-gradient(180deg, rgba(255,246,241,.99), rgba(255,246,241,.9));
   backdrop-filter:blur(10px);
-  padding:calc(10px + env(safe-area-inset-top)) var(--gutter) 9px;
+  padding:calc(11px + env(safe-area-inset-top)) var(--gutter) 10px;
   border-bottom:1px solid var(--line);
 }
-.app-header h1{ margin:0; font-size:17px; letter-spacing:.2px; color:#59303E; }
-.app-header .sub{ color:var(--muted); font-size:12.5px; margin-top:1px; }
-.app-header .clock{ float:right; text-align:right; font-variant-numeric:tabular-nums; }
-.app-header .clock .t{ font-size:16px; font-weight:700; color:var(--accent-2); line-height:1.15; }
-.app-header .clock .d{ font-size:11px; color:var(--muted); }
+.app-header h1{ margin:0; font-size:16.5px; letter-spacing:.2px; color:#59303E; }
+.app-header .sub{ color:var(--muted); font-size:12px; margin-top:1px; }
 
 /* ---------- 4. SECTION LABELS ---------- */
 h2.section{
-  font-size:11.5px; text-transform:uppercase; letter-spacing:1px;
-  color:var(--muted); margin:20px 4px 8px; font-weight:700;
+  font-size:11px; text-transform:uppercase; letter-spacing:1.1px;
+  color:var(--muted); margin:22px 0 6px; font-weight:750;
 }
-.day{ font-size:12px; color:var(--accent-2); margin:18px 4px 7px;
-  font-weight:700; letter-spacing:.4px; }
+.day{ font-size:11.5px; color:var(--accent-2); margin:22px 0 4px;
+  font-weight:750; letter-spacing:.5px; text-transform:uppercase; }
 
-/* ---------- 5. CARDS / ITEMS ---------- */
-.card{
-  background:var(--card); border:1px solid var(--line);
-  border-radius:var(--radius); padding:var(--pad); margin-bottom:var(--gap);
-  box-shadow:var(--shadow);
+/* ---------- 5. HOME "NOW" PANEL ---------- */
+.now{
+  padding:22px 0 20px;
+  border-bottom:1px solid var(--line);
 }
+.now-top{ display:flex; align-items:baseline; gap:10px; }
+.now-time{
+  font-size:46px; font-weight:800; letter-spacing:-1.5px; line-height:.95;
+  color:var(--accent-2); font-variant-numeric:tabular-nums;
+}
+.now-date{ font-size:13px; font-weight:650; color:var(--muted); }
+.now-k{
+  margin-top:16px; font-size:11px; text-transform:uppercase;
+  letter-spacing:1.3px; font-weight:750; color:var(--accent);
+}
+.now-title{ margin-top:5px; font-size:22px; font-weight:750; line-height:1.28; color:#3D2830; }
+.now-place{ margin-top:5px; color:var(--muted); font-size:13.5px; }
+.now-note{ margin-top:9px; color:var(--note); font-size:13.5px; }
+
+/* ---------- 6. LIST ROWS (flat, not boxy) ---------- */
 .item{
-  background:var(--card); border:1px solid var(--line); border-radius:var(--radius-sm);
-  padding:12px 14px; margin-bottom:9px; display:flex; gap:12px; align-items:flex-start;
-  box-shadow:var(--shadow);
+  display:flex; gap:12px; align-items:flex-start;
+  padding:14px 0; border-bottom:1px solid var(--line);
 }
+.item:last-child{ border-bottom:0; }
 .item .time{
   font-variant-numeric:tabular-nums; color:var(--accent-2); font-weight:700;
-  font-size:13.5px; min-width:48px; padding-top:1px;
+  font-size:13.5px; min-width:46px; padding-top:2px;
 }
 .item .body{ flex:1; min-width:0; }
 .item .title{ font-weight:650; font-size:15px; color:#412F35; line-height:1.35; }
 .item .place{ color:var(--muted); font-size:13px; margin-top:2px; word-break:break-word; }
 .item .note{ color:var(--note); font-size:13px; margin-top:5px; }
 
-/* the "happening now" highlight */
-.item.now{
-  border-color:var(--accent);
-  background:linear-gradient(180deg, #FFF7FA, var(--card));
-  box-shadow:0 0 0 1px var(--accent) inset, var(--shadow-lg);
-}
-.item.now .time{ color:var(--accent); }
-
-/* ---------- 6. TAGS ---------- */
+/* ---------- 7. TAGS ---------- */
 .tag{
   display:inline-block; font-size:10.5px; padding:2px 8px; border-radius:999px;
   background:#F3E2DD; color:#7C5A61; margin-left:6px; vertical-align:middle; font-weight:600;
@@ -126,7 +120,7 @@ h2.section{
 .tag.hk   { background:#F0E4F7; color:#7B5298; }
 .tag.halal{ background:#E2F3E5; color:#2E7D46; }
 
-/* ---------- 7. BUTTONS (thumb-friendly) ---------- */
+/* ---------- 8. BUTTONS ---------- */
 .row{ display:flex; gap:8px; margin-top:10px; flex-wrap:wrap; }
 a.btn, button.btn{
   font:inherit; font-size:13px; text-decoration:none; border:1px solid var(--line);
@@ -134,26 +128,34 @@ a.btn, button.btn{
   min-height:38px; cursor:pointer; display:inline-flex; align-items:center; gap:6px;
   transition:transform .08s ease, background .15s ease;
 }
-a.btn.nav{
-  background:#FCE7EE; border-color:#F4C6D6; color:#C2456B; font-weight:650;
-}
+a.btn.nav{ background:#FCE7EE; border-color:#F4C6D6; color:#C2456B; font-weight:650; }
 a.btn:active, button.btn:active{ transform:scale(.95); background:#F7DEE6; }
 
-/* ---------- 8. HERO (Now / Up-Next banner) ---------- */
-.hero{
-  background:linear-gradient(135deg, #FDE7EF, #FFF6F0);
-  border:1px solid #F6D6DF; border-radius:var(--radius);
-  padding:17px 16px; margin-bottom:12px; box-shadow:var(--shadow);
+/* ---------- 9. CLOSE-BY CHIPS ---------- */
+.chips{
+  display:flex; gap:9px; overflow-x:auto; padding:2px 0 8px; margin:0;
+  -webkit-overflow-scrolling:touch; scrollbar-width:none;
 }
-.hero .k{ font-size:11px; text-transform:uppercase; letter-spacing:1.1px; color:var(--accent-2); font-weight:700; }
-.hero .big{ font-size:20px; font-weight:750; margin-top:6px; color:#4A2A35; line-height:1.3; }
-.hero .m{ color:var(--muted); font-size:13px; margin-top:5px; }
+.chips::-webkit-scrollbar{ display:none; }
+.chip{
+  flex:0 0 auto; display:inline-flex; align-items:center; gap:8px;
+  padding:11px 16px; border-radius:999px; background:var(--card);
+  border:1px solid var(--line); box-shadow:var(--shadow);
+  color:var(--text); text-decoration:none; font-size:13.5px; font-weight:650;
+  transition:transform .08s ease;
+}
+.chip .dot{ width:9px; height:9px; border-radius:50%; background:var(--accent); }
+.chip.c-halal   .dot{ background:#34A853; }
+.chip.c-matcha  .dot{ background:#7CB342; }
+.chip.c-dessert .dot{ background:#E0708F; }
+.chip.c-seven   .dot{ background:#E4572E; }
+.chip:active{ transform:scale(.95); }
 
-/* ---------- 9. MISC ---------- */
+/* ---------- 10. MISC ---------- */
 .empty{ color:var(--muted); text-align:center; padding:28px 10px; font-size:13.5px; }
 .hint{ color:var(--muted); font-size:12px; text-align:center; margin:22px 6px 0; }
 
-/* ---------- 10. BOTTOM NAV ---------- */
+/* ---------- 11. BOTTOM NAV ---------- */
 .app-nav{
   position:fixed; left:0; right:0; bottom:0; z-index:20;
   display:flex; background:rgba(255,250,247,.98); backdrop-filter:blur(12px);
@@ -173,10 +175,10 @@ a.btn:active, button.btn:active{ transform:scale(.95); background:#F7DEE6; }
 .app-nav button:active{ background:#F6E5EA; }
 .app-nav button.on{ color:var(--accent); background:var(--accent-soft); font-weight:700; }
 
-/* ---------- 11. DESKTOP NICE-TO-HAVES ---------- */
+/* ---------- 12. DESKTOP NICE-TO-HAVES ---------- */
 @media (hover:hover){
-  .item{ transition:border-color .15s ease, transform .15s ease; }
   a.btn:hover, button.btn:hover{ background:#F7DEE6; }
   a.btn.nav:hover{ background:#FADDE8; }
+  .chip:hover{ transform:translateY(-1px); }
   .app-nav button:hover{ color:var(--accent-2); }
 }
