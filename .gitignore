@@ -1,0 +1,24 @@
+# macOS
+.DS_Store
+**/.DS_Store
+
+# editor
+.vscode/
+.idea/
+
+# secrets — the real key files live in ~/.config/, OUTSIDE this repo.
+# These patterns are belt-and-braces in case one is ever dropped in by hand.
+.env
+.env.*
+*.key
+*.secret
+amap.key
+amap.secret
+
+# python
+__pycache__/
+*.pyc
+tools/_bad.json
+
+# node
+node_modules/
