@@ -1,0 +1,62 @@
+// tools/txt2data.js — sync itinerary.txt (the editable document) into data.js (what the app uses)
+// run:  node tools/txt2data.js
+const fs   = require("fs");
+const path = require("path");
+const root = path.join(__dirname, "..");
+
+const text = fs.readFileSync(path.join(root, "itinerary.txt"), "utf8");
+const items = [], labels = {};
+let date = null, city = "shenzhen";
+
+for (const raw of text.split(/\r?\n/)) {
+  const line = raw.trim();
+  if (!line || line.startsWith("#")) continue;
+  const body = line.split("//")[0].trim();
+  if (!body) continue;
+  if (body.startsWith("==")) {
+    const p = body.replace(/^=+\s*/, "").split("|").map(s => s.trim());
+    date = p[0]; labels[date] = p[1] || date; city = p[2] || "shenzhen";
+    continue;
+  }
+  if (!date || !body.includes("|")) continue;
+  const tags = (body.match(/#[a-z]+/gi) || []).map(t => t.slice(1).toLowerCase());
+  const f = body.replace(/#[a-z]+/gi, "").split("|").map(s => s.trim());
+  const t = f[0];
+  if (!/^\d{1,2}:\d{2}$/.test(t)) continue;
+  const it = { d: date, t, title: f[1] || "", place: f[2] || "", note: f[3] || "" };
+  if (tags.includes("tbc"))        it.tag = "tbc";
+  else if (tags.includes("hk"))    it.tag = "hk";
+  else if (tags.includes("halal")) it.tag = "halal";
+  else if (tags.includes("train")) it.tag = "train";
+  const map = f[4] || "";
+  if (map) {
+    if (/^gm:/i.test(map)) it.gm = map.replace(/^gm:/i, "").trim();
+    else {
+      let q = map, c = city;
+      if (map.includes("@")) { const p = map.split("@").map(s => s.trim()); q = p[0]; c = p[1]; }
+      it.q = q; it.c = c;
+    }
+  }
+  items.push(it);
+}
+
+const q = s => JSON.stringify(s);
+let out  = "/* data.js — GENERATED from itinerary.txt. Do not hand-edit.\n";
+out     += "   Edit itinerary.txt, then run:  node tools/txt2data.js  */\n\n";
+out     += "const ITEMS = [\n";
+for (const it of items) {
+  const p = [`d:${q(it.d)}`, `t:${q(it.t)}`, `title:${q(it.title)}`];
+  if (it.place) p.push(`place:${q(it.place)}`);
+  if (it.note)  p.push(`note:${q(it.note)}`);
+  if (it.q)     p.push(`q:${q(it.q)}`);
+  if (it.c)     p.push(`c:${q(it.c)}`);
+  if (it.gm)    p.push(`gm:${q(it.gm)}`);
+  if (it.tag)   p.push(`tag:${q(it.tag)}`);
+  out += "  {" + p.join(", ") + "},\n";
+}
+out += "];\n\nconst DAY_LABEL = {\n";
+for (const d of Object.keys(labels)) out += `  ${q(d)}: ${q(labels[d])},\n`;
+out += "};\n";
+
+fs.writeFileSync(path.join(root, "data.js"), out);
+console.log(`wrote data.js — ${items.length} stops, ${Object.keys(labels).length} days`);

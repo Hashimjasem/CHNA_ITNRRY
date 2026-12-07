@@ -6,13 +6,18 @@ A single-page, installable trip app: **Guangzhou · Shenzhen · Hong Kong**, Dec
 
 | File | What it is | When to touch it |
 |---|---|---|
-| **`itinerary.txt`** | **The itinerary** — plain text, the source of truth | **to change plans** |
+| **`itinerary.txt`** | **The itinerary** — plain-text document you can edit | **to change plans** |
+| `data.js` | The same itinerary in the form the app loads (generated) | via the sync command |
 | `config.js` | City names + the "Close by" picks per area | to change nearby suggestions |
 | `styles.css` | All visual styling | to make it pretty |
-| `app.js` | Logic — fetches + parses `itinerary.txt` | rarely |
+| `app.js` | Logic | rarely |
 | `index.html` | Markup shell only | rarely |
 
-Zero dependencies, no build. The app **fetches and parses `itinerary.txt` at load**, so editing the `.txt` and reloading is all it takes.
+The app is **fully static** — it fetches nothing, so it works offline and even opened straight from disk. `itinerary.txt` is a standalone document; after editing it, sync it in:
+
+```bash
+node tools/txt2data.js     # itinerary.txt → data.js
+```
 
 ## Making it pretty
 
@@ -61,6 +66,8 @@ Open the URL in the phone browser → **Add to Home Screen**. Opens full-screen 
 - **Comments:** lines starting with `#`, or text after `//`
 
 Malformed lines are skipped, so a typo costs one row, not the app.
+
+After editing, run `node tools/txt2data.js` to regenerate `data.js`, then commit.
 
 ## Notes
 
