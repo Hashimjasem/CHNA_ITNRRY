@@ -53,10 +53,10 @@ function kindOf(it){
   if(/ngong ping|cable car/.test(t)) return "cablecar";
   if(/buddha|monastery/.test(t)) return "buddha";
   if(/flight|airport/.test(t)) return "flight";
-  if(/check in|check out|hotel/.test(t)) return "hotel";
+  if(/dinner|lunch|breakfast|restaurant|meal/.test(t) || tags.includes("halal")) return "food";
+  if(/check in|check out/.test(t)) return "hotel";
   if(/didi|taxi|port\b/.test(t)) return "taxi";
   if(/train|hsr|g-train|ferry|mtr/.test(t)) return "train";
-  if(/dinner|lunch|breakfast|restaurant|meal/.test(t) || tags.includes("halal")) return "food";
   if(tags.includes("vintage") || /market|bookstore|mall|shopping|jade|street|walk|stroll/.test(t)) return "market";
   return "landmark";
 }
