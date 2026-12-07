@@ -48,7 +48,7 @@
 
 22:30-23:15 | Back to the hotel | Sungang, Luohu | 
 
-23:00 | Sleep | Sungang, Luohu | Lights out. | 中民时代广场
+23:15 | Sleep | Sungang, Luohu | Lights out. | 中民时代广场
 
 
 == 2026-12-09 | Wed 9 Dec · Nanshan | shenzhen
@@ -70,7 +70,7 @@
 
 23:00-23:45 | Back to the hotel | Sungang, Luohu | 
 
-23:00 | Sleep | Sungang, Luohu | Lights out. | 中民时代广场
+23:45 | Sleep | Sungang, Luohu | Lights out. | 中民时代广场
 
 
 == 2026-12-10 | Thu 10 Dec · Hong Kong #1 (antiques) | shenzhen
@@ -120,7 +120,7 @@
 
 23:00-23:45 | Back to the hotel | Sungang, Luohu | 
 
-23:00 | Sleep | Sungang, Luohu | Lights out. | 中民时代广场
+23:45 | Sleep | Sungang, Luohu | Lights out. | 中民时代广场
 
 
 == 2026-12-12 | Sat 12 Dec · Yunhai Angel Bay (Dapeng) | shenzhen
@@ -167,7 +167,7 @@
 
 23:00-23:45 | Back to the hotel | Sungang, Luohu | 
 
-23:00 | Sleep | Sungang, Luohu | Lights out. | 中民时代广场
+23:45 | Sleep | Sungang, Luohu | Lights out. | 中民时代广场
 
 
 == 2026-12-14 | Mon 14 Dec · Guangzhou (business + vintage) | guangzhou
