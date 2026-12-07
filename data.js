@@ -2,12 +2,7 @@
    Edit itinerary.txt, then run:  node tools/txt2data.js  */
 
 const ITEMS = [
-  {d:"2026-12-07", t:"14:00", title:"Check out — Guangzhou hotel", place:"Guangzhou", note:"Head to a mainline station (Guangzhou East / Guangzhou Station)."},
-  {d:"2026-12-07", t:"14:30", title:"Train to Shenzhen (Luohu)", place:"Guangzhou → Shenzhen", note:"Intercity, ¥72, ~57–87 min. Passport is your ticket; use the staffed gate lane.", q:"深圳站", c:"shenzhen", img:"bullettrain", tags:["train"]},
-  {d:"2026-12-07", t:"16:15", title:"Arrive Shenzhen — Didi to hotel", place:"Shenzhen Station (Luohu) → Sungang", note:"~5 km, 10–15 min. Follow signs to the ride-hailing pickup zone.", q:"深圳站", c:"shenzhen", img:"drive"},
-  {d:"2026-12-07", t:"17:00", title:"Check in — drop bags", place:"Zhongmin Shidai Plaza A, Sungang East Rd, Luohu", note:"Drop bags and freshen up before dinner.", q:"中民时代广场", c:"shenzhen"},
-  {d:"2026-12-07", t:"18:30", title:"Dinner — Shenzhen Muslim Hotel Restaurant", place:"Wenjin Rd, Luohu", note:"Halal. ~¥150–260 for two.", q:"穆斯林宾馆清真餐厅", c:"shenzhen", img:"chinesefood", tags:["halal"]},
-  {d:"2026-12-07", t:"20:00", title:"Dongmen pedestrian street (stroll)", place:"Dongmen, Luohu", note:"1.3 km from hotel — walkable.", q:"东门步行街", c:"shenzhen"},
+  {d:"2026-12-07", t:"21:00", title:"Sleep", place:"Luohu hotel, Sungang", note:"The plan opens here: bags down, lights out.", q:"中民时代广场", c:"shenzhen"},
   {d:"2026-12-08", t:"09:30", title:"Huaqiangbei electronics market", place:"Futian", note:"GPU repair drop-off here — expect ¥150–700, done same/next day.", q:"华强北", c:"shenzhen"},
   {d:"2026-12-08", t:"11:00", title:"Retro cameras & CCDs — Modern Windows", place:"华强北路1080号", note:"Second-hand film cameras, CCD compacts, retro digital. The vintage pick of Huaqiangbei.", q:"现代之窗数码广场", c:"shenzhen", tags:["vintage"]},
   {d:"2026-12-08", t:"12:30", title:"Lunch — halal (Futian)", place:"Meilin / Huaqiangbei cluster", q:"上梅林", c:"shenzhen", img:"chinesefood", tags:["halal"]},
@@ -63,12 +58,22 @@ const ITEMS = [
   {d:"2026-12-14", t:"14:00", title:"Hualin Jade Street", place:"荔湾华林新街 / 西来正街", note:"Guangzhou's real jade & curio hub — Grade-A jade down to rough.", q:"华林玉器街", c:"guangzhou", tags:["vintage"]},
   {d:"2026-12-14", t:"16:00", title:"Dongshankou vintage cluster", place:"庙前西街 / 恤孤院路", note:"The city's 古着 / 中古 boutique quarter — vintage clothing + independent design.", q:"东山口古着群", c:"guangzhou", tags:["vintage"]},
   {d:"2026-12-14", t:"19:00", title:"Canton Tower light show — final evening", place:"Haizhu / Liwan", note:"Last usable evening before the flight.", q:"广州塔", c:"guangzhou"},
-  {d:"2026-12-15", t:"06:15", title:"Leave hotel → Baiyun Airport", place:"Liwan → Guangzhou Baiyun (CAN)", note:"~50–70 min. Leave 2 h+ before an international flight.", q:"广州白云国际机场", c:"guangzhou", img:"drive"},
-  {d:"2026-12-15", t:"10:15", title:"Flight home to Perth", place:"Guangzhou Baiyun (CAN)", q:"广州白云国际机场", c:"guangzhou", img:"fly"},
+  {d:"2026-12-15", t:"06:15", title:"Leave hotel → Baiyun Airport", place:"Liwan → Guangzhou Baiyun (CAN)", note:"~50–70 min. 2 h+ before an international flight.", q:"广州白云国际机场", c:"shenzhen", img:"drive"},
+  {d:"2026-12-15", t:"10:15", title:"CAN → Singapore", place:"Guangzhou Baiyun → Changi", note:"~4 h. Through-ticket: bags are checked all the way to Perth, so you stay AIRSIDE in Singapore. All times on this leg are assumed — pin them to your ticket when booked.", gm:"Guangzhou Baiyun International Airport", img:"fly"},
+  {d:"2026-12-15", t:"14:20", title:"Land Changi — stay airside", place:"Singapore Changi", note:"12-hour stopover, all of it airside. Skip Jewel — it's landside and needs immigration. Airside substitute: ride the T2↔T3 Skytrain past the Rain Vortex.", gm:"Singapore Changi Airport"},
+  {d:"2026-12-15", t:"15:00", title:"Shower", place:"Ambassador Transit Hotel lounge, T2 or T3", note:"Shower-only package ~S$20, the cheapest way to reset after a night flight. Prayer rooms in every terminal, airside, 24 h.", gm:"Changi Airport Terminal 3"},
+  {d:"2026-12-15", t:"15:45", title:"Halal late lunch", place:"T3 — Encik Tan or Fathima Nasi Lemak (both 24 h, under S$10)", note:"Both airside. T1 also has SG Hawker (Encik Tan + Kaveri, 24 h).", gm:"Changi Airport Terminal 3", img:"chinesefood", tags:["halal"]},
+  {d:"2026-12-15", t:"17:00", title:"Rooftop pool", place:"T1 Aerotel, L3 near gate D40", note:"Airside pool. Sources conflict on price and hours (~S$17–28; closes around midnight) — check at the desk. Skytrain between terminals.", gm:"Changi Airport Terminal 1"},
+  {d:"2026-12-15", t:"18:30", title:"Halal dinner", place:"T1 — KopiKakis, SG Hawker · T2 — Kaveri", gm:"Changi Airport Terminal 1", img:"chinesefood", tags:["halal"]},
+  {d:"2026-12-15", t:"19:30", title:"Butterfly Garden, then the free cinema", place:"T3 — Butterfly Garden L2–3 (24 h, free); cinema L3 (24 h, free)", note:"Both free and open round the clock. The cinema sits next to the Ambassador hotel; it closes Thursdays 11:00–16:00 only.", gm:"Changi Airport Terminal 3"},
+  {d:"2026-12-15", t:"22:00", title:"Nap — 3½ h", place:"Transit hotel room (Ambassador T3, 6 h block from ~S$171) or a free 24 h snooze lounge", note:"The free lounges are the budget option; a room is the comfortable one. Book the block before you land.", gm:"Changi Airport Terminal 3"},
+  {d:"2026-12-16", t:"01:40", title:"Gate — with buffer", place:"Changi transit area", note:"Leave the nap with ~2 h before boarding, not 45 minutes.", gm:"Singapore Changi Airport"},
+  {d:"2026-12-16", t:"02:20", title:"SIN → Perth", place:"Singapore → Perth", note:"~5 h. Same time zone as Singapore and China — no clock change.", gm:"Singapore Changi Airport", img:"fly"},
+  {d:"2026-12-16", t:"07:20", title:"Land Perth", place:"Perth Airport (PER)", note:"Home.", gm:"Perth Airport"},
 ];
 
 const DAY_LABEL = {
-  "2026-12-07": "Mon 7 Dec · Luohu (arrive)",
+  "2026-12-07": "Mon 7 Dec · Shenzhen — beds down",
   "2026-12-08": "Tue 8 Dec · Futian",
   "2026-12-09": "Wed 9 Dec · Nanshan",
   "2026-12-10": "Thu 10 Dec · Hong Kong #1 (antiques)",
@@ -76,5 +81,6 @@ const DAY_LABEL = {
   "2026-12-12": "Sat 12 Dec · Yunhai Angel Bay (Dapeng)",
   "2026-12-13": "Sun 13 Dec · Luohu → Guangzhou",
   "2026-12-14": "Mon 14 Dec · Guangzhou (business + vintage)",
-  "2026-12-15": "Tue 15 Dec · Fly home",
+  "2026-12-15": "Tue 15 Dec · Fly to Singapore — Changi stopover",
+  "2026-12-16": "Wed 16 Dec · Changi → Perth",
 };

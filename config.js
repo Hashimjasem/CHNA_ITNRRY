@@ -19,11 +19,13 @@ const AREA_BY_DATE = {
   "2026-12-12":"luohu",
   "2026-12-13":"luohu",
   "2026-12-14":"gz-haizhu",
-  "2026-12-15":"gz-liwan"
+  "2026-12-15":"transit",
+  "2026-12-16":"perth"
 };
 const AREA_LABEL = {
   luohu:"Luohu", futian:"Futian", nanshan:"Nanshan · OCT", guangming:"Guangming",
-  hk:"Hong Kong", "gz-liwan":"Guangzhou · Liwan", "gz-haizhu":"Guangzhou · Haizhu"
+  hk:"Hong Kong", "gz-liwan":"Guangzhou · Liwan", "gz-haizhu":"Guangzhou · Haizhu",
+  transit:"Changi · transit", perth:"Perth"
 };
 const CAT_LABEL = { halal:"Halal food", matcha:"Matcha", dessert:"Dessert", seven:"7-Eleven" };
 
