@@ -256,8 +256,8 @@ body.tab-now main{
    the header and the first stop, without shortening the space between them. */
 .rows > .hop:first-child{ margin-top:-25px; }
 /* same area: no marker, the cards themselves sit close together */
-.rowb.tight{ margin-top:6px; }
-.rows > .rowb.tight:first-child{ margin-top:-16px; }
+.rowb.tight{ margin-top:0; }              /* only the 2px list gap between them */
+.rows > .rowb.tight:first-child{ margin-top:-20px; }  /* ...and the same against the header */
 .sentinel{ height:1px; }
 
 /* the card stack: date · Now · Up Next · Then */
