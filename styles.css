@@ -96,13 +96,14 @@ body.tab-now main{ padding-top:calc(12px + env(safe-area-inset-top)); }
 .app-header h1{ margin:0; font-size:16.5px; letter-spacing:.2px; color:#59303E; }
 .app-header .sub{ color:var(--muted); font-size:12px; margin-top:1px; }
 
-/* ---------- 3b. HOME BACKDROP — radial orange → light pink → dark pink ----------
-   Scoped to .stage so it stays inside the iPhone frame on a wide screen. */
-body.tab-now .stage{
+/* ---------- 3b. THE BACKDROP — radial orange → light pink → dark pink ----------
+   One gradient for the whole app, not just Home. Scoped to .stage so it stays
+   inside the iPhone frame on a wide screen. */
+.stage{
   background-image:radial-gradient(120% 100% at 14% 0%,
     #FF9E44 0%, #FFC49A 14%, #F9C0D0 38%, #DE7FA6 64%, #B0346A 100%);
 }
-/* a picture still layers on top of the gradient */
+/* a picture still layers on top of the gradient (Home only) */
 body.tab-now.has-img .stage{ background-image:var(--home-img), radial-gradient(120% 100% at 14% 0%,
     #FF9E44 0%, #FFC49A 14%, #F9C0D0 38%, #DE7FA6 64%, #B0346A 100%); }
 body.tab-now.has-img .stage::before{
@@ -420,13 +421,6 @@ a.btn:active, button.btn:active{ transform:scale(.95); background:#F7DEE6; }
   box-shadow:inset 0 1px 0 rgba(255,255,255,.7);
 }
 
-/* outside the Home tab the footer sits on the cream page — keep it readable there */
-body:not(.tab-now) .app-nav{
-  background:rgba(255,255,255,.62); border-color:var(--line);
-  box-shadow:0 14px 34px -18px rgba(140,95,105,.5), inset 0 1px 0 rgba(255,255,255,.8);
-}
-body:not(.tab-now) .app-nav button{ color:var(--muted); }
-body:not(.tab-now) .app-nav button.on{ background:var(--accent-soft); color:var(--accent); }
 
 /* ---------- 13. DESKTOP NICE-TO-HAVES ---------- */
 @media (hover:hover){
@@ -434,4 +428,52 @@ body:not(.tab-now) .app-nav button.on{ background:var(--accent-soft); color:var(
   a.btn.nav:hover{ background:#FADDE8; }
   .chip:hover{ transform:translateY(-1px); }
   .app-nav button:hover{ color:var(--accent-2); }
+}
+
+
+/* ---------- 14. ONE THEME EVERYWHERE ----------
+   Today and Full used to sit on a cream page while Home sat on the gradient.
+   Everything now shares the same glass backdrop. */
+
+.day{ color:rgba(255,255,255,.94); }
+h2.section{ color:rgba(255,255,255,.82); }
+
+.item{ border-bottom-color:rgba(255,255,255,.20); }
+.item .time{ color:#FFE3C6; }
+.item .title{ color:#fff; }
+.item .place{ color:rgba(255,255,255,.74); }
+.item .note{ color:rgba(255,255,255,.80); }
+.item.supp .title{ color:#fff; }
+.item.past{ opacity:.5; filter:none; }
+.item.anchor{ border-left-color:rgba(255,255,255,.85); }
+
+.item.current{
+  background:linear-gradient(135deg, rgba(255,255,255,.44), rgba(255,255,255,.20));
+  border-bottom-color:transparent; border-radius:18px;
+  padding-left:13px; padding-right:13px; margin:2px 0;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.75), 0 12px 28px -18px rgba(60,16,38,.7);
+}
+.item.current .time{ color:#8E2F5E; }
+.item.current .title{ color:#3A1226; }
+.item.current .place{ color:rgba(58,18,38,.72); }
+
+a.btn, button.btn{
+  background:rgba(255,255,255,.22); border-color:rgba(255,255,255,.42); color:#fff;
+}
+a.btn.nav{ background:rgba(255,255,255,.38); border-color:rgba(255,255,255,.58); color:#fff; }
+a.btn:active, button.btn:active{ background:rgba(255,255,255,.42); }
+
+.daygrp{ border-bottom-color:rgba(255,255,255,.20); }
+.daygrp > summary{ border-bottom-color:rgba(255,255,255,.20); }
+.dname{ color:#fff; }
+.dmeta{ color:rgba(255,255,255,.74); }
+.chev{ stroke:rgba(255,255,255,.85); }
+.empty, .hint{ color:rgba(255,255,255,.82); }
+
+/* the preview list on Home — same dark glass as every other card */
+.future{
+  background-color:rgba(92,32,60,.34);
+  background-image:linear-gradient(150deg, rgba(255,255,255,.16), rgba(255,255,255,.02));
+  border:1px solid rgba(255,255,255,.26);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.34), 0 18px 38px -28px rgba(60,16,38,.75);
 }
