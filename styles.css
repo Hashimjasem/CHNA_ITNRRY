@@ -51,7 +51,7 @@
 html{ -webkit-text-size-adjust:100%; }
 html,body{ margin:0; height:100%; }
 body{
-  background:var(--bg);
+  background:#B0346A;          /* matches the gradient's end — nothing cream ever shows */
   color:var(--text);
   font:var(--fs-base)/1.5 var(--font);
   -webkit-font-smoothing:antialiased;
