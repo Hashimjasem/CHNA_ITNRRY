@@ -55,6 +55,7 @@ const ITEMS = [
   {d:"2026-12-12", t:"18:00", title:"TBC — RAIN SWAP: stay in Shenzhen", place:"Futian / Nanshan", note:"If it is wet, skip the 4-hour round trip entirely. Shenzhen Museum, MOCAUP, Huaqiangbei and the malls are all indoors and rain-proof, and you already have them as anchors.", q:"深圳博物馆", c:"shenzhen", te:"19:00", tags:["tbc"]},
   {d:"2026-12-12", t:"19:30", title:"Didi back to Luohu", place:"Dapeng → Luohu", note:"~1½–2 h. Eat once you're back."},
   {d:"2026-12-12", t:"21:00", title:"Dinner — Shenzhen Muslim Hotel Restaurant", place:"Wenjin Rd, Luohu", note:"Halal. ~¥150–260 for two.", q:"穆斯林宾馆清真餐厅", c:"shenzhen", img:"chinesefood", te:"22:00", tags:["halal"]},
+  {d:"2026-12-12", t:"23:00", title:"Sleep", place:"Sungang, Luohu", note:"Lights out.", q:"中民时代广场", c:"shenzhen"},
   {d:"2026-12-13", t:"09:00", title:"Antique flea — Shenzhen Antiques City", place:"罗湖区新秀路168号", note:"The city's only real antique market; weekend flea at the south gate (~10:00–17:00). Ceramics, jade, coins, calligraphy.", q:"深圳古玩城", c:"shenzhen", te:"10:30", tags:["vintage"]},
   {d:"2026-12-13", t:"11:00", title:"Dongmen — last shopping", place:"Dongmen, Luohu", q:"东门步行街", c:"shenzhen", te:"12:00", tags:["anchor"]},
   {d:"2026-12-13", t:"12:00", title:"Halal lunch near hotel", place:"Luohu", q:"穆斯林宾馆清真餐厅", c:"shenzhen", img:"chinesefood", te:"13:00", tags:["halal"]},
