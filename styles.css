@@ -79,10 +79,11 @@ body{
 
 main{
   flex:1 1 auto; min-height:0; overflow-y:auto; overflow-x:hidden;
-  padding:0 var(--gutter) 22px;
+  padding:calc(14px + env(safe-area-inset-top)) var(--gutter) 22px;
   scroll-padding-bottom:22px;
   -webkit-overflow-scrolling:touch;
 }
+body.tab-now main{ padding-top:calc(12px + env(safe-area-inset-top)); }
 
 /* ---------- 3. HEADER ---------- */
 .app-header{
@@ -95,37 +96,20 @@ main{
 .app-header h1{ margin:0; font-size:16.5px; letter-spacing:.2px; color:#59303E; }
 .app-header .sub{ color:var(--muted); font-size:12px; margin-top:1px; }
 
-/* ---------- 3b. HOME BACKDROP — pastel gradient, photo layered on top ----------
+/* ---------- 3b. HOME BACKDROP — radial orange → light pink → dark pink ----------
    Scoped to .stage so it stays inside the iPhone frame on a wide screen. */
 body.tab-now .stage{
-  --pastel:linear-gradient(150deg,#FFF1EA,#FBE4EC 55%,#EEE8FB);
-  background-image:var(--pastel);
-  background-size:cover; background-position:center; background-repeat:no-repeat;
+  background-image:radial-gradient(120% 100% at 14% 0%,
+    #FF9E44 0%, #FFC49A 14%, #F9C0D0 38%, #DE7FA6 64%, #B0346A 100%);
 }
-body.tab-now.k-food    .stage{ --pastel:linear-gradient(150deg,#FFE9D2,#FFD8E2 55%,#F3E4FF); }
-body.tab-now.k-disney  .stage{ --pastel:linear-gradient(150deg,#EFE3FF,#F6DCEC 55%,#E3EAFF); }
-body.tab-now.k-market  .stage{ --pastel:linear-gradient(150deg,#FFEFD2,#FFE1CF 55%,#F6E6FF); }
-body.tab-now.k-taxi    .stage,
-body.tab-now.k-train   .stage,
-body.tab-now.k-flight  .stage{ --pastel:linear-gradient(150deg,#E7EDF6,#EDE7F6 55%,#FDE9F0); }
-body.tab-now.k-cablecar .stage{ --pastel:linear-gradient(150deg,#DFF1F8,#E7EDFB 55%,#FBE7F1); }
-body.tab-now.k-buddha  .stage{ --pastel:linear-gradient(150deg,#FBF0DA,#F7E4D6 55%,#F3E9FF); }
-body.tab-now.k-hotel   .stage{ --pastel:linear-gradient(150deg,#FFE9EF,#F6E7FA 55%,#E9F0FB); }
-
-/* the picture sits ON TOP of the gradient — pictures with a clear background let it show through */
-body.tab-now.has-img .stage{ background-image:var(--home-img), var(--pastel); }
+/* a picture still layers on top of the gradient */
+body.tab-now.has-img .stage{ background-image:var(--home-img), radial-gradient(120% 100% at 14% 0%,
+    #FF9E44 0%, #FFC49A 14%, #F9C0D0 38%, #DE7FA6 64%, #B0346A 100%); }
 body.tab-now.has-img .stage::before{
   content:""; position:absolute; inset:0; z-index:0; pointer-events:none;
   background:linear-gradient(180deg, rgba(24,12,20,.46), rgba(24,12,20,.24) 45%, rgba(24,12,20,.62));
 }
-body.tab-now main, body.tab-now .app-header{ position:relative; z-index:1; }
-body.tab-now .app-nav{ z-index:3; }
-body.tab-now.has-img .app-header{
-  background:linear-gradient(180deg, rgba(20,10,17,.34), rgba(20,10,17,.12));
-  border-bottom-color:rgba(255,255,255,.16);
-}
-body.tab-now.has-img .app-header h1{ color:#fff; }
-body.tab-now.has-img .app-header .sub{ color:rgba(255,255,255,.74); }
+body.tab-now main, body.tab-now .app-nav{ position:relative; z-index:1; }
 body.tab-now.has-img h2.section{ color:rgba(255,255,255,.88); }
 
 /* ---------- 3c. LIQUID GLASS — every card sitting on the backdrop ---------- */
@@ -407,26 +391,38 @@ a.btn:active, button.btn:active{ transform:scale(.95); background:#F7DEE6; }
 .empty{ color:var(--muted); text-align:center; padding:28px 10px; font-size:13.5px; }
 .hint{ color:var(--muted); font-size:12px; text-align:center; margin:22px 6px 0; }
 
-/* ---------- 12. BOTTOM NAV ---------- */
+/* ---------- 12. BOTTOM NAV — the glass footer ---------- */
 .app-nav{
   position:relative; z-index:20; flex:0 0 auto;
-  display:flex; background:rgba(255,250,247,.55);
-  -webkit-backdrop-filter:blur(24px) saturate(180%); backdrop-filter:blur(24px) saturate(180%);
-  border-top:1px solid rgba(255,255,255,.5);
-  box-shadow:0 -6px 24px -16px rgba(140,95,105,.5), inset 0 1px 0 rgba(255,255,255,.7);
-  padding:6px 4px calc(6px + env(safe-area-inset-bottom));
+  display:flex; gap:8px;
+  padding:10px 12px calc(10px + env(safe-area-inset-bottom));
+  background:rgba(255,255,255,.16);
+  -webkit-backdrop-filter:blur(28px) saturate(180%); backdrop-filter:blur(28px) saturate(180%);
+  border-top:1px solid rgba(255,255,255,.42);
+  box-shadow:0 -8px 28px -20px rgba(60,16,38,.6), inset 0 1px 0 rgba(255,255,255,.55);
 }
 .app-nav button{
-  flex:1; background:none; border:0; color:var(--muted); font:inherit;
-  padding:8px 2px 7px; border-radius:14px; cursor:pointer; min-height:var(--tap);
+  flex:1; font:inherit; cursor:pointer;
+  border-radius:16px; padding:9px 4px; min-height:var(--tap);
+  background:rgba(255,255,255,.20); border:1px solid rgba(255,255,255,.34);
+  -webkit-backdrop-filter:blur(12px) saturate(160%); backdrop-filter:blur(12px) saturate(160%);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.45);
+  color:rgba(255,255,255,.82); font-weight:650;
   display:flex; flex-direction:column; align-items:center; justify-content:center; gap:3px;
-  transition:color .15s ease, background .15s ease;
+  transition:background .15s ease, color .15s ease;
 }
 .app-nav svg{ width:23px; height:23px; stroke:currentColor; fill:none;
   stroke-width:1.9; stroke-linecap:round; stroke-linejoin:round; }
 .app-nav button span{ font-size:10.5px; letter-spacing:.1px; }
-.app-nav button:active{ background:#F6E5EA; }
-.app-nav button.on{ color:var(--accent); background:var(--accent-soft); font-weight:700; }
+.app-nav button:active{ background:rgba(255,255,255,.34); }
+.app-nav button.on{ background:rgba(255,255,255,.46); color:#8E2F5E; border-color:rgba(255,255,255,.6); }
+
+/* outside the Home tab the footer sits on the cream page — keep it readable there */
+body:not(.tab-now) .app-nav{
+  background:rgba(255,250,247,.7); border-top-color:var(--line);
+}
+body:not(.tab-now) .app-nav button{ background:rgba(255,255,255,.6); border-color:var(--line); color:var(--muted); }
+body:not(.tab-now) .app-nav button.on{ background:var(--accent-soft); color:var(--accent); border-color:transparent; }
 
 /* ---------- 13. DESKTOP NICE-TO-HAVES ---------- */
 @media (hover:hover){
