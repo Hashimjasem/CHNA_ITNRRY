@@ -36,6 +36,8 @@ for (const raw of text.split(/\r?\n/)) {
       it.q = q; it.c = c;
     }
   }
+  const img = (f[5] || "").replace(/^img:/i, "").trim();
+  if (img) it.img = img;
   items.push(it);
 }
 
@@ -50,6 +52,7 @@ for (const it of items) {
   if (it.q)     p.push(`q:${q(it.q)}`);
   if (it.c)     p.push(`c:${q(it.c)}`);
   if (it.gm)    p.push(`gm:${q(it.gm)}`);
+  if (it.img)   p.push(`img:${q(it.img)}`);
   if (it.tags)   p.push(`tags:${JSON.stringify(it.tags)}`);
   out += "  {" + p.join(", ") + "},\n";
 }

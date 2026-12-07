@@ -80,6 +80,7 @@ function nearUrl(p){
 
 /* ---- Home screen pieces ---- */
 let viewIdx = null;   // null = follow the clock · a number = previewing that stop
+let homeImg = null;   // whole-page background for the Home tab (assets/<name>.webp)
 
 function heroArt(kind){
   const a=(typeof ART!=="undefined" && ART[kind]) || (typeof ART!=="undefined" && ART.landmark) || "";
@@ -88,8 +89,10 @@ function heroArt(kind){
 
 function screenHero(item,label,timeText,next,isLive,nextIdx){
   const kind=kindOf(item);
-  return `<section class="screen-hero kind-${kind}">
-    ${heroArt(kind)}
+  const img = (item && item.img) ? "assets/"+item.img+".webp" : null;
+  homeImg = img;
+  return `<section class="screen-hero kind-${kind}${img ? " has-img" : ""}">
+    ${img ? "" : heroArt(kind)}
     ${isLive ? "" : `<button class="live-pill" data-live>Live</button>`}
     <div class="hero-k">${esc(label)}</div>
     <div class="hero-time"${isLive ? ' id="nowClock"' : ""}>${esc(timeText)}</div>
@@ -166,6 +169,7 @@ function renderNow(){
   const first=ITEMS[0].d, last=ITEMS[ITEMS.length-1].d;
 
   if(today>last){
+    homeImg=null;
     return `<section class="screen-hero kind-hotel">${heroArt("hotel")}
       <div class="hero-k">Trip complete</div><div class="hero-time">✓</div>
       <div class="hero-title">Safe travels home</div></section>` + bentoHtml();
@@ -175,6 +179,7 @@ function renderNow(){
     return screenHero(day1[0],"Up next",day1[0].t,day1[1],false,1) + bentoHtml();
   }
   if(!list.length){
+    homeImg=null;
     return `<section class="screen-hero kind-landmark">${heroArt("landmark")}
       <div class="hero-k">Free day</div><div class="hero-time" id="nowClock">${hhmm(now)}</div>
       <div class="hero-title">Nothing scheduled</div></section>` + bentoHtml();
@@ -258,6 +263,8 @@ function paint(){
   document.querySelectorAll(".app-nav button")
     .forEach(b=>b.classList.toggle("on", b.dataset.tab===tab));
   document.body.classList.toggle("tab-now", tab==="now");
+  document.body.classList.toggle("has-img", tab==="now" && !!homeImg);
+  if(tab==="now" && homeImg) document.documentElement.style.setProperty("--home-img", 'url("'+homeImg+'")');
   if(tab==="now"){ lastKey = nowKey(); fitScreen(); }
   else document.documentElement.style.removeProperty("--screen-h");
   window.scrollTo({top:0});
