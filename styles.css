@@ -204,9 +204,10 @@ body.tab-now.preview main{ overflow-y:auto; padding-bottom:22px; }
 .d-date{ font-size:18.5px; font-weight:750; }
 
 .nowcard{ flex:1 1 auto; min-height:0; display:flex; flex-direction:column; }
-.nc-label{ font-size:12.5px; font-weight:800; color:#CBFB6A; }
+/* only the picture absorbs the squeeze — label, title and bar must keep their height */
+.nc-label{ flex:0 0 auto; font-size:12.5px; font-weight:800; color:#CBFB6A; }
 .nc-img{
-  flex:1 1 auto; min-height:64px; margin:10px 0; border-radius:16px;
+  flex:1 1 auto; min-height:44px; margin:10px 0; border-radius:16px;
   background-color:rgba(255,255,255,.22); background-size:cover; background-position:center;
   display:flex; align-items:center; justify-content:center; overflow:hidden;
 }
@@ -216,9 +217,15 @@ body.tab-now.preview main{ overflow-y:auto; padding-bottom:22px; }
 }
 /* every ART svg is a 120x90 viewBox — size by HEIGHT so it can't overflow the box */
 .nc-img svg{ height:72%; aspect-ratio:120 / 90; width:auto; display:block; }
-.nc-title{ font-size:20.5px; font-weight:800; line-height:1.2; }
-.nc-bar{ height:9px; border-radius:99px; background:rgba(255,255,255,.34); margin-top:12px; overflow:hidden; }
-.nc-bar > i{ display:block; height:100%; border-radius:99px; background:#8BE04E; }
+.nc-title{ flex:0 0 auto; font-size:20.5px; font-weight:800; line-height:1.2; }
+.nc-bar{
+  flex:0 0 auto; height:10px; margin-top:12px; border-radius:99px; overflow:hidden;
+  background:rgba(255,255,255,.42);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.5);
+}
+.nc-bar > i{ display:block; height:100%; border-radius:99px;
+  background:linear-gradient(180deg,#A4EC5B,#7ACC3F);
+  box-shadow:0 0 0 1px rgba(255,255,255,.35) inset; }
 
 .stepcard{ cursor:pointer; transition:transform .08s ease; }
 .stepcard:active{ transform:scale(.99); }
@@ -501,4 +508,21 @@ a.btn:active, button.btn:active{ background:rgba(255,255,255,.42); }
   background-image:linear-gradient(150deg, rgba(255,255,255,.16), rgba(255,255,255,.02));
   border:1px solid rgba(255,255,255,.26);
   box-shadow:inset 0 1px 0 rgba(255,255,255,.34), 0 18px 38px -28px rgba(60,16,38,.75);
+}
+
+
+/* ---------- 15. SHORT VIEWPORTS ----------
+   A real iPhone loses ~93px to the safe areas. Tighten the stack so the
+   Now card can never overflow and swallow the progress bar. */
+@media (max-height:740px){
+  .datecard{ padding:12px 16px 13px; }
+  .d-time{ font-size:38px; letter-spacing:-1.5px; }
+  .d-day, .d-date{ font-size:16px; }
+  .d-day{ margin-top:6px; }
+  .nc-title{ font-size:18px; }
+  .nc-bar{ margin-top:9px; height:9px; }
+  .stepcard{ padding:11px 14px; }
+  .sc-range{ font-size:21px; }
+  .sc-title{ font-size:13.5px; }
+  .sc-place{ font-size:12px; }
 }
