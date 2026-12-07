@@ -9,6 +9,7 @@ A single-page, installable trip app: **Guangzhou · Shenzhen · Hong Kong**, Dec
 | **`itinerary.txt`** | **The itinerary** — plain-text document you can edit | **to change plans** |
 | `data.js` | The same itinerary in the form the app loads (generated) | via the sync command |
 | `config.js` | City names + the "Close by" picks per area | to change nearby suggestions |
+| `assets/` | Background pictures, `<name>.webp` | to add/swap images |
 | `styles.css` | All visual styling | to make it pretty |
 | `app.js` | Logic | rarely |
 | `index.html` | Markup shell only | rarely |
@@ -60,9 +61,10 @@ Open the URL in the phone browser → **Add to Home Screen**. Opens full-screen 
 ```
 
 - **Day header:** `== YYYY-MM-DD | Day heading | city`
-- **Stop:** `TIME | Title | Place | Note | Map` (last fields optional)
+- **Stop:** `TIME | Title | Place | Note | Map | Image` (last fields optional)
 - **Map:** a Chinese place name → Amap · `gm:English name` → Google Maps · add `@guangzhou` to force a stop's city
-- **Tags:** `#halal` · `#hk` · `#tbc` · `#train`
+- **Image:** `img:<name>` → uses `assets/<name>.webp` as the **whole-page background** of the Home screen while that stop is current. Leave it off and the built-in line art is used. Add pictures by dropping `<name>.webp` into `assets/` and adding the field.
+- **Tags:** `#halal` · `#hk` · `#tbc` · `#train` · `#vintage`
 - **Comments:** lines starting with `#`, or text after `//`
 
 Malformed lines are skipped, so a typo costs one row, not the app.
