@@ -123,6 +123,39 @@ function bentoHtml(){
   </div>`;
 }
 
+/* ---- sleep card ---- */
+function nextDayFirst(){
+  const today=dstr(new Date());
+  const days=[...new Set(ITEMS.map(i=>i.d))].sort();
+  const nd=days.find(x=>x>today);
+  if(!nd) return null;
+  return sorted(ITEMS.filter(i=>i.d===nd))[0] || null;
+}
+
+function sleepCard(){
+  const bed=(typeof SLEEP!=="undefined" && SLEEP.bed) || "23:00";
+  const mins=new Date().getHours()*60+new Date().getMinutes();
+  const bedMins=minutes(bed);
+  const late=mins>=bedMins;
+  const nd=nextDayFirst();
+  const pad2=n=>String(n).padStart(2,"0");
+  let sub;
+  if(nd){
+    let win=minutes(nd.t)-bedMins; win=((win%1440)+1440)%1440;
+    sub=`${Math.floor(win/60)}h ${pad2(win%60)}m until ${nd.t} · ${nd.place||nd.title}`;
+  } else {
+    sub="Last night — flight home tomorrow";
+  }
+  return `<div class="sleep-card${late?" late":""}">
+    <div class="sc-art">${(typeof ART!=="undefined" && ART.moon) || ""}</div>
+    <div class="sc-txt">
+      <div class="sc-k">Sleep${late ? " · wind down" : ""}</div>
+      <div class="sc-main">Bed by ${esc(bed)}</div>
+      <div class="sc-sub">${esc(sub)}</div>
+    </div>
+  </div>`;
+}
+
 /* ---- views ---- */
 
 function renderNow(){
@@ -133,16 +166,16 @@ function renderNow(){
   if(today>last){
     return `<section class="screen-hero kind-hotel">${heroArt("hotel")}
       <div class="hero-k">Trip complete</div><div class="hero-time">✓</div>
-      <div class="hero-title">Safe travels home</div></section>` + bentoHtml();
+      <div class="hero-title">Safe travels home</div></section>` + sleepCard() + bentoHtml();
   }
   if(!list.length && today<first){
     const day1=sorted(ITEMS.filter(i=>i.d===first));
-    return screenHero(day1[0],"Up next",day1[0].t,day1[1],false,1) + bentoHtml();
+    return screenHero(day1[0],"Up next",day1[0].t,day1[1],false,1) + sleepCard() + bentoHtml();
   }
   if(!list.length){
     return `<section class="screen-hero kind-landmark">${heroArt("landmark")}
       <div class="hero-k">Free day</div><div class="hero-time" id="nowClock">${hhmm(now)}</div>
-      <div class="hero-title">Nothing scheduled</div></section>` + bentoHtml();
+      <div class="hero-title">Nothing scheduled</div></section>` + sleepCard() + bentoHtml();
   }
 
   let liveIdx=-1;
@@ -156,7 +189,7 @@ function renderNow(){
   const label    = isLive ? (liveIdx>=0 ? "Right now" : "Up next in "+(minutes(list[0].t)-mins)+" min") : "Coming up";
   const timeText = isLive ? hhmm(now) : shown.t;
 
-  return screenHero(shown,label,timeText,next,isLive,showIdx+1) + bentoHtml();
+  return screenHero(shown,label,timeText,next,isLive,showIdx+1) + sleepCard() + bentoHtml();
 }
 
 function renderNext(){

@@ -67,5 +67,11 @@ const ART = {
     <circle cx="60" cy="26" r="11"/>
     <path d="M60 37v20M44 46h32M46 66l14-9 14 9"/>
     <path d="M30 78h60"/>
-    <path d="M60 15v-6M52 12a11 11 0 0116 0"/></svg>`
+    <path d="M60 15v-6M52 12a11 11 0 0116 0"/></svg>`,
+
+  moon: `<svg viewBox="0 0 120 90" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="56" cy="46" r="26"/>
+    <path d="M80 28a26 26 0 000 36"/>
+    <path d="M96 20l2 5 5 2-5 2-2 5-2-5-5-2 5-2z"/>
+    <path d="M26 58l1.5 4 4 1.5-4 1.5-1.5 4-1.5-4-4-1.5 4-1.5z"/></svg>`
 };

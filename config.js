@@ -27,6 +27,9 @@ const AREA_LABEL = {
 };
 const CAT_LABEL = { halal:"Halal food", matcha:"Matcha", dessert:"Dessert", seven:"7-Eleven" };
 
+/* Target bedtime shown on the Home sleep card (24h, local) */
+const SLEEP = { bed: "23:00" };
+
 const NEARBY = {
   luohu: [
     {cat:"halal",   name:"Zhongfa Yuan Halal (Chunfeng Rd)", q:"中发源清真餐厅 春风路", c:"shenzhen"},
