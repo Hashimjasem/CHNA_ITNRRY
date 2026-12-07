@@ -2,6 +2,9 @@
    Edit itinerary.txt, then run:  node tools/txt2data.js  */
 
 const ITEMS = [
+  {d:"2026-12-08", t:"00:00", title:"Sleep", place:"Luohu hotel, Sungang", note:"Down for the night.", q:"中民时代广场", c:"shenzhen"},
+  {d:"2026-12-08", t:"07:30", title:"Morning Routine", place:"Luohu hotel, Sungang", note:"Up, washed, out the door.", q:"中民时代广场", c:"shenzhen"},
+  {d:"2026-12-08", t:"08:30", title:"7-Eleven refreshments", place:"Dongmen South Rd, Luohu", note:"Water, snacks, cash — before a long day of markets.", q:"7-11便利店 东门南路3047号", c:"shenzhen"},
   {d:"2026-12-08", t:"09:30", title:"Huaqiangbei electronics market", place:"Futian", note:"GPU repair drop-off here — expect ¥150–700, done same/next day.", q:"华强北", c:"shenzhen"},
   {d:"2026-12-08", t:"11:00", title:"Retro cameras & CCDs — Modern Windows", place:"华强北路1080号", note:"Second-hand film cameras, CCD compacts, retro digital. The vintage pick of Huaqiangbei.", q:"现代之窗数码广场", c:"shenzhen", tags:["vintage"]},
   {d:"2026-12-08", t:"12:30", title:"Lunch — halal (Futian)", place:"Meilin / Huaqiangbei cluster", q:"上梅林", c:"shenzhen", img:"chinesefood", tags:["halal"]},
