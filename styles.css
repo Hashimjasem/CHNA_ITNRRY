@@ -119,7 +119,7 @@ body.tab-now main{
 
 /* up-next line — INSIDE the card, tap to advance the card */
 .hero-next{
-  margin-top:auto; display:flex; align-items:center; gap:8px;
+  display:flex; align-items:center; gap:8px;
   padding:10px 12px; border-radius:13px; cursor:pointer;
   background:rgba(255,255,255,.18); border:1px solid rgba(255,255,255,.30);
   position:relative; z-index:1; transition:transform .08s ease;
@@ -145,6 +145,18 @@ body.tab-now main{
   padding:14px 0; border-bottom:1px solid var(--line);
 }
 .item:last-child{ border-bottom:0; }
+.item.past{ opacity:.42; filter:saturate(.55); }
+.item.current{
+  background:linear-gradient(135deg, rgba(224,112,143,.20), rgba(255,255,255,.72));
+  -webkit-backdrop-filter:blur(12px) saturate(150%);
+  backdrop-filter:blur(12px) saturate(150%);
+  border-bottom-color:transparent; border-radius:16px;
+  padding-left:13px; padding-right:13px;
+  box-shadow:0 10px 28px -16px rgba(196,87,124,.75), inset 0 0 0 1px rgba(224,112,143,.45);
+  margin:2px 0;
+}
+.item.current .time{ color:var(--accent-2); }
+.item.current .title{ color:#3A2129; }
 .item .time{
   font-variant-numeric:tabular-nums; color:var(--accent-2); font-weight:700;
   font-size:13.5px; min-width:46px; padding-top:2px;
@@ -201,20 +213,23 @@ a.btn:active, button.btn:active{ transform:scale(.95); background:#F7DEE6; }
 }
 .tile:active{ transform:scale(.97); }
 
-/* ---------- 10. SLEEP CARD ---------- */
-.sleep-card{
-  flex:0 0 auto; display:flex; align-items:center; gap:12px;
-  padding:12px 14px; border-radius:16px;
-  background:linear-gradient(120deg,#2E2A45,#171428); color:#EDE9FB;
-  box-shadow:var(--shadow);
+/* ---------- 10. HERO FOOT — up-next + sleep rows, inside the hero card ---------- */
+.hero-foot{ margin-top:auto; display:flex; flex-direction:column; gap:8px; position:relative; z-index:1; }
+
+.hero-sleep{
+  display:flex; align-items:center; gap:10px;
+  padding:9px 12px; border-radius:13px;
+  background:rgba(18,14,30,.46); border:1px solid rgba(255,255,255,.18);
+  color:#F3EFFC; -webkit-backdrop-filter:blur(6px); backdrop-filter:blur(6px);
 }
-.sleep-card.late{ background:linear-gradient(120deg,#3B2E55,#1E1830); }
-.sc-art{ width:40px; height:40px; flex:0 0 auto; color:#C7BDF2; }
-.sc-art svg{ width:100%; height:100%; display:block; }
-.sc-txt{ min-width:0; }
-.sc-k{ font-size:9.5px; text-transform:uppercase; letter-spacing:1.1px; font-weight:750; opacity:.72; }
-.sc-main{ font-size:15px; font-weight:750; margin-top:1px; }
-.sc-sub{ font-size:12px; opacity:.72; margin-top:2px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.hero-sleep.late{ background:rgba(32,23,52,.62); }
+.hs-art{ width:28px; height:28px; flex:0 0 auto; color:#D6CCF6; }
+.hs-art svg{ width:100%; height:100%; display:block; }
+.hs-txt{ min-width:0; flex:1; }
+.hs-top{ display:flex; align-items:baseline; gap:7px; }
+.hs-k{ font-size:9px; text-transform:uppercase; letter-spacing:1.1px; font-weight:750; opacity:.8; }
+.hs-main{ font-size:13px; font-weight:750; }
+.hs-sub{ font-size:11px; opacity:.74; margin-top:1px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
 
 /* ---------- 11. FULL TAB — collapsed day accordion ---------- */
 .fullbar{ display:flex; justify-content:flex-end; margin:12px 0 2px; }

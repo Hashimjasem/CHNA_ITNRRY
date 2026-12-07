@@ -95,12 +95,15 @@ function screenHero(item,label,timeText,next,isLive,nextIdx){
     <div class="hero-time"${isLive ? ' id="nowClock"' : ""}>${esc(timeText)}</div>
     <div class="hero-title">${esc(item.title)}${tagHtml(item)}</div>
     <div class="hero-place">${esc(item.place||"")}</div>
-    ${next ? `<div class="hero-next" data-next="${nextIdx}">
-      <span class="hn-k">Up next</span>
-      <span class="hn-t">${esc(next.t)}</span>
-      <span class="hn-d">${esc(next.title)}</span>
-      <span class="hn-a">→</span>
-    </div>` : ""}
+    <div class="hero-foot">
+      ${next ? `<div class="hero-next" data-next="${nextIdx}">
+        <span class="hn-k">Up next</span>
+        <span class="hn-t">${esc(next.t)}</span>
+        <span class="hn-d">${esc(next.title)}</span>
+        <span class="hn-a">→</span>
+      </div>` : ""}
+      ${sleepRow()}
+    </div>
   </section>`;
 }
 
@@ -132,7 +135,7 @@ function nextDayFirst(){
   return sorted(ITEMS.filter(i=>i.d===nd))[0] || null;
 }
 
-function sleepCard(){
+function sleepRow(){
   const bed=(typeof SLEEP!=="undefined" && SLEEP.bed) || "23:00";
   const mins=new Date().getHours()*60+new Date().getMinutes();
   const bedMins=minutes(bed);
@@ -146,12 +149,11 @@ function sleepCard(){
   } else {
     sub="Last night — flight home tomorrow";
   }
-  return `<div class="sleep-card${late?" late":""}">
-    <div class="sc-art">${(typeof ART!=="undefined" && ART.moon) || ""}</div>
-    <div class="sc-txt">
-      <div class="sc-k">Sleep${late ? " · wind down" : ""}</div>
-      <div class="sc-main">Bed by ${esc(bed)}</div>
-      <div class="sc-sub">${esc(sub)}</div>
+  return `<div class="hero-sleep${late?" late":""}">
+    <div class="hs-art">${(typeof ART!=="undefined" && ART.moon) || ""}</div>
+    <div class="hs-txt">
+      <div class="hs-top"><span class="hs-k">Sleep${late ? " · wind down" : ""}</span><span class="hs-main">Bed by ${esc(bed)}</span></div>
+      <div class="hs-sub">${esc(sub)}</div>
     </div>
   </div>`;
 }
@@ -166,16 +168,16 @@ function renderNow(){
   if(today>last){
     return `<section class="screen-hero kind-hotel">${heroArt("hotel")}
       <div class="hero-k">Trip complete</div><div class="hero-time">✓</div>
-      <div class="hero-title">Safe travels home</div></section>` + sleepCard() + bentoHtml();
+      <div class="hero-title">Safe travels home</div></section>` + bentoHtml();
   }
   if(!list.length && today<first){
     const day1=sorted(ITEMS.filter(i=>i.d===first));
-    return screenHero(day1[0],"Up next",day1[0].t,day1[1],false,1) + sleepCard() + bentoHtml();
+    return screenHero(day1[0],"Up next",day1[0].t,day1[1],false,1) + bentoHtml();
   }
   if(!list.length){
     return `<section class="screen-hero kind-landmark">${heroArt("landmark")}
       <div class="hero-k">Free day</div><div class="hero-time" id="nowClock">${hhmm(now)}</div>
-      <div class="hero-title">Nothing scheduled</div></section>` + sleepCard() + bentoHtml();
+      <div class="hero-title">Nothing scheduled</div></section>` + bentoHtml();
   }
 
   let liveIdx=-1;
@@ -189,35 +191,23 @@ function renderNow(){
   const label    = isLive ? (liveIdx>=0 ? "Right now" : "Up next in "+(minutes(list[0].t)-mins)+" min") : "Coming up";
   const timeText = isLive ? hhmm(now) : shown.t;
 
-  return screenHero(shown,label,timeText,next,isLive,showIdx+1) + sleepCard() + bentoHtml();
-}
-
-function renderNext(){
-  const now=new Date(), today=dstr(now), mins=now.getHours()*60+now.getMinutes();
-  const days=[...new Set(ITEMS.map(i=>i.d))];
-  let upcoming=[];
-  for(const d of days){
-    for(const it of sorted(ITEMS.filter(i=>i.d===d))){
-      if(d>today || (d===today && minutes(it.t)>mins)) upcoming.push(it);
-    }
-    if(upcoming.length>=6) break;
-  }
-  if(!upcoming.length) return `<div class="empty">Nothing left — enjoy the last evening.</div>`;
-  let html=`<h2 class="section">Up next</h2>`, lastDay=null;
-  for(const it of upcoming.slice(0,6)){
-    if(it.d!==lastDay){ html+=`<div class="day">${DAY_LABEL[it.d]||it.d}</div>`; lastDay=it.d; }
-    html+=itemHtml(it);
-  }
-  return html;
+  return screenHero(shown,label,timeText,next,isLive,showIdx+1) + bentoHtml();
 }
 
 function renderToday(){
-  const today=dstr(new Date());
-  if(!ITEMS.some(i=>i.d===today)){
+  const now=new Date(), today=dstr(now), mins=now.getHours()*60+now.getMinutes();
+  const list=sorted(ITEMS.filter(i=>i.d===today));
+  if(!list.length){
     return `<div class="empty">No plan for today (${today}).</div>`
-      + `<h2 class="section">Today = trip day 1?</h2>` + dayBlock(ITEMS[0].d);
+      + `<h2 class="section">Trip day 1</h2>` + dayBlock(ITEMS[0].d);
   }
-  return dayBlock(today);
+  const html=list.map((it,i)=>{
+    const start=minutes(it.t);
+    const end=(i+1<list.length)?minutes(list[i+1].t):start+60;
+    const cls=(mins>=start && mins<end) ? "current" : (mins>=end ? "past" : "");
+    return itemHtml(it,cls);
+  }).join("");
+  return `<div class="day">${esc(DAY_LABEL[today]||today)}</div>`+html;
 }
 
 /* Full tab: collapsed day accordion. Open days remembered across renders. */
@@ -243,7 +233,7 @@ function renderFull(){
 
 /* ---- wiring ---- */
 
-const RENDER = { now:renderNow, next:renderNext, today:renderToday, full:renderFull };
+const RENDER = { now:renderNow, today:renderToday, full:renderFull };
 let tab = "now";
 let lastKey = "";
 
