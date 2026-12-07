@@ -340,10 +340,25 @@ function nowKey(){
 
 function fitScreen(){}
 
+/* the nav highlight slides to the active icon — spring easing does the bounce */
+let navIndReady = false;
+function moveNavInd(){
+  const nav = document.querySelector(".app-nav");
+  const ind = nav && nav.querySelector(".nav-ind");
+  const b   = nav && nav.querySelector("button.on");
+  if(!ind || !b) return;
+  const nr = nav.getBoundingClientRect(), br = b.getBoundingClientRect();
+  if(!navIndReady) ind.style.transition = "none";     // no slide on first paint
+  ind.style.width = br.width + "px";
+  ind.style.transform = "translateX(" + Math.round(br.left - nr.left - nav.clientLeft) + "px)";
+  if(!navIndReady){ void ind.offsetWidth; ind.style.transition = ""; navIndReady = true; }
+}
+
 function paint(){
   document.getElementById("view").innerHTML = RENDER[tab]();
   document.querySelectorAll(".app-nav button")
     .forEach(b=>b.classList.toggle("on", b.dataset.tab===tab));
+  moveNavInd();
   const isHome = tab==="now";
   const isPreview = isHome && viewIdx!=null;
   document.body.className = isHome
@@ -397,7 +412,8 @@ function tick(){
   if(el) el.textContent = hhmm(new Date());
 }
 
-window.addEventListener("orientationchange",()=>{ if(tab==="now") setTimeout(paint,250); });
+window.addEventListener("resize", moveNavInd);
+window.addEventListener("orientationchange",()=>{ if(tab==="now") setTimeout(paint,250); else setTimeout(moveNavInd,250); });
 
 tick(); paint();
 setInterval(tick, 15000);

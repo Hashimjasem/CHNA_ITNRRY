@@ -406,20 +406,31 @@ a.btn:active, button.btn:active{ transform:scale(.95); background:#F7DEE6; }
              inset 0 1px 0 rgba(255,255,255,.6),
              inset 0 -10px 24px -18px rgba(255,255,255,.35);
 }
+/* the highlight is one pane that slides to whichever icon you tap */
+.nav-ind{
+  position:absolute; left:0; top:7px; height:calc(100% - 14px); width:0;
+  border-radius:19px; pointer-events:none; z-index:0;
+  background:rgba(255,255,255,.5);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.75), inset 0 0 0 1px rgba(255,255,255,.35);
+  transition:transform .44s cubic-bezier(.34,1.56,.64,1),
+             width .44s cubic-bezier(.34,1.56,.64,1);
+  will-change:transform, width;
+}
+@media (prefers-reduced-motion: reduce){
+  .nav-ind{ transition:none; }
+}
 .app-nav button{
+  position:relative; z-index:1;
   flex:1; font:inherit; cursor:pointer; border:0; background:transparent;
   border-radius:19px; min-height:46px; padding:0;
   display:flex; align-items:center; justify-content:center;
   color:rgba(255,255,255,.82);
-  transition:background .15s ease, color .15s ease;
+  transition:color .2s ease;
 }
 .app-nav svg{ width:25px; height:25px; stroke:currentColor; fill:none;
   stroke-width:1.9; stroke-linecap:round; stroke-linejoin:round; }
-.app-nav button:active{ background:rgba(255,255,255,.28); }
-.app-nav button.on{
-  background:rgba(255,255,255,.5); color:#8E2F5E;
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.7);
-}
+.app-nav button:active{ background:rgba(255,255,255,.22); }
+.app-nav button.on{ background:transparent; color:#8E2F5E; }
 
 
 /* ---------- 13. DESKTOP NICE-TO-HAVES ---------- */
