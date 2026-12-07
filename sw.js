@@ -1,6 +1,9 @@
-// Simple app-shell service worker: cache-first, network fallback.
-const CACHE = "china-trip-v1";
-const ASSETS = ["./", "./index.html", "./manifest.json", "./icon-192.png", "./icon-512.png", "./apple-touch-icon.png"];
+// App-shell service worker: cache-first, network fallback.
+const CACHE = "china-trip-v2";
+const ASSETS = [
+  "./", "./index.html", "./styles.css", "./app.js", "./data.js",
+  "./manifest.json", "./icon-192.png", "./icon-512.png", "./apple-touch-icon.png"
+];
 
 self.addEventListener("install", e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(ASSETS)).then(() => self.skipWaiting()));
@@ -16,7 +19,7 @@ self.addEventListener("activate", e => {
 self.addEventListener("fetch", e => {
   const req = e.request;
   if (req.method !== "GET") return;
-  // Only handle our own origin; let map/deep links go straight to the network.
+  // Only handle our own origin; map / deep links go straight to the network.
   if (new URL(req.url).origin !== location.origin) return;
   e.respondWith(
     caches.match(req).then(hit => hit || fetch(req).then(res => {

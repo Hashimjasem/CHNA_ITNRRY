@@ -11,292 +11,31 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" href="icon-192.png">
 <link rel="manifest" href="manifest.json">
+<link rel="stylesheet" href="styles.css">
 <title>China Trip — Itinerary</title>
-<style>
-  :root{
-    --bg:#0b0f14; --card:#141b23; --card2:#1b242e; --line:#24303c;
-    --text:#e9eff6; --muted:#8b9bab; --accent:#f5a524; --accent2:#2dd4bf;
-    --now:#f5a524; --radius:16px;
-  }
-  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-  html,body{margin:0;height:100%}
-  body{
-    background:var(--bg); color:var(--text);
-    font:15px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,system-ui,sans-serif;
-    padding-bottom:calc(66px + env(safe-area-inset-bottom));
-  }
-  header{
-    position:sticky; top:0; z-index:10;
-    background:linear-gradient(180deg,rgba(11,15,20,.98),rgba(11,15,20,.9));
-    backdrop-filter:blur(8px);
-    padding:calc(12px + env(safe-area-inset-top)) 16px 10px;
-    border-bottom:1px solid var(--line);
-  }
-  header h1{margin:0;font-size:17px;letter-spacing:.2px}
-  header .sub{color:var(--muted);font-size:12.5px;margin-top:2px}
-  header .clock{float:right;text-align:right;font-variant-numeric:tabular-nums}
-  header .clock .t{font-size:15px;font-weight:600;color:var(--accent2)}
-  header .clock .d{font-size:11px;color:var(--muted)}
-  h2.section{font-size:12px;text-transform:uppercase;letter-spacing:.9px;color:var(--muted);
-    margin:18px 4px 8px;font-weight:600}
-  main{padding:0 12px 24px}
-  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
-    padding:14px;margin-bottom:10px}
-  .day{font-size:12px;color:var(--muted);margin:16px 4px 7px;font-weight:600;letter-spacing:.4px}
-  .item{background:var(--card);border:1px solid var(--line);border-radius:14px;
-    padding:11px 13px;margin-bottom:8px;display:flex;gap:12px;align-items:flex-start}
-  .item .time{font-variant-numeric:tabular-nums;color:var(--accent2);font-weight:600;
-    font-size:13px;min-width:46px;padding-top:1px}
-  .item .body{flex:1;min-width:0}
-  .item .title{font-weight:600;font-size:14.5px}
-  .item .place{color:var(--muted);font-size:12.5px;margin-top:1px;word-break:break-word}
-  .item .note{color:#c3ced9;font-size:12.5px;margin-top:4px}
-  .item.now{border-color:var(--now);box-shadow:0 0 0 1px var(--now) inset,0 6px 24px -10px rgba(245,165,36,.6)}
-  .item.now .time{color:var(--now)}
-  .tag{display:inline-block;font-size:10.5px;padding:2px 6px;border-radius:999px;
-    background:#2a3440;color:#c8d3de;margin-left:6px;vertical-align:middle}
-  .tag.tbc{background:#3a2c12;color:#f2c879}
-  .tag.hk{background:#2a2340;color:#c7bdf2}
-  .tag.halal{background:#12331f;color:#8ee6a8}
-  .row{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}
-  a.btn,button.btn{
-    font:inherit;font-size:12px;text-decoration:none;border:1px solid var(--line);
-    background:var(--card2);color:var(--text);padding:6px 11px;border-radius:999px;cursor:pointer;
-    display:inline-flex;align-items:center;gap:5px}
-  a.btn.nav{background:#12222b;border-color:#1e3b47;color:#7fd7e6}
-  .hero{background:linear-gradient(135deg,#132030,#0f1720);border:1px solid var(--line);
-    border-radius:var(--radius);padding:16px;margin-bottom:12px}
-  .hero .k{font-size:11px;text-transform:uppercase;letter-spacing:1px;color:var(--muted)}
-  .hero .big{font-size:19px;font-weight:700;margin-top:5px}
-  .hero .m{color:var(--muted);font-size:13px;margin-top:4px}
-  .empty{color:var(--muted);text-align:center;padding:26px 10px;font-size:13.5px}
-  nav{
-    position:fixed;left:0;right:0;bottom:0;z-index:20;
-    display:flex;background:rgba(15,20,26,.97);backdrop-filter:blur(10px);
-    border-top:1px solid var(--line);
-    padding:6px 6px calc(6px + env(safe-area-inset-bottom));
-  }
-  nav button{
-    flex:1;background:none;border:0;color:var(--muted);font:inherit;font-size:11px;
-    padding:7px 2px;border-radius:12px;cursor:pointer;display:flex;flex-direction:column;
-    align-items:center;gap:3px}
-  nav button .ic{font-size:17px;line-height:1}
-  nav button.on{color:var(--accent);background:#182028}
-  .hint{color:var(--muted);font-size:12px;text-align:center;margin:22px 6px 0}
-</style>
 </head>
 <body>
-<header>
-  <div class="clock">
-    <div class="t" id="clock">--:--</div>
-    <div class="d" id="clockDate">—</div>
-  </div>
-  <h1 id="tripTitle">China Trip</h1>
-  <div class="sub" id="tripSub">Guangzhou · Shenzhen · Hong Kong</div>
-</header>
 
-<main id="view"></main>
+  <header class="app-header">
+    <div class="clock">
+      <div class="t" id="clock">--:--</div>
+      <div class="d" id="clockDate">—</div>
+    </div>
+    <h1 id="tripTitle">China Trip</h1>
+    <div class="sub" id="tripSub">Guangzhou · Shenzhen · Hong Kong</div>
+  </header>
 
-<nav>
-  <button data-tab="now" class="on"><span class="ic">⏱</span>Now</button>
-  <button data-tab="next"><span class="ic">→</span>Up Next</button>
-  <button data-tab="today"><span class="ic">☀</span>Today</button>
-  <button data-tab="full"><span class="ic">☰</span>Full</button>
-</nav>
+  <main id="view"></main>
 
-<script>
-const CITY_CN = {shenzhen:"深圳", guangzhou:"广州", hongkong:""};
+  <nav class="app-nav">
+    <button data-tab="now" class="on"><span class="ic">⏱</span>Now</button>
+    <button data-tab="next"><span class="ic">→</span>Up Next</button>
+    <button data-tab="today"><span class="ic">☀</span>Today</button>
+    <button data-tab="full"><span class="ic">☰</span>Full</button>
+  </nav>
 
-/* Itinerary. `q` = Chinese map query (hidden; used for nav + copy). */
-const ITEMS = [
-  // ---- Mon 7 Dec : arrive Shenzhen
-  {d:"2026-12-07",t:"14:00",title:"Check out — Guangzhou hotel",place:"Guangzhou",note:"Head to a mainline station (Guangzhou East / Guangzhou Station)."},
-  {d:"2026-12-07",t:"14:30",title:"Train to Shenzhen (Luohu)",place:"Guangzhou → Shenzhen",note:"Intercity, ¥72, ~57–87 min. Passport is your ticket; use the staffed gate lane.",q:"深圳站",c:"shenzhen",tag:"train"},
-  {d:"2026-12-07",t:"16:15",title:"Arrive Shenzhen — Didi to hotel",place:"Shenzhen Station (Luohu) → Sungang",note:"~5 km, 10–15 min. Follow signs to the ride-hailing pickup zone.",q:"深圳站",c:"shenzhen"},
-  {d:"2026-12-07",t:"17:00",title:"Check in — drop bags",place:"Zhongmin Shidai Plaza A, Sungang East Rd, Luohu",note:"Nearest metro: Yuanling (Line 9), Exit D — ~3 min walk.",q:"中民时代广场",c:"shenzhen"},
-  {d:"2026-12-07",t:"18:30",title:"Dinner — Shenzhen Muslim Hotel Restaurant",place:"Wenjin Rd, Luohu",note:"Halal. ~¥150–260 for two. Line 9 from Yuanling → Wenjin.",q:"穆斯林宾馆清真餐厅",c:"shenzhen",tag:"halal"},
-  {d:"2026-12-07",t:"20:00",title:"Dongmen pedestrian street (stroll)",place:"Dongmen, Luohu",note:"1.3 km from hotel — walkable, no Didi needed.",q:"东门步行街",c:"shenzhen"},
-
-  // ---- Tue 8 Dec : Futian
-  {d:"2026-12-08",t:"09:30",title:"Huaqiangbei electronics market",place:"Futian",note:"GPU repair drop-off here — expect ¥150–700, done same/next day.",q:"华强北",c:"shenzhen"},
-  {d:"2026-12-08",t:"12:30",title:"Lunch — halal (Futian)",place:"Meilin / Huaqiangbei cluster",note:"e.g. SULTAN (Pakistani) or the Meilin cluster. Pick up the GPU if ready.",q:"上梅林",c:"shenzhen",tag:"halal"},
-  {d:"2026-12-08",t:"14:00",title:"One Avenue mall",place:"Futian",q:"卓悦中心",c:"shenzhen"},
-  {d:"2026-12-08",t:"16:00",title:"Book City (bookstore)",place:"Futian",note:"Shenzhen Book City Central — the big one.",q:"深圳书城中心城",c:"shenzhen"},
-  {d:"2026-12-08",t:"18:00",title:"Lianhuashan Park / Ping An Free Sky",place:"Futian",note:"Sunset skyline. Free park; Free Sky 116F is ticketed.",q:"莲花山公园",c:"shenzhen"},
-  {d:"2026-12-08",t:"19:30",title:"Dinner — halal (Futian)",place:"Futian",q:"上梅林",c:"shenzhen",tag:"halal"},
-
-  // ---- Wed 9 Dec : Hong Kong 1 (explore/shop)
-  {d:"2026-12-09",t:"06:45",title:"Didi to Luohu port",place:"Luohu, Shenzhen",note:"Port open 06:30–24:00.",q:"罗湖口岸",c:"shenzhen",tag:"hk"},
-  {d:"2026-12-09",t:"07:00",title:"Cross into Hong Kong (Lo Wu)",place:"Shenzhen → Hong Kong",note:"East Rail Line, HK$52.20, ~45–55 min. Passport only — no visa needed.",gm:"Lo Wu Control Point",tag:"hk"},
-  {d:"2026-12-09",t:"08:30",title:"Tsim Sha Tsui",place:"Kowloon",note:"Harbourfront, museums, Star Ferry.",gm:"Tsim Sha Tsui",tag:"hk"},
-  {d:"2026-12-09",t:"10:30",title:"Mong Kok — shopping",place:"Kowloon",note:"Ladies' Market, sneaker & gadget streets.",gm:"Mong Kok",tag:"hk"},
-  {d:"2026-12-09",t:"13:00",title:"Lunch",place:"Kowloon",note:"Judged on ingredients — halal options in TST/Kowloon.",gm:"Mong Kok",tag:"hk"},
-  {d:"2026-12-09",t:"14:30",title:"Central",place:"Hong Kong Island",note:"Mid-Levels escalator, IFC, harbour views.",gm:"Central Hong Kong",tag:"hk"},
-  {d:"2026-12-09",t:"16:00",title:"Sheung Wan",place:"Hong Kong Island",note:"PMQ, antiques lanes, cafés.",gm:"Sheung Wan",tag:"hk"},
-  {d:"2026-12-09",t:"19:00",title:"Return to Shenzhen via Luohu port",place:"Hong Kong → Shenzhen",note:"Port closes 24:00 — plenty of time.",q:"罗湖口岸",c:"shenzhen",tag:"hk"},
-
-  // ---- Thu 10 Dec : Nanshan
-  {d:"2026-12-10",t:"09:30",title:"Window of the World",place:"Nanshan / OCT",note:"Theme park of world landmarks. Splendid China is next door — doing both is too much.",q:"世界之窗",c:"shenzhen"},
-  {d:"2026-12-10",t:"12:30",title:"Lunch",place:"OCT area",q:"世界之窗",c:"shenzhen"},
-  {d:"2026-12-10",t:"14:00",title:"Nantou Ancient City",place:"Nanshan",note:"Restored old town, lanes and shops.",q:"南头古城",c:"shenzhen"},
-  {d:"2026-12-10",t:"16:00",title:"Shenzhen Talent Park",place:"Shenzhen Bay, Nanshan",note:"Waterfront, skyline views. Free.",q:"人才公园",c:"shenzhen"},
-  {d:"2026-12-10",t:"17:30",title:"MixC World",place:"Nanshan",note:"Mall + dining + the Bay area.",q:"万象天地",c:"shenzhen"},
-  {d:"2026-12-10",t:"19:00",title:"Dinner — 1001 Western Region @ OCT Harbour",place:"OCT Harbour (欢乐海岸), Nanshan",note:"Halal Uyghur; waterfront.",q:"欢乐海岸",c:"shenzhen",tag:"halal"},
-
-  // ---- Fri 11 Dec : TBC
-  {d:"2026-12-11",t:"09:30",title:"TBC — Gankeng Hakka Townlet  OR  Yunhai Angel Bay",place:"Gankeng (Longgang) or Yunhai (Dapeng)",note:"Decide: restored Hakka village (half-day, closer) vs new coastal resort + cliffside capsule train (full day, ~2 h each way).",q:"甘坑客家小镇",c:"shenzhen",tag:"tbc"},
-
-  // ---- Sat 12 Dec : Hong Kong 2 (Disneyland)
-  {d:"2026-12-12",t:"07:00",title:"HSR: Futian → West Kowloon",place:"Shenzhen → Hong Kong",note:"~14 min, ¥68. Book ahead — peak trains sell out.",q:"福田站",c:"shenzhen",tag:"hk"},
-  {d:"2026-12-12",t:"08:30",title:"MTR to Disneyland Resort",place:"West Kowloon → Sunny Bay → Disneyland",note:"Tung Chung Line → Sunny Bay → Disneyland Resort Line.",gm:"Hong Kong Disneyland",tag:"hk"},
-  {d:"2026-12-12",t:"10:00",title:"Hong Kong Disneyland",place:"Lantau",note:"~10:00–20:30. Tickets HK$669–939; buy on hongkongdisneyland.com. One day is enough.",gm:"Hong Kong Disneyland",tag:"hk"},
-  {d:"2026-12-12",t:"21:00",title:"Return — HSR to Futian",place:"Hong Kong → Shenzhen",note:"Last HSR ~23:30.",gm:"West Kowloon Station",tag:"hk"},
-
-  // ---- Sun 13 Dec : Shenzhen → Guangzhou
-  {d:"2026-12-13",t:"09:30",title:"Luohu — last shopping (Dongmen)",place:"Dongmen, Luohu",q:"东门步行街",c:"shenzhen"},
-  {d:"2026-12-13",t:"12:00",title:"Halal lunch near hotel",place:"Luohu",q:"穆斯林宾馆清真餐厅",c:"shenzhen",tag:"halal"},
-  {d:"2026-12-13",t:"13:55",title:"Check out — Shenzhen hotel",place:"Sungang, Luohu"},
-  {d:"2026-12-13",t:"14:20",title:"Didi to Futian station",place:"Luohu → Futian",note:"~20 min — Futian is near; no need for Shenzhen North.",q:"福田站",c:"shenzhen"},
-  {d:"2026-12-13",t:"14:45",title:"G-train → Guangzhou South",place:"Shenzhen → Guangzhou",note:"~35 min. Confirm your train leaves from Futian.",q:"广州南站",c:"guangzhou"},
-  {d:"2026-12-13",t:"15:30",title:"Arrive Guangzhou South",place:"Panyu, Guangzhou",q:"广州南站",c:"guangzhou"},
-  {d:"2026-12-13",t:"16:00",title:"TBC — Baomo Garden + Shawan Ancient Town",place:"Shawan, Panyu",note:"~25 min from Guangzhou South. Deciding whether to fit this here.",q:"沙湾古镇",c:"guangzhou",tag:"tbc"},
-  {d:"2026-12-13",t:"17:30",title:"Check in — hotel near Yongqing Fang",place:"Liwan, Guangzhou",q:"永庆坊",c:"guangzhou"},
-  {d:"2026-12-13",t:"18:30",title:"Yongqing Fang",place:"Liwan",note:"Restored old-quarter lanes.",q:"永庆坊",c:"guangzhou"},
-  {d:"2026-12-13",t:"19:30",title:"Lizhiwan Canal — lights + dinner",place:"Liwan",q:"荔枝湾",c:"guangzhou"},
-
-  // ---- Mon 14 Dec : Guangzhou (business)
-  {d:"2026-12-14",t:"08:30",title:"Didi to Zhongda fabric market",place:"Liwan → Haizhu",note:"~25 min.",q:"广州中大门",c:"guangzhou"},
-  {d:"2026-12-14",t:"09:00",title:"Fabric supplier tour",place:"Zhongda market, 82 Xingang West Rd, 5F",note:"Men's suiting fabric zone, 5th floor (whole floor).",q:"广州中大门",c:"guangzhou"},
-  {d:"2026-12-14",t:"10:40",title:"Hop to Kecun (Line 8)",place:"Zhongda → Kecun",note:"2 stops (~6 min) or short Didi.",q:"客村",c:"guangzhou"},
-  {d:"2026-12-14",t:"11:00",title:"Agent meeting",place:"Caizhi Mansion, 448 Guangzhou Ave South, Haizhu",note:"Nearest metro: Kecun (Lines 3/8) / Lujiang (Line 8).",q:"财智大厦",c:"guangzhou"},
-  {d:"2026-12-14",t:"12:30",title:"Lunch",place:"Haizhu",q:"客村",c:"guangzhou"},
-  {d:"2026-12-14",t:"14:00",title:"Canton Tower (or back to Liwan)",place:"Haizhu",note:"1.4 km from the agent.",q:"广州塔",c:"guangzhou"},
-  {d:"2026-12-14",t:"19:00",title:"Canton Tower light show — final evening",place:"Haizhu / Liwan",note:"Last usable evening before the flight.",q:"广州塔",c:"guangzhou"},
-
-  // ---- Tue 15 Dec : fly home
-  {d:"2026-12-15",t:"06:15",title:"Leave hotel → Baiyun Airport",place:"Liwan → Guangzhou Baiyun (CAN)",note:"~50–70 min. Leave 2 h+ before an international flight.",q:"广州白云国际机场",c:"guangzhou"},
-  {d:"2026-12-15",t:"10:15",title:"Flight home to Perth",place:"Guangzhou Baiyun (CAN)"},
-];
-
-const DAY_LABEL = {"2026-12-07":"Mon 7 Dec · Arrive Shenzhen","2026-12-08":"Tue 8 Dec · Futian","2026-12-09":"Wed 9 Dec · Hong Kong #1","2026-12-10":"Thu 10 Dec · Nanshan","2026-12-11":"Fri 11 Dec · TBC","2026-12-12":"Sat 12 Dec · Hong Kong #2 (Disney)","2026-12-13":"Sun 13 Dec · Shenzhen → Guangzhou","2026-12-14":"Mon 14 Dec · Guangzhou (business)","2026-12-15":"Tue 15 Dec · Fly home"};
-
-const pad = n => String(n).padStart(2,"0");
-const dstr = x => x.getFullYear()+"-"+pad(x.getMonth()+1)+"-"+pad(x.getDate());
-const hhmm = x => pad(x.getHours())+":"+pad(x.getMinutes());
-const esc = s => (s||"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-
-function minutes(t){const[a,b]=t.split(":").map(Number);return a*60+b;}
-function mapUrl(it){
-  if(it.gm) return "https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(it.gm);
-  if(!it.q) return null;
-  const city = CITY_CN[it.c]||"";
-  return "https://uri.amap.com/search?keyword="+encodeURIComponent(it.q)+(city?("&city="+encodeURIComponent(city)):"");
-}
-function tagHtml(it){
-  let h="";
-  if(it.tag==="halal") h+='<span class="tag halal">halal</span>';
-  if(it.tag==="hk") h+='<span class="tag hk">Hong Kong</span>';
-  if(it.tag==="tbc") h+='<span class="tag tbc">TBC</span>';
-  if(it.tag==="train") h+='<span class="tag">train</span>';
-  return h;
-}
-function itemHtml(it,cls){
-  const u=mapUrl(it);
-  const copy = it.q ? `<button class="btn" data-copy="${esc(it.q)}">Copy name</button>` : "";
-  const nav = u ? `<a class="btn nav" href="${u}" target="_blank" rel="noopener">${it.gm?"Google Maps":"Amap"} ↗</a>` : "";
-  const buttons = (nav||copy) ? `<div class="row">${nav}${copy}</div>` : "";
-  return `<div class="item ${cls||""}">
-    <div class="time">${esc(it.t)}</div>
-    <div class="body">
-      <div class="title">${esc(it.title)}${tagHtml(it)}</div>
-      <div class="place">${esc(it.place||"")}</div>
-      ${it.note?`<div class="note">${esc(it.note)}</div>`:""}
-      ${buttons}
-    </div></div>`;
-}
-function sorted(list){return list.slice().sort((a,b)=>minutes(a.t)-minutes(b.t));}
-function todayItems(){const now=new Date();return sorted(ITEMS.filter(i=>i.d===dstr(now)));}
-function dayBlock(date){return `<div class="day">${DAY_LABEL[date]||date}</div>`+sorted(ITEMS.filter(i=>i.d===date)).map(i=>itemHtml(i)).join("");}
-
-function renderNow(){
-  const now=new Date(), today=dstr(now), mins=now.getHours()*60+now.getMinutes();
-  const list=sorted(ITEMS.filter(i=>i.d===today));
-  const first=ITEMS[0].d, last=ITEMS[ITEMS.length-1].d;
-  if(today<first){return hero("Before the trip","Starts "+first, "Here's Day 1.")+dayBlock(first);}
-  if(today>last){return `<div class="empty">Trip complete — safe travels home.</div>`;}
-  if(!list.length){return `<div class="empty">Nothing scheduled today. See Full itinerary.</div>`;}
-  let cur=null,nxt=null;
-  for(let i=0;i<list.length;i++){
-    const start=minutes(list[i].t);
-    const end=(i+1<list.length)?minutes(list[i+1].t):start+60;
-    if(mins>=start&&mins<end){cur=list[i];nxt=list[i+1]||null;break;}
-    if(mins<start){nxt=list[i];break;}
-  }
-  if(cur){
-    const ph = hhmm(now);
-    return hero("Happening now",cur.title,cur.place+" · from "+cur.t)
-      + itemHtml(cur,"now")
-      + (nxt?`<h2 class="section">Up next</h2>${itemHtml(nxt)}`:``);
-  }
-  if(nxt){
-    const wait=minutes(nxt.t)-mins;
-    return hero("Next up in "+wait+" min",nxt.title,DAY_LABEL[today]||today)
-      + itemHtml(nxt)
-      + `<h2 class="section">Rest of today</h2>` + list.slice(list.indexOf(nxt)+1).map(i=>itemHtml(i)).join("");
-  }
-  return hero("Day's done","Nothing left on the schedule","See Up Next for tomorrow.")+dayBlock(today);
-}
-function renderNext(){
-  const now=new Date(), today=dstr(now), mins=now.getHours()*60+now.getMinutes();
-  const days=[...new Set(ITEMS.map(i=>i.d))];
-  let upcoming=[];
-  for(const d of days){
-    const l=sorted(ITEMS.filter(i=>i.d===d));
-    for(const it of l){
-      if(d>today||(d===today&&minutes(it.t)>mins)) upcoming.push(it);
-    }
-    if(upcoming.length>=5) break;
-  }
-  if(!upcoming.length) return `<div class="empty">Nothing left — enjoy the last evening.</div>`;
-  let html=`<h2 class="section">Up next</h2>`, lastDay=null;
-  for(const it of upcoming.slice(0,5)){
-    if(it.d!==lastDay){html+=`<div class="day">${DAY_LABEL[it.d]||it.d}</div>`;lastDay=it.d;}
-    html+=itemHtml(it);
-  }
-  return html;
-}
-function renderToday(){
-  const now=new Date(), today=dstr(now);
-  if(!ITEMS.some(i=>i.d===today)){
-    const first=ITEMS[0].d;
-    return `<div class="empty">No plan for today (${today}).</div>`+`<h2 class="section">Today = trip day 1?</h2>`+dayBlock(first);
-  }
-  return dayBlock(today);
-}
-function renderFull(){
-  const days=[...new Set(ITEMS.map(i=>i.d))].sort();
-  return days.map(d=>dayBlock(d)).join("");
-}
-function hero(k,big,m){return `<div class="hero"><div class="k">${esc(k)}</div><div class="big">${esc(big)}</div><div class="m">${esc(m||"")}</div></div>`;}
-
-const RENDER={now:renderNow,next:renderNext,today:renderToday,full:renderFull};
-let tab="now";
-function paint(){
-  document.getElementById("view").innerHTML=RENDER[tab]();
-  document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("on",b.dataset.tab===tab));
-  window.scrollTo({top:0});
-}
-document.querySelectorAll("nav button").forEach(b=>b.addEventListener("click",()=>{tab=b.dataset.tab;paint();}));
-document.addEventListener("click",e=>{
-  const c=e.target.closest("[data-copy]");
-  if(c){navigator.clipboard.writeText(c.dataset.copy).then(()=>{const o=c.textContent;c.textContent="Copied ✓";setTimeout(()=>c.textContent=o,1200);});}
-});
-function tick(){const n=new Date();document.getElementById("clock").textContent=hhmm(n);
-  document.getElementById("clockDate").textContent=n.toLocaleDateString(undefined,{weekday:"short",day:"numeric",month:"short"});}
-tick();paint();
-setInterval(tick,15000);
-setInterval(()=>{if(tab==="now")paint();},60000);
-if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));}
-</script>
+  <!-- three layers: content (data.js) · logic (app.js) · looks (styles.css) -->
+  <script src="data.js"></script>
+  <script src="app.js"></script>
 </body>
 </html>
