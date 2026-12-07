@@ -23,20 +23,45 @@ const CAT_LABEL = { halal:"Halal food", matcha:"Matcha", dessert:"Dessert", seve
 
 const NEARBY = {
   luohu: [
-    {cat:"halal", name:"Shenzhen Muslim Hotel Restaurant", q:"穆斯林宾馆清真餐厅", c:"shenzhen"}
+    {cat:"halal",   name:"Zhongfa Yuan Halal (Chunfeng Rd)", q:"中发源清真餐厅 春风路", c:"shenzhen"},
+    {cat:"matcha",  name:"90 Ye Matcha · Luohu MixC",        q:"九十叶 抹茶专门店 万象城", c:"shenzhen"},
+    {cat:"dessert", name:"Yu Jin Fang HK dessert (Dongmen)", q:"芋金坊港式甜品店 东门", c:"shenzhen"},
+    {cat:"seven",   name:"7-Eleven · Dongmen South Rd",      q:"7-11便利店 东门南路3047号", c:"shenzhen"}
   ],
   futian: [
-    {cat:"halal", name:"Shangmeilin halal cluster", q:"上梅林清真餐厅", c:"shenzhen"}
+    {cat:"halal",   name:"Yemen Arab Halal (Huaqiangbei)",   q:"中东也门阿拉伯餐厅 华强北", c:"shenzhen"},
+    {cat:"matcha",  name:"Matcha Laboratory · Wongtee Plaza",q:"抹茶实验室 皇庭广场", c:"shenzhen"},
+    {cat:"dessert", name:"Hedeji Shunde double-skin milk",   q:"合德记顺德双皮奶 华强北店", c:"shenzhen"},
+    {cat:"seven",   name:"7-Eleven · Huaqiangbei",           q:"7-11便利店 华强北电子科技大厦", c:"shenzhen"}
   ],
   nanshan: [
-    {cat:"halal", name:"1001 Western Region · OCT Harbour", q:"欢乐海岸", c:"shenzhen"}
+    {cat:"halal",   name:"Doors Lounge · Sea World",         q:"Doors Lounge 海上世界", c:"shenzhen"},
+    {cat:"matcha",  name:"luutosa cafe & tea · Nantou",      q:"鹿兔山 南头古城", c:"shenzhen"},
+    {cat:"dessert", name:"Bin Ma Sweet Soup · Nantou",       q:"彬妈糖水 南头古城", c:"shenzhen"},
+    {cat:"seven",   name:"7-Eleven · Baishizhou",            q:"7-11便利店 白石洲村西一坊32号", c:"shenzhen"}
   ],
   guangming: [
-    {cat:"halal", name:"Halal dim sum · N-power Park L4", q:"光明N次方公园", c:"shenzhen"}
+    {cat:"halal",   name:"Muslim Lanzhou noodles · Changzhen", q:"清真兰州拉面 长圳", c:"shenzhen"},
+    {cat:"matcha",  name:"BEN CAFE · Shiyi Lane",            q:"本咖啡 十一巷店 长圳", c:"shenzhen"},
+    {cat:"dessert", name:"Shanlaoye Xiji sweet soup",        q:"汕佬爷囍记糖水铺 长圳", c:"shenzhen"},
+    {cat:"seven",   name:"7-Eleven · Guangming Ave stn",     q:"7-ELEVEN 光明大街站", c:"shenzhen"}
   ],
-  hk: [],
+  hk: [
+    {cat:"halal",   name:"Bushra · TST Centre, Mody Rd",     gm:"Bushra Tsim Sha Tsui Centre 66 Mody Road"},
+    {cat:"matcha",  name:"THE MATCHA TOKYO · K11",           gm:"THE MATCHA TOKYO K11 Art Mall Tsim Sha Tsui"},
+    {cat:"dessert", name:"Sweet House 糖堂 · Mong Kok",       gm:"Sweet House Tong Tong Mong Kok Hak Po Street"},
+    {cat:"seven",   name:"7-Eleven · 80 Nathan Rd, TST",     gm:"7-Eleven 80 Nathan Road Tsim Sha Tsui"}
+  ],
   "gz-liwan": [
-    {cat:"halal", name:"Huimin Restaurant (halal Cantonese)", q:"回民饭店 光塔路", c:"guangzhou"}
+    {cat:"halal",   name:"Otantik Halal · Liwan",            q:"Otantik 欧坦餐厅 荔湾", c:"guangzhou"},
+    {cat:"matcha",  name:"C.HERE@ cafe · Yongqing Fang",     q:"C.HERE 在此咖啡 永庆坊", c:"guangzhou"},
+    {cat:"dessert", name:"Nanxin milk dessert · Dìshífǔ Rd", q:"南信牛奶甜品专家 第十甫路", c:"guangzhou"},
+    {cat:"seven",   name:"7-Eleven · Liwan Rd",              q:"7-11便利店 荔湾路 102号", c:"guangzhou"}
   ],
-  "gz-haizhu": []
+  "gz-haizhu": [
+    {cat:"halal",   name:"Halal Lanzhou noodles · Zhongda",  q:"正宗兰州牛肉拉面 中大店 新港西路84号", c:"guangzhou"},
+    {cat:"matcha",  name:"Blankcafe · Chigang",              q:"留白咖啡 Blankcafe 赤岗", c:"guangzhou"},
+    {cat:"dessert", name:"Fenfang dessert · Tongfu E Rd",    q:"芬芳甜品 同福东路619号", c:"guangzhou"},
+    {cat:"seven",   name:"7-Eleven · Xingang West Rd 40",    q:"7-11便利店 新港西路40号", c:"guangzhou"}
+  ]
 };
