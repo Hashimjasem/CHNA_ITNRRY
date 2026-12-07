@@ -11,7 +11,9 @@ Usage:  python3 tools/amap.py probe
 """
 import hashlib, json, os, subprocess, sys, urllib.parse
 
-KEY_FILE    = os.path.expanduser("~/.config/amap.key")
+ROOT        = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
+ENV_FILE    = os.path.join(ROOT, ".env")               # project root, gitignored
+KEY_FILE    = os.path.expanduser("~/.config/amap.key")  # fallback
 SECRET_FILE = os.path.expanduser("~/.config/amap.secret")
 BASE = "https://restapi.amap.com/v3"
 PLACEHOLDER = "PASTE_"
@@ -25,8 +27,19 @@ def _read(path):
         return None
     return v
 
-def key():    return _read(KEY_FILE)
-def secret(): return _read(SECRET_FILE)
+def _from_env(name):
+    try:
+        for line in open(ENV_FILE, encoding="utf8"):
+            line = line.strip()
+            if line.startswith(name + "="):
+                v = line.split("=", 1)[1].strip().strip('"').strip("'")
+                return v if v and PLACEHOLDER not in v else None
+    except OSError:
+        pass
+    return None
+
+def key():    return _from_env("AMAP_KEY")    or _read(KEY_FILE)
+def secret(): return _from_env("AMAP_SECRET") or _read(SECRET_FILE)
 
 def sign(params, sec):
     """Amap: sort params by name, join as k=v&..., append the private key, MD5."""
