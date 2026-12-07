@@ -1,0 +1,21 @@
+# PARKED / TRASHED — from the cull pass
+# Nothing here is planned. A PARKED line can be pulled back into
+# itinerary.txt whenever you want it; a TRASHED line was cut outright.
+
+
+PARKED
+Meilin Sculpture Garden (vintage clothing) — Futian, Shenzhen
+Shenzhen Book City (Central) — Futian, Shenzhen
+Luohu MixC — Luohu, Shenzhen
+Dafen Oil Painting Village — Longgang, Shenzhen
+Dameisha Beach — Yantian, Shenzhen
+Hong Kong Disneyland — Lantau, Hong Kong
+Zhongda fabric market — Haizhu, Guangzhou
+Canton Tower — Haizhu, Guangzhou
+
+
+TRASHED
+Window of the World — Nanshan, Shenzhen
+Shekou Sea World — Nanshan, Shenzhen
+Gankeng Hakka Townlet — Longgang, Shenzhen
+OCT East — Yantian, Shenzhen
