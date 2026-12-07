@@ -3,7 +3,7 @@
 
 const ITEMS = [
   {d:"2026-12-08", t:"00:00", title:"Sleep", place:"Luohu hotel, Sungang", note:"Down for the night.", q:"中民时代广场", c:"shenzhen", te:"07:30"},
-  {d:"2026-12-08", t:"07:30", title:"Morning Routine", place:"Luohu hotel, Sungang", note:"Up, washed, out the door.", q:"中民时代广场", c:"shenzhen", te:"08:15", via:"walk"},
+  {d:"2026-12-08", t:"07:30", title:"Morning Routine", place:"Luohu hotel, Sungang", note:"Up, washed, out the door.", q:"中民时代广场", c:"shenzhen", te:"08:15", via:"none"},
   {d:"2026-12-08", t:"08:30", title:"7-Eleven refreshments", place:"Dongmen South Rd, Luohu", note:"Water, snacks, cash — before a long day of markets.", q:"7-11便利店 东门南路3047号", c:"shenzhen", te:"09:00", via:"walk"},
   {d:"2026-12-08", t:"09:00", title:"Halal breakfast — Lanzhou beef noodles", place:"Chunfeng Rd, Luohu", note:"Hui-halal clear-broth beef noodles, ¥12–30, opens 06:30 — the earliest proper halal start on this street. Eat, then Didi across to Futian.", q:"德元兰州纯汤牛肉面(春风路店)", c:"shenzhen", img:"chinesefood", te:"09:45", via:"walk", tags:["halal"]},
   {d:"2026-12-08", t:"10:00", title:"Huaqiangbei electronics market", place:"Futian", note:"GPU repair drop-off here — expect ¥150–700, done same/next day.", q:"华强北", c:"shenzhen", te:"11:30"},

@@ -298,7 +298,8 @@ function rowsInner(all, base, count){
       lastWasMarker = true;
       return;
     }
-    if(!lastWasMarker) html += hopHtml(it.via || "didi", null);   // hop between two places
+    // via:none = same premises as the stop before, so there is no travel to show
+    if(!lastWasMarker && it.via !== "none") html += hopHtml(it.via || "didi", null);
     html += `<button class="rowb" data-jump="${from + i}">
       <span class="rb-t">${esc(shortRange(it.t))}</span>
       <span class="rb-n">${esc(it.title)}</span></button>`;
