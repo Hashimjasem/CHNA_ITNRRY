@@ -24,7 +24,7 @@ for (const raw of text.split(/\r?\n/)) {
   const t = f[0];
   if (!/^\d{1,2}:\d{2}$/.test(t)) continue;
   const it = { d: date, t, title: f[1] || "", place: f[2] || "", note: f[3] || "" };
-  const KEEP = ["vintage","halal","hk","tbc","train"];
+  const KEEP = ["vintage","halal","hk","tbc","train","anchor"];
   const ts = tags.filter(x => KEEP.includes(x));
   if (ts.length) it.tags = ts;
   const map = f[4] || "";

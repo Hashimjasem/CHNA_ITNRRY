@@ -98,6 +98,15 @@ main{ flex:1 1 auto; min-height:0; overflow-y:auto; padding:14px 16px 20px; }
   background:rgba(255,255,255,.44); color:var(--text);
 }
 .navrow button:active{ transform:scale(.97); }
+.anchorrow{ margin-top:8px; }
+.anchorrow button{
+  width:100%; font:inherit; font-size:12.5px; font-weight:750; cursor:pointer;
+  padding:11px; border-radius:14px;
+  border:1px solid rgba(192,138,30,.38); background:rgba(255,240,201,.72); color:#8A6312;
+}
+.anchorrow button.on{ background:rgba(192,138,30,.92); color:#fff; border-color:rgba(255,255,255,.5); }
+.anchorrow button:active{ transform:scale(.97); }
+.t-anc i{ background:#C08A1E; }
 
 h2.sec{ font-size:10.5px; text-transform:uppercase; letter-spacing:1.1px; font-weight:750; color:var(--muted); margin:20px 2px 6px; }
 .grp{ margin-bottom:4px; }
@@ -152,6 +161,7 @@ h2.sec{ font-size:10.5px; text-transform:uppercase; letter-spacing:1.1px; font-w
       <span class="t-keep"><i></i><b id="cKeep">0</b> keep</span>
       <span class="t-park"><i></i><b id="cPark">0</b> park</span>
       <span class="t-trash"><i></i><b id="cTrash">0</b> trash</span>
+      <span class="t-anc">★ <b id="cAnc">0</b> anchors</span>
       <span style="margin-left:auto"><b id="cLeft">0</b> left</span>
     </div>
   </header>
@@ -269,6 +279,7 @@ const TYPES = { market:"Market", vintage:"Vintage", shopping:"Mall / shopping", 
 
 const KEY = "china-trip-cull-v1";
 let V = {};                       // id -> keep | park | trash
+let A = {};                       // id -> true   (this keep is an ANCHOR for its day)
 let i = 0;                        // cursor into the ordered list
 let mode = "card";                // card | overview
 
@@ -277,8 +288,14 @@ const TYPE_COUNT = P.reduce((m,p)=>{ m[p.t]=(m[p.t]||0)+1; return m; },{});
 const REDUNDANT = { bookstore:"bookstores", park:"theme parks", landmark:"landmarks",
   vintage:"vintage stops", market:"markets", shopping:"malls", museum:"museums" };
 
-function save(){ try{ localStorage.setItem(KEY, JSON.stringify(V)); }catch(e){} }
-function load(){ try{ V = JSON.parse(localStorage.getItem(KEY)||"{}"); }catch(e){ V={}; } }
+function save(){ try{ localStorage.setItem(KEY, JSON.stringify({V:V, A:A})); }catch(e){} }
+function load(){
+  try{
+    const raw = JSON.parse(localStorage.getItem(KEY)||"{}");
+    if(raw && raw.V){ V = raw.V || {}; A = raw.A || {}; }
+    else { V = raw || {}; A = {}; }
+  }catch(e){ V = {}; A = {}; }
+}
 
 const areaOf = id => AREAS.find(a=>a.key===id) || {label:id, day:""};
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;" }[c]));
@@ -294,8 +311,8 @@ function toast(msg){
 }
 
 function counts(){
-  const c = { keep:0, park:0, trash:0, left:0 };
-  P.forEach(p=>{ const v=V[p.id]; if(v) c[v]++; else c.left++; });
+  const c = { keep:0, park:0, trash:0, left:0, anchors:0 };
+  P.forEach(p=>{ const v=V[p.id]; if(v) c[v]++; else c.left++; if(A[p.id]) c.anchors++; });
   return c;
 }
 
@@ -304,6 +321,7 @@ function paintHeader(){
   document.getElementById("cKeep").textContent  = c.keep;
   document.getElementById("cPark").textContent  = c.park;
   document.getElementById("cTrash").textContent = c.trash;
+  document.getElementById("cAnc").textContent   = c.anchors;
   document.getElementById("cLeft").textContent  = c.left;
   const done = P.length - c.left;
   document.getElementById("barFill").style.width = (done/P.length*100)+"%";
@@ -338,6 +356,8 @@ function cardHtml(p){
       '<button data-v="park"'  + (v==="park" ?' class="on"':"") + '>Park</button>' +
       '<button data-v="trash"' + (v==="trash"?" class=\"on\"":"") + '>Trash</button>' +
     '</div>' +
+    '<div class="anchorrow"><button data-anchor="1"' + (A[p.id]?' class="on"':"") + '>★ ' +
+      (A[p.id] ? 'Anchor — the reason this day exists' : 'Make this an anchor') + '</button></div>' +
     '<div class="navrow">' +
       '<button id="bPrev"' + (i===0?' disabled':'') + '>← Back</button>' +
       '<button id="bNext"' + (i>=P.length-1?' disabled':'') + '>Next →</button>' +
@@ -352,7 +372,7 @@ function overviewHtml(){
       const v = V[p.id] || "";
       return '<div class="prow ' + v + '" data-jump="' + p.id + '">' +
         '<span class="dot ' + v + '"></span>' +
-        '<span class="pn">' + esc(p.n) + '</span>' +
+        '<span class="pn">' + (A[p.id] ? "★ " : "") + esc(p.n) + '</span>' +
         '<span class="pt">' + esc(v || "—") + '</span></div>';
     }).join("");
     const done = list.filter(p=>V[p.id]).length;
@@ -385,6 +405,13 @@ function setVerdict(v){
 }
 
 document.addEventListener("click", e=>{
+  const ab = e.target.closest("[data-anchor]");
+  if(ab){
+    const p = P[i]; if(!p) return;
+    if(A[p.id]) delete A[p.id];
+    else { A[p.id] = true; V[p.id] = "keep"; }   // an anchor is always a keep
+    save(); toast(A[p.id] ? "★ Anchor" : "Anchor cleared"); render(); return;
+  }
   const vb = e.target.closest("[data-v]");
   if(vb){ setVerdict(vb.dataset.v); return; }
   if(e.target.id==="bNext"){ i=Math.min(P.length-1,i+1); render(); return; }
@@ -393,21 +420,25 @@ document.addEventListener("click", e=>{
   if(j){ i = P.findIndex(x=>x.id===j.dataset.jump); mode="card"; if(i<0) i=0; render(); return; }
   if(e.target.id==="bOverview"){ mode = mode==="overview" ? "card" : "overview"; e.target.textContent = mode==="overview" ? "One by one" : "Overview"; render(); return; }
   if(e.target.id==="bReset"){
-    if(confirm("Clear every verdict?")){ V={}; save(); i=0; render(); }
+    if(confirm("Clear every verdict?")){ V={}; A={}; save(); i=0; render(); }
     return;
   }
   if(e.target.id==="bExport"){
     const c = counts();
     let out = "CHNA_ITNRRY cull decisions\n\n";
+    const anc = P.filter(p=>A[p.id]);
+    out += "ANCHORS (" + anc.length + ")\n";
+    out += anc.length ? anc.map(p=>"- "+p.n+"  ["+areaOf(p.a).label+"]").join("\n") : "- (none)";
+    out += "\n\n";
     ["keep","park","trash"].forEach(v=>{
       const list = P.filter(p=>(V[p.id]||"")===v);
       out += v.toUpperCase() + " (" + list.length + ")\n";
-      out += list.length ? list.map(p=>"- "+p.n+"  ["+areaOf(p.a).label+"]").join("\n") : "- (none)";
+      out += list.length ? list.map(p=>"- "+p.n+"  ["+areaOf(p.a).label+"]"+(A[p.id]?"  ★":"")).join("\n") : "- (none)";
       out += "\n\n";
     });
     out += "untouched: " + P.filter(p=>!V[p.id]).map(p=>p.n).join("; ");
     navigator.clipboard.writeText(out)
-      .then(()=>toast("Copied — " + c.keep + " keep · " + c.park + " park · " + c.trash + " trash"))
+      .then(()=>toast("Copied — " + c.keep + " keep · " + c.anchors + " anchors · " + c.trash + " trash"))
       .catch(()=>toast("Copy failed — long-press to select"));
     return;
   }

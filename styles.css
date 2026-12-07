@@ -286,6 +286,13 @@ body.tab-now.preview main{ overflow-y:auto; padding-bottom:22px; }
 .tag.halal{ background:#E2F3E5; color:#2E7D46; }
 .tag.vintage{ background:#FDE4D2; color:#A2542A; }
 .tag.train{ background:#EFE3DD; color:#7C5A61; }
+.tag.anchor{ background:#FFF0C9; color:#8A6312; border:1px solid rgba(192,138,30,.45);
+  font-weight:750; letter-spacing:.3px; }
+
+/* an anchor is the reason the day exists — give it weight; supplementary rows recede */
+.item.anchor{ border-left:3px solid var(--accent); padding-left:9px; margin-left:-2px; }
+.item.anchor .title{ font-weight:750; }
+.item.supp .title{ color:#5C464C; }
 
 /* ---------- 8. BUTTONS ---------- */
 .row{ display:flex; gap:8px; margin-top:10px; flex-wrap:wrap; }

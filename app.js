@@ -20,7 +20,7 @@ function mapUrl(it){
 }
 
 function tagHtml(it){
-  const T = { vintage:"vintage", halal:"halal", hk:"Hong Kong", tbc:"TBC", train:"train" };
+  const T = { vintage:"vintage", halal:"halal", hk:"Hong Kong", tbc:"TBC", train:"train", anchor:"anchor" };
   return ((it.tags)||[]).map(t => T[t] ? `<span class="tag ${t}">${T[t]}</span>` : "").join("");
 }
 
@@ -32,7 +32,9 @@ function itemButtons(it){
 }
 
 function itemHtml(it,cls){
-  return `<div class="item ${cls||""}">
+  const isAnchor = (it.tags||[]).includes("anchor");
+  const c = [cls||"", isAnchor ? "anchor" : "supp"].filter(Boolean).join(" ");
+  return `<div class="item ${c}">
     <div class="time">${esc(it.t)}</div>
     <div class="body">
       <div class="title">${esc(it.title)}${tagHtml(it)}</div>
