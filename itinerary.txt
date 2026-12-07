@@ -130,7 +130,7 @@
 
 09:00 | To Tung Chung | West Kowloon → Tung Chung | ~30 min. Buy Ngong Ping 360 tickets online first — the cable-car queue is the time sink. | gm:Tung Chung Station #hk  #hop via:train
 
-10:00-11:30 | Ngong Ping 360 cable car + Big Buddha | Tung Chung → Ngong Ping | A quick raid — up, Buddha, monastery, back down; be off the plateau by 13:00. ~HK$295 return / HK$365 crystal; opens 10:00 weekdays. WEATHER: the cable car suspends in rainstorm, thunderstorm, lightning or high wind — today's forecast is showery. Fallback: Lantau Bus 23 from Tung Chung still reaches the Buddha. | gm:Ngong Ping 360 Tung Chung #hk #anchor | img:buddhacablecar
+10:00-11:30 | Ngong Ping 360 cable car + Big Buddha | Tung Chung → Ngong Ping | A quick raid — up, Buddha, monastery, back down; be off the plateau by 13:00. ~HK$295 return / HK$365 crystal; opens 10:00 weekdays. WEATHER: the cable car suspends in rainstorm, thunderstorm, lightning or high wind — today's forecast is showery. Fallback: Lantau Bus 23 from Tung Chung still reaches the Buddha. | gm:Ngong Ping 360 Tung Chung #hk #anchor | img:cablecar
 
 13:30 | Back to Tung Chung, then HSR to Futian | Ngong Ping → Shenzhen | ~4 hours in Hong Kong door to door. Back in Shenzhen by mid-afternoon. | gm:West Kowloon Station #hk  #hop via:train
 
