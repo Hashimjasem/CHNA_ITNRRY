@@ -25,8 +25,10 @@ for (const raw of text.split(/\r?\n/)) {
   const tags = (body.match(/#[a-z]+/gi) || []).map(t => t.slice(1).toLowerCase());
   const via = (body.match(/via:([a-z]+)/i) || [])[1];
   const kmo = (body.match(/km:([0-9.]+)/i) || [])[1];
+  const imt = (body.match(/img:([A-Za-z0-9_-]+)/i) || [])[1];
   const f = body.replace(/#[a-z]+/gi, "").replace(/via:[a-z]+/gi, "")
-                 .replace(/km:[0-9.]+/gi, "").split("|").map(s => s.trim());
+                 .replace(/km:[0-9.]+/gi, "").replace(/img:[A-Za-z0-9_-]+/gi, "")
+                 .split("|").map(s => s.trim());
   const tm = f[0].match(/^(\d{1,2}:\d{2})(?:\s*[-\u2013]\s*(\d{1,2}:\d{2}))?$/);
   if (!tm) continue;
   const t = tm[1];
@@ -46,7 +48,7 @@ for (const raw of text.split(/\r?\n/)) {
       it.q = q; it.c = c;
     }
   }
-  const img = (f[5] || "").replace(/^img:/i, "").trim();
+  const img = imt || (f[5] || "").replace(/^img:/i, "").trim();
   if (img) it.img = img;
   // coords resolve LAST — it.q / it.gm only exist once the map field is parsed
   const co = COORDS[it.q || it.gm || it.place || it.title || ""];
