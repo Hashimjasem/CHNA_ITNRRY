@@ -81,6 +81,7 @@ function nearUrl(p){
 /* ---- Home screen pieces ---- */
 let viewIdx = null;   // null = follow the clock · a number = previewing that stop
 let homeImg = null;   // whole-page background for the Home tab (assets/<name>.webp)
+let homeKind = "landmark";   // drives the pastel backdrop when there's no picture
 
 function heroArt(kind){
   const a=(typeof ART!=="undefined" && ART[kind]) || (typeof ART!=="undefined" && ART.landmark) || "";
@@ -90,7 +91,7 @@ function heroArt(kind){
 function screenHero(item,label,timeText,next,isLive,nextIdx){
   const kind=kindOf(item);
   const img = (item && item.img) ? "assets/"+item.img+".webp" : null;
-  homeImg = img;
+  homeImg = img; homeKind = kind;
   return `<section class="screen-hero kind-${kind}${img ? " has-img" : ""}">
     ${img ? "" : heroArt(kind)}
     ${isLive ? "" : `<button class="live-pill" data-live>Live</button>`}
@@ -262,9 +263,12 @@ function paint(){
   document.getElementById("view").innerHTML = RENDER[tab]();
   document.querySelectorAll(".app-nav button")
     .forEach(b=>b.classList.toggle("on", b.dataset.tab===tab));
-  document.body.classList.toggle("tab-now", tab==="now");
-  document.body.classList.toggle("has-img", tab==="now" && !!homeImg);
-  if(tab==="now" && homeImg) document.documentElement.style.setProperty("--home-img", 'url("'+homeImg+'")');
+  const isHome = tab==="now";
+  document.body.className = isHome
+    ? ("tab-now kind-"+(homeKind||"landmark")+(homeImg?" has-img":""))
+    : ("tab-"+tab);
+  if(isHome && homeImg) document.documentElement.style.setProperty("--home-img", 'url("'+homeImg+'")');
+  else document.documentElement.style.removeProperty("--home-img");
   if(tab==="now"){ lastKey = nowKey(); fitScreen(); }
   else document.documentElement.style.removeProperty("--screen-h");
   window.scrollTo({top:0});

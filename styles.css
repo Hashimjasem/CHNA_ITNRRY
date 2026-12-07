@@ -72,36 +72,59 @@ main{
 .app-header h1{ margin:0; font-size:16.5px; letter-spacing:.2px; color:#59303E; }
 .app-header .sub{ color:var(--muted); font-size:12px; margin-top:1px; }
 
-/* ---------- 3b. HOME PAGE BACKGROUND IMAGE (per stop) ---------- */
-body.has-img{
-  background-image:var(--home-img);
+/* ---------- 3b. HOME BACKDROP — pastel gradient, photo layered on top ---------- */
+body.tab-now{
+  --pastel:linear-gradient(150deg,#FFF1EA,#FBE4EC 55%,#EEE8FB);
+  background-image:var(--pastel);
   background-size:cover; background-position:center;
   background-attachment:fixed; background-repeat:no-repeat;
 }
-body.has-img::before{
+body.tab-now.k-food    { --pastel:linear-gradient(150deg,#FFE9D2,#FFD8E2 55%,#F3E4FF); }
+body.tab-now.k-disney  { --pastel:linear-gradient(150deg,#EFE3FF,#F6DCEC 55%,#E3EAFF); }
+body.tab-now.k-market  { --pastel:linear-gradient(150deg,#FFEFD2,#FFE1CF 55%,#F6E6FF); }
+body.tab-now.k-taxi,
+body.tab-now.k-train,
+body.tab-now.k-flight  { --pastel:linear-gradient(150deg,#E7EDF6,#EDE7F6 55%,#FDE9F0); }
+body.tab-now.k-cablecar{ --pastel:linear-gradient(150deg,#DFF1F8,#E7EDFB 55%,#FBE7F1); }
+body.tab-now.k-buddha  { --pastel:linear-gradient(150deg,#FBF0DA,#F7E4D6 55%,#F3E9FF); }
+body.tab-now.k-hotel   { --pastel:linear-gradient(150deg,#FFE9EF,#F6E7FA 55%,#E9F0FB); }
+
+/* the picture sits ON TOP of the gradient — pictures with a clear background let it show through */
+body.tab-now.has-img{ background-image:var(--home-img), var(--pastel); }
+body.tab-now.has-img::before{
   content:""; position:fixed; inset:0; z-index:0; pointer-events:none;
-  background:linear-gradient(180deg, rgba(24,12,20,.48), rgba(24,12,20,.28) 42%, rgba(24,12,20,.68));
+  background:linear-gradient(180deg, rgba(24,12,20,.46), rgba(24,12,20,.24) 45%, rgba(24,12,20,.62));
 }
-body.has-img main, body.has-img .app-header{ position:relative; z-index:1; }
-body.has-img .app-nav{ z-index:3; }
-body.has-img .app-header{
-  background:linear-gradient(180deg, rgba(20,10,17,.36), rgba(20,10,17,.14));
+body.tab-now main, body.tab-now .app-header{ position:relative; z-index:1; }
+body.tab-now .app-nav{ z-index:3; }
+body.tab-now.has-img .app-header{
+  background:linear-gradient(180deg, rgba(20,10,17,.34), rgba(20,10,17,.12));
   border-bottom-color:rgba(255,255,255,.16);
 }
-body.has-img .app-header h1{ color:#fff; }
-body.has-img .app-header .sub{ color:rgba(255,255,255,.74); }
-body.has-img h2.section{ color:rgba(255,255,255,.88); }
-/* the hero turns into a glass panel so the photo reads through it */
-body.has-img .screen-hero{
-  background:linear-gradient(150deg, rgba(232,138,166,.34), rgba(146,44,84,.46));
-  -webkit-backdrop-filter:blur(3px); backdrop-filter:blur(3px);
-  box-shadow:inset 0 0 0 1px rgba(255,255,255,.18);
+body.tab-now.has-img .app-header h1{ color:#fff; }
+body.tab-now.has-img .app-header .sub{ color:rgba(255,255,255,.74); }
+body.tab-now.has-img h2.section{ color:rgba(255,255,255,.88); }
+
+/* ---------- 3c. GLASS — every card sitting on the backdrop ---------- */
+body.tab-now .screen-hero{
+  background:linear-gradient(150deg, rgba(232,138,166,.44), rgba(146,44,84,.54));
+  -webkit-backdrop-filter:blur(10px) saturate(150%); backdrop-filter:blur(10px) saturate(150%);
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.26), 0 18px 40px -24px rgba(90,30,50,.55);
 }
-/* close-by tiles become frosted glass over the photo */
-body.has-img .bento .tile{
-  background:rgba(255,255,255,.78);
-  -webkit-backdrop-filter:blur(12px) saturate(140%); backdrop-filter:blur(12px) saturate(140%);
-  border-color:rgba(255,255,255,.55);
+body.tab-now .hero-next{
+  background:rgba(255,255,255,.20); border-color:rgba(255,255,255,.34);
+  -webkit-backdrop-filter:blur(8px); backdrop-filter:blur(8px);
+}
+body.tab-now .hero-sleep{
+  background:rgba(24,16,32,.34); border-color:rgba(255,255,255,.22);
+  -webkit-backdrop-filter:blur(10px) saturate(140%); backdrop-filter:blur(10px) saturate(140%);
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.10);
+}
+body.tab-now .live-pill{ -webkit-backdrop-filter:blur(8px); backdrop-filter:blur(8px); }
+body.tab-now .bento .tile{
+  background:rgba(255,255,255,.60); border-color:rgba(255,255,255,.72);
+  -webkit-backdrop-filter:blur(16px) saturate(160%); backdrop-filter:blur(16px) saturate(160%);
+  box-shadow:0 10px 26px -20px rgba(90,30,50,.5), inset 0 0 0 1px rgba(255,255,255,.5);
 }
 
 /* ---------- 4. SECTION LABELS ---------- */
