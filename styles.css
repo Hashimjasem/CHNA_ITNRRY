@@ -44,6 +44,9 @@
   /* type */
   --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, system-ui, sans-serif;
   --fs-base: 15.5px;
+  /* the page gradient, as a token — the marker cutout repaints it exactly */
+  --page-grad: radial-gradient(120% 100% at 14% 0%,
+      #FF9E44 0%, #FFC49A 14%, #F9C0D0 38%, #DE7FA6 64%, #B0346A 100%);
 }
 
 /* ---------- 2. BASE ---------- */
@@ -54,8 +57,7 @@ html,body{ margin:0; height:100%; }
    so any exposed strip (status bar, overscroll) is gradient, never cream. */
 @media (max-width:430px){
   html{
-    background-image:radial-gradient(120% 100% at 14% 0%,
-      #FF9E44 0%, #FFC49A 14%, #F9C0D0 38%, #DE7FA6 64%, #B0346A 100%);
+    background-image:var(--page-grad);
     background-attachment:fixed; background-size:cover; background-repeat:no-repeat;
   }
 }
@@ -231,7 +233,7 @@ body.tab-now main{
 .now-place{ font-size:12.5px; opacity:.8; margin-top:4px; display:flex; align-items:center; gap:6px; }
 
 /* everything else: small rectangles with a time and a title */
-.rows{ display:flex; flex-direction:column; gap:7px; margin-top:12px; }
+.rows{ display:flex; flex-direction:column; gap:2px; margin-top:12px; }
 .dayseam{
   font-size:10px; text-transform:uppercase; letter-spacing:1.1px; font-weight:750;
   color:rgba(255,255,255,.78); margin:14px 4px 1px;
@@ -591,20 +593,27 @@ a.btn:active, button.btn:active{ background:rgba(255,255,255,.42); }
 
 /* ---------- 5b. TRAVEL MARKERS between stops ---------- */
 .hop{
-  position:relative; display:flex; align-items:center; height:22px; margin:1px 0;
+  position:relative; z-index:2; display:flex; align-items:center;
+  height:25px; margin:-6px 0;              /* bites into the box above and below */
+  padding-left:10%;                        /* offset ~10% of the width off the side */
 }
-/* the connector runs across the gap; the marker rides on it at the left */
+/* the connector spans the gap to the right of the offset */
 .hop::before{
-  content:""; position:absolute; left:0; right:0; top:50%; height:2px; border-radius:2px;
+  content:""; position:absolute; left:10%; right:0; top:50%; height:2px; border-radius:2px;
   transform:translateY(-50%);
-  background:rgba(255,255,255,.22);
+  background:rgba(255,255,255,.20);
 }
 .hp-pill{
-  position:relative; z-index:1; display:inline-flex; align-items:center; gap:5px;
-  height:19px; padding:0 9px 0 6px; border-radius:99px;
-  background:rgba(48,12,32,.72);
-  border:1px solid rgba(255,255,255,.20);
-  color:rgba(255,255,255,.86);
+  position:relative; z-index:1;                   /* above the connector line */
+  display:inline-flex; align-items:center; gap:5px;
+  height:25px; padding:0 9px 0 6px; border-radius:99px;
+  border:3px solid transparent;                 /* the cutout gap */
+  background-origin:border-box;
+  background-image:linear-gradient(rgba(48,12,32,.88), rgba(48,12,32,.88)), var(--page-grad);
+  background-clip:padding-box, border-box;       /* solid core, page-coloured ring */
+  background-attachment:scroll, fixed;
+  background-size:auto, cover;
+  color:rgba(255,255,255,.88);
   font-size:9.5px; font-weight:800; letter-spacing:.6px; text-transform:uppercase;
 }
 .hp-pill svg{ width:12px; height:12px; flex:0 0 auto; opacity:.95; }
@@ -612,12 +621,21 @@ a.btn:active, button.btn:active{ background:rgba(255,255,255,.42); }
 /* same location, no travel */
 .hp-dot{
   position:relative; z-index:1;
-  width:9px; height:9px; border-radius:50%;
-  background:rgba(48,12,32,.85);
-  border:1.5px solid rgba(255,255,255,.38);
+  width:15px; height:15px; border-radius:50%;
+  border:3px solid transparent;                 /* same cutout gap as the pill */
+  background-origin:border-box;
+  background-image:linear-gradient(rgba(48,12,32,.88), rgba(48,12,32,.88)), var(--page-grad);
+  background-clip:padding-box, border-box;
+  background-attachment:scroll, fixed;
+  background-size:auto, cover;
 }
 /* the distance keeps its own case, so 584 m never reads as 584 M */
 .hp-km{
   text-transform:none; letter-spacing:.2px; font-weight:750; opacity:.82;
   margin-left:5px; padding-left:6px; border-left:1px solid rgba(255,255,255,.22);
+}
+/* where you are going — the thing the mode alone never said */
+.hp-to{
+  text-transform:none; letter-spacing:.1px; font-weight:700; opacity:.9;
+  margin-left:5px; padding-left:6px; border-left:1px solid rgba(255,255,255,.18);
 }

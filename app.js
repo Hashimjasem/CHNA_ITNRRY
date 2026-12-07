@@ -294,11 +294,34 @@ function directKm(km){
 /* measured: straight line x the mode's route factor. authored (km:) is taken as given. */
 function fmtKm(mode, d){ return d == null ? null : directKm(d * (ROUTE[mode] || 1.3)); }
 
-function hopHtml(mode, time, km, dot){
+/* where a travel row is taking you: "Didi to Luohu port" -> "Luohu port" */
+function hopTo(it){
+  let t = (it && it.title) || "";
+  if(t.includes("→")) t = t.split("→").pop();
+  else {
+    const via = t.match(/\bvia\s+(.+)$/i);
+    const par = t.match(/\(([^)]+)\)/);
+    if(via)      t = via[1];                    // "Return to X via Y" -> Y
+    else if(par) t = par[1];                    // "Cross into Hong Kong (Lo Wu)" -> Lo Wu
+    else         t = t.split(/[—–,]/)[0];       // drop the trailing clause
+  }
+  // each strip tolerates the leading space the previous one leaves behind
+  t = t.replace(/^\s*(?:didi|taxi|drive|walk|hsr|g-?train|leave|head|land)\b\s*/i, "")
+       .replace(/^\s*back\s+to\s+(?:the\s+)?/i, "")
+       .replace(/^\s*to\s+(?:the\s+)?/i, "")
+       .replace(/^\s*return\s+to\s+(?:the\s+)?/i, "")
+       .replace(/[—–(].*$/, "")
+       .trim();
+  return t.length > 18 ? t.slice(0, 17).trim() + "…" : t;
+}
+
+function hopHtml(mode, time, km, dot, to){
   if(dot) return `<div class="hop"><span class="hp-dot"></span></div>`;
   const icon  = (typeof HOP!=="undefined" && HOP[mode]) || (typeof HOP!=="undefined" && HOP.didi) || "";
   const label = HOP_LABEL[mode] || mode;
-  return `<div class="hop"><span class="hp-pill">${icon}<em>${esc(time ? time+" · "+label : label)}</em>`
+  return `<div class="hop"><span class="hp-pill">${icon}`
+       + `<em>${esc(time ? time+" · "+label : label)}</em>`
+       + (to ? `<span class="hp-to">${esc(to)}</span>` : "")
        + (km ? `<span class="hp-km">${esc(km)}</span>` : "") + `</span></div>`;
 }
 
@@ -338,7 +361,11 @@ function rowsInner(all, base, count){
   const tok = feedTokens(all, base, count);
   let html = "";
   tok.forEach((k, i) => {
-    if(k.t === "seam"){ html += `<div class="dayseam">${esc(DAY_LABEL[k.d] || k.d)}</div>`; return; }
+    if(k.t === "seam"){
+      // the header card already shows this date — don't repeat it directly beneath
+      if(k.d !== all[base].d) html += `<div class="dayseam">${esc(DAY_LABEL[k.d] || k.d)}</div>`;
+      return;
+    }
     if(k.t === "mark"){
       if(k.dot){ html += hopHtml(null, null, null, true); return; }
       const prev = coordNear(all, k.gi-1, -1), own = all[k.gi];
@@ -355,7 +382,8 @@ function rowsInner(all, base, count){
       let mode = k.mode;
       // an inferred hop under ~1.2 km is one you would simply walk
       if(ov == null && !k.hop && mode === "didi" && d != null && d < 1.2) mode = "walk";
-      html += hopHtml(mode, k.time, ov != null ? directKm(ov) : fmtKm(mode, d));
+      // only a travel row needs a destination — a place row's next box already names it
+      html += hopHtml(mode, k.time, ov != null ? directKm(ov) : fmtKm(mode, d), false, k.hop ? hopTo(own) : "");
       return;
     }
     html += `<button class="rowb" data-jump="${k.gi}">

@@ -90,7 +90,9 @@
 
 06:45 | Didi to Luohu port | Luohu, Shenzhen | Port open 06:30–24:00. | 罗湖口岸 #hk | img:drive  #hop via:didi
 
-07:00-08:00 | Cross into Hong Kong (Lo Wu) | Shenzhen → Hong Kong | ~45–55 min, HK$52.20. Passport only — no visa needed. | gm:Lo Wu Control Point #hk  #hop via:train
+07:00-07:15 | Buy tickets at Lo Wu | Lo Wu, Shenzhen | Ticket machines and the booth are before the gates — Octopus card or a single journey. | gm:Lo Wu Control Point  via:none
+
+07:15-08:15 | Cross into Hong Kong (Lo Wu) | Shenzhen → Hong Kong | ~45–55 min, HK$52.20. Passport only — no visa needed. | gm:Lo Wu Control Point #hk  #hop via:train
 
 08:30-09:30 | Tsim Sha Tsui | Kowloon | Harbourfront, museums. | gm:Tsim Sha Tsui #hk
 
