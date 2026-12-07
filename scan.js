@@ -55,7 +55,14 @@ function loadAmap(){
     const s = document.createElement("script");
     s.src = "https://webapi.amap.com/maps?v=2.0&key=" + encodeURIComponent(AMAP_JS.key)
           + "&plugin=AMap.PlaceSearch";
-    s.onload  = ()=> (typeof AMAP !== "undefined" ? res() : rej(new Error("Amap did not initialise")));
+    // the loader script returns before AMAP exists — wait for it
+    s.onload = ()=>{
+      let n = 0;
+      const t = setInterval(()=>{
+        if(typeof AMAP !== "undefined"){ clearInterval(t); res(); }
+        else if(++n > 120){ clearInterval(t); rej(new Error("Amap did not initialise")); }
+      }, 100);
+    };
     s.onerror = ()=> rej(new Error("Amap failed to load"));
     document.head.appendChild(s);
   });
@@ -77,15 +84,18 @@ function searchHere(cat, pos){
     const c = SCAN_CATS.find(c => c.id === cat) || SCAN_CATS[0];
     const ps = new AMAP.PlaceSearch({ pageSize:12, pageIndex:1, extensions:"all" });
     ps.searchNearBy(c.kw, [pos.lng, pos.lat], 2500, (status, result)=>{
-      if(status !== "complete" || !result || !result.poiList) return res([]);
-      res((result.poiList.pois || []).map(p => ({
+      if(status !== "complete" || !result || !result.poiList){
+        if(status === "no_data") return res({ items: [] });
+        return res({ items: [], error: (result && (result.info || result.message)) || status || "search failed" });
+      }
+      res({ items: (result.poiList.pois || []).map(p => ({
         name: p.name || "",
         addr: p.address || "",
         tel:  p.tel || "",
         dist: (p.distance != null && p.distance !== "") ? +p.distance : null,
         lng:  p.location ? p.location.lng : null,
         lat:  p.location ? p.location.lat : null
-      })));
+      })) });
     });
   });
 }
@@ -179,10 +189,16 @@ async function runScan(){
   }
   scanState = "searching"; paint();
   try{
-    const items = await searchHere(scanCat, pos);
-    scanItems = items; scanState = "ready";
-    scanMsg = items.length ? ("Near you now · " + distLabel(items[0].dist) + " to the closest") : "";
-    saveCache();
+    const r = await searchHere(scanCat, pos);
+    scanItems = r.items || [];
+    if(r.error){
+      scanState = "error";
+      scanMsg = "Amap said: " + r.error;          // a rejected key should be visible, not empty
+    }else{
+      scanState = "ready";
+      scanMsg = scanItems.length ? ("Near you now · " + distLabel(scanItems[0].dist) + " to the closest") : "";
+      saveCache();
+    }
   }catch(e){
     scanState = navigator.onLine ? "error" : "offline"; scanMsg = "";
   }
