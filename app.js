@@ -199,46 +199,88 @@ function sleepRow(){
 
 /* ---- views ---- */
 
+/* ---- time helpers (12-hour clock, ranges) ---- */
+function fmtClock(d){
+  const h=d.getHours();
+  return String(h).padStart(2,"0")+":"+String(d.getMinutes()).padStart(2,"0")+(h<12?"am":"pm");
+}
+function shortRange(t){ return t.replace(/^0/,""); }
+function plusMin(t,n){
+  const [h,m]=t.split(":").map(Number);
+  const tot=(h*60+m+n+1440)%1440;
+  return String(Math.floor(tot/60)).padStart(2,"0")+":"+String(tot%60).padStart(2,"0");
+}
+function endOf(list,i){
+  if(i<0||i>=list.length) return "00:00";
+  return (i+1<list.length) ? list[i+1].t : plusMin(list[i].t,60);
+}
+function rangeLabel(list,i){
+  if(i<0||i>=list.length) return "";
+  return shortRange(list[i].t)+" \u2013 "+shortRange(endOf(list,i));
+}
+function pctThrough(startT,endT,nowM){
+  const s=minutes(startT), e=minutes(endT);
+  if(e<=s) return 100;
+  if(nowM<=s) return 0;
+  if(nowM>=e) return 100;
+  return Math.round((nowM-s)/(e-s)*100);
+}
+
+/* ---- the Home card stack: date \u00b7 now \u00b7 up next \u00b7 then ---- */
+function cardStack(all, base, isLive, nowM){
+  const nowIt = all[base];
+  const nextIt = all[base+1] || null;
+  const thenIt = all[base+2] || null;
+  const img = (nowIt && nowIt.img) ? "assets/"+nowIt.img+".webp" : null;
+  homeImg = null; homeKind = nowIt ? kindOf(nowIt) : "landmark";
+  const pct = isLive ? pctThrough(nowIt.t, endOf(all, base), nowM) : 100;
+  const d = new Date();
+
+  const dateCard = `<section class="cardglass datecard">
+      <div class="d-time"${isLive ? ' id="nowClock"' : ""}>${esc(fmtClock(d))}</div>
+      <div class="d-day">${esc(d.toLocaleDateString("en-AU",{weekday:"long"}))}</div>
+      <div class="d-date">${esc(d.toLocaleDateString("en-AU",{day:"numeric",month:"long"}))}</div>
+    </section>`;
+
+  const nowCard = `<section class="cardglass nowcard">
+      <div class="nc-label">${isLive ? "Now" : esc(shortDay(nowIt.d))}</div>
+      <div class="nc-img"${img ? ` style="background-image:url('${img}')"` : ""}>${img ? "" : heroArt(kindOf(nowIt))}</div>
+      <div class="nc-title">${esc(nowIt.title)}${tagHtml(nowIt)}</div>
+      <div class="nc-bar"><i style="width:${pct}%"></i></div>
+    </section>`;
+
+  const step = (it, label, idx) => !it ? "" : `<section class="cardglass stepcard" data-next="${idx}">
+      <div class="sc-label">${label}</div>
+      <div class="sc-range">${esc(rangeLabel(all, idx))}</div>
+      <div class="sc-title">${esc(it.title)}${tagHtml(it)}</div>
+      ${it.place ? `<div class="sc-place">${esc(it.place)}${it.q ? `<button class="copybtn" data-copy="${esc(it.q)}" aria-label="copy"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 012-2h10"/></svg></button>` : ""}</div>` : ""}
+    </section>`;
+
+  return dateCard + nowCard + step(nextIt, "Up Next", base+1) + step(thenIt, "Then", base+2);
+}
+
 function renderNow(){
-  const now=new Date(), today=dstr(now), mins=now.getHours()*60+now.getMinutes();
-  const first=ITEMS[0].d, last=ITEMS[ITEMS.length-1].d;
-  const all=allSorted();
+  const now = new Date(), today = dstr(now), mins = now.getHours()*60+now.getMinutes();
+  const all = allSorted();
 
-  if(today>last){
-    homeImg=null; homeKind="hotel";
-    return `<section class="screen-hero kind-hotel">${heroArt("hotel")}
-      <div class="hero-k">Trip complete</div><div class="hero-time">✓</div>
-      <div class="hero-title">Safe travels home</div></section>` + bentoHtml();
+  if(viewIdx != null){                                   // previewing: walks the whole trip
+    const base = Math.max(0, Math.min(viewIdx, all.length-1));
+    return cardStack(all, base, false, mins)
+         + futureHtml(all.slice(base+1));
   }
 
-  /* previewing: tapping "up next" walks the whole trip — past today, day by day, to the last stop */
-  if(viewIdx!=null){
-    const gi=Math.max(0, Math.min(viewIdx, all.length-1));
-    const item=all[gi];
-    const label = (item.d===today) ? "Coming up" : shortDay(item.d);
-    return screenHero(item,label,item.t,false) + futureHtml(all.slice(gi+1)) + bentoHtml(item.d);
+  const list = sorted(ITEMS.filter(i => i.d === today));
+  if(!list.length){                                      // between days
+    let base = 0;
+    for(let i=0;i<all.length;i++){ if(all[i].d >= today){ base = i; break; } }
+    return cardStack(all, base, false, mins);
   }
 
-  const list=sorted(ITEMS.filter(i=>i.d===today));
-
-  if(!list.length && today<first){
-    const day1=sorted(ITEMS.filter(i=>i.d===first));
-    return screenHero(day1[0],"Up next",day1[0].t,false) + bentoHtml(day1[0].d);
-  }
-  if(!list.length){
-    homeImg=null; homeKind="landmark";
-    return `<section class="screen-hero kind-landmark">${heroArt("landmark")}
-      <div class="hero-k">Free day</div><div class="hero-time" id="nowClock">${hhmm(now)}</div>
-      <div class="hero-title">Nothing scheduled</div></section>` + bentoHtml();
-  }
-
-  let liveIdx=-1;
-  for(let i=0;i<list.length;i++){ if(mins>=minutes(list[i].t)) liveIdx=i; else break; }
-
-  const shown = list[liveIdx>=0 ? liveIdx : 0];
-  const label = liveIdx>=0 ? "Right now" : "Up next in "+(minutes(list[0].t)-mins)+" min";
-
-  return screenHero(shown,label,hhmm(now),true) + bentoHtml(shown.d);
+  let k = -1;
+  for(let i=0;i<list.length;i++){ if(mins >= minutes(list[i].t)) k = i; else break; }
+  const shown = list[k >= 0 ? k : 0];
+  const base = Math.max(0, all.indexOf(shown));
+  return cardStack(all, base, true, mins);
 }
 
 function renderToday(){
