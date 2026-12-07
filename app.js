@@ -285,14 +285,14 @@ function kmRaw(a, b){
   const h = Math.sin(dLa/2)**2 + Math.cos(a.lat*r)*Math.cos(b.lat*r)*Math.sin(dLo/2)**2;
   return 2*6371*Math.asin(Math.sqrt(h));
 }
-function fmtKm(mode, d){
-  if(d == null) return null;
-  const km = d * (ROUTE[mode] || 1.3);
-  if(km < 0.03) return null;                          // negligible — show the mode only
+function directKm(km){
+  if(km == null || km < 0.03) return null;
   if(km < 1)   return Math.round(km*1000)+" m";
   if(km < 100) return km.toFixed(1)+" km";
   return Math.round(km).toLocaleString()+" km";
 }
+/* measured: straight line x the mode's route factor. authored (km:) is taken as given. */
+function fmtKm(mode, d){ return d == null ? null : directKm(d * (ROUTE[mode] || 1.3)); }
 
 function hopHtml(mode, time, km){
   const icon  = (typeof HOP!=="undefined" && HOP[mode]) || (typeof HOP!=="undefined" && HOP.didi) || "";
@@ -342,11 +342,12 @@ function rowsInner(all, base, count){
         if(d0 == null || d0 < 0.5) to = coordNear(all, k.gi+1, +1);
       }
       const d = kmRaw(prev, to);
-      if(d != null && d < 0.05) return;        // the same spot — there is no travel to draw
+      const ov = (own && own.km != null) ? own.km : null;   // an authored distance wins
+      if(ov == null && d != null && d < 0.05) return;       // the same spot — no travel to draw
       let mode = k.mode;
       // an inferred hop under ~1.2 km is one you would simply walk
-      if(!k.hop && mode === "didi" && d != null && d < 1.2) mode = "walk";
-      html += hopHtml(mode, k.time, fmtKm(mode, d));
+      if(ov == null && !k.hop && mode === "didi" && d != null && d < 1.2) mode = "walk";
+      html += hopHtml(mode, k.time, ov != null ? directKm(ov) : fmtKm(mode, d));
       return;
     }
     html += `<button class="rowb" data-jump="${k.gi}">

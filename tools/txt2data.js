@@ -24,13 +24,16 @@ for (const raw of text.split(/\r?\n/)) {
   if (!date || !body.includes("|")) continue;
   const tags = (body.match(/#[a-z]+/gi) || []).map(t => t.slice(1).toLowerCase());
   const via = (body.match(/via:([a-z]+)/i) || [])[1];
-  const f = body.replace(/#[a-z]+/gi, "").replace(/via:[a-z]+/gi, "").split("|").map(s => s.trim());
+  const kmo = (body.match(/km:([0-9.]+)/i) || [])[1];
+  const f = body.replace(/#[a-z]+/gi, "").replace(/via:[a-z]+/gi, "")
+                 .replace(/km:[0-9.]+/gi, "").split("|").map(s => s.trim());
   const tm = f[0].match(/^(\d{1,2}:\d{2})(?:\s*[-\u2013]\s*(\d{1,2}:\d{2}))?$/);
   if (!tm) continue;
   const t = tm[1];
   const it = { d: date, t, title: f[1] || "", place: f[2] || "", note: f[3] || "" };
   if (tm[2]) it.te = tm[2];
   if (via) it.via = via.toLowerCase();
+  if (kmo) it.km = parseFloat(kmo);
   const KEEP = ["vintage","halal","hk","tbc","train","anchor","hop"];
   const ts = tags.filter(x => KEEP.includes(x));
   if (ts.length) it.tags = ts;
@@ -66,6 +69,7 @@ for (const it of items) {
   if (it.img)   p.push(`img:${q(it.img)}`);
   if (it.te)    p.push(`te:${q(it.te)}`);
   if (it.via)   p.push(`via:${q(it.via)}`);
+  if (it.km !== undefined) p.push(`km:${it.km}`);
   if (it.lat !== undefined) { p.push(`lat:${it.lat}`, `lon:${it.lon}`); }
   if (it.tags)   p.push(`tags:${JSON.stringify(it.tags)}`);
   out += "  {" + p.join(", ") + "},\n";
