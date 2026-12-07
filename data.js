@@ -57,6 +57,7 @@ const ITEMS = [
 
   // ---- Fri 11 Dec : TBC
   {d:"2026-12-11",t:"09:30",title:"TBC — Gankeng Hakka Townlet  OR  Yunhai Angel Bay",place:"Gankeng (Longgang) or Yunhai (Dapeng)",note:"Decide: restored Hakka village (half-day, closer) vs new coastal resort + cliffside capsule train (full day, ~2 h each way).",q:"甘坑客家小镇",c:"shenzhen",tag:"tbc"},
+  {d:"2026-12-11",t:"12:00",title:"Halal dim sum — N-power Park (TBC slot)",place:"N-power Park, L4-30/39/40, Changzhen, Guangming",note:"Rare halal Cantonese morning tea. Level 4, near Line 6 Changzhen Station Exit A. ~45–60 min Didi from hotel — a detour; day not fixed yet.",q:"光明N次方公园",c:"shenzhen",tag:"tbc"},
 
   // ---- Sat 12 Dec : Hong Kong 2 (Disneyland)
   {d:"2026-12-12",t:"07:00",title:"HSR: Futian → West Kowloon",place:"Shenzhen → Hong Kong",note:"~14 min, ¥68. Book ahead — peak trains sell out.",q:"福田站",c:"shenzhen",tag:"hk"},
