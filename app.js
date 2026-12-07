@@ -214,6 +214,7 @@ function plusMin(t,n){
 }
 function endOf(list,i){
   if(i<0||i>=list.length) return "00:00";
+  if(list[i].te) return list[i].te;                       // explicit end time
   return (i+1<list.length) ? list[i+1].t : plusMin(list[i].t,60);
 }
 function rangeLabel(list,i){

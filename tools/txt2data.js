@@ -21,9 +21,11 @@ for (const raw of text.split(/\r?\n/)) {
   if (!date || !body.includes("|")) continue;
   const tags = (body.match(/#[a-z]+/gi) || []).map(t => t.slice(1).toLowerCase());
   const f = body.replace(/#[a-z]+/gi, "").split("|").map(s => s.trim());
-  const t = f[0];
-  if (!/^\d{1,2}:\d{2}$/.test(t)) continue;
+  const tm = f[0].match(/^(\d{1,2}:\d{2})(?:\s*[-\u2013]\s*(\d{1,2}:\d{2}))?$/);
+  if (!tm) continue;
+  const t = tm[1];
   const it = { d: date, t, title: f[1] || "", place: f[2] || "", note: f[3] || "" };
+  if (tm[2]) it.te = tm[2];
   const KEEP = ["vintage","halal","hk","tbc","train","anchor"];
   const ts = tags.filter(x => KEEP.includes(x));
   if (ts.length) it.tags = ts;
@@ -53,6 +55,7 @@ for (const it of items) {
   if (it.c)     p.push(`c:${q(it.c)}`);
   if (it.gm)    p.push(`gm:${q(it.gm)}`);
   if (it.img)   p.push(`img:${q(it.img)}`);
+  if (it.te)    p.push(`te:${q(it.te)}`);
   if (it.tags)   p.push(`tags:${JSON.stringify(it.tags)}`);
   out += "  {" + p.join(", ") + "},\n";
 }
