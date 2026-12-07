@@ -123,6 +123,8 @@ h2.section{
 .tag.tbc  { background:#FBECC8; color:#96701A; }
 .tag.hk   { background:#F0E4F7; color:#7B5298; }
 .tag.halal{ background:#E2F3E5; color:#2E7D46; }
+.tag.vintage{ background:#FDE4D2; color:#A2542A; }
+.tag.train{ background:#EFE3DD; color:#7C5A61; }
 
 /* ---------- 8. BUTTONS ---------- */
 .row{ display:flex; gap:8px; margin-top:10px; flex-wrap:wrap; }

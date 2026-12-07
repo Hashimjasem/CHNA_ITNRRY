@@ -24,10 +24,9 @@ for (const raw of text.split(/\r?\n/)) {
   const t = f[0];
   if (!/^\d{1,2}:\d{2}$/.test(t)) continue;
   const it = { d: date, t, title: f[1] || "", place: f[2] || "", note: f[3] || "" };
-  if (tags.includes("tbc"))        it.tag = "tbc";
-  else if (tags.includes("hk"))    it.tag = "hk";
-  else if (tags.includes("halal")) it.tag = "halal";
-  else if (tags.includes("train")) it.tag = "train";
+  const KEEP = ["vintage","halal","hk","tbc","train"];
+  const ts = tags.filter(x => KEEP.includes(x));
+  if (ts.length) it.tags = ts;
   const map = f[4] || "";
   if (map) {
     if (/^gm:/i.test(map)) it.gm = map.replace(/^gm:/i, "").trim();
@@ -51,7 +50,7 @@ for (const it of items) {
   if (it.q)     p.push(`q:${q(it.q)}`);
   if (it.c)     p.push(`c:${q(it.c)}`);
   if (it.gm)    p.push(`gm:${q(it.gm)}`);
-  if (it.tag)   p.push(`tag:${q(it.tag)}`);
+  if (it.tags)   p.push(`tags:${JSON.stringify(it.tags)}`);
   out += "  {" + p.join(", ") + "},\n";
 }
 out += "];\n\nconst DAY_LABEL = {\n";

@@ -23,12 +23,8 @@ function mapUrl(it){
 }
 
 function tagHtml(it){
-  let h="";
-  if(it.tag==="halal") h+='<span class="tag halal">halal</span>';
-  if(it.tag==="hk")    h+='<span class="tag hk">Hong Kong</span>';
-  if(it.tag==="tbc")   h+='<span class="tag tbc">TBC</span>';
-  if(it.tag==="train") h+='<span class="tag">train</span>';
-  return h;
+  const T = { vintage:"vintage", halal:"halal", hk:"Hong Kong", tbc:"TBC", train:"train" };
+  return ((it.tags)||[]).map(t => T[t] ? `<span class="tag ${t}">${T[t]}</span>` : "").join("");
 }
 
 function itemButtons(it){

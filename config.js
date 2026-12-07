@@ -12,11 +12,11 @@ const CITY_CN = { shenzhen:"深圳", guangzhou:"广州", hongkong:"" };
    q   = Amap query (mainland)  ·  gm = Google Maps query (Hong Kong) */
 const AREA_BY_DATE = {
   "2026-12-07":"luohu",
-  "2026-12-08":"nanshan",
-  "2026-12-09":"futian",
+  "2026-12-08":"futian",
+  "2026-12-09":"nanshan",
   "2026-12-10":"hk",
   "2026-12-11":"hk",
-  "2026-12-12":"guangming",
+  "2026-12-12":"luohu",
   "2026-12-13":"luohu",
   "2026-12-14":"gz-haizhu",
   "2026-12-15":"gz-liwan"
