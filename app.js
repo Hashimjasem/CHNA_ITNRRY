@@ -294,8 +294,7 @@ function directKm(km){
 /* measured: straight line x the mode's route factor. authored (km:) is taken as given. */
 function fmtKm(mode, d){ return d == null ? null : directKm(d * (ROUTE[mode] || 1.3)); }
 
-function hopHtml(mode, time, km, dot){
-  if(dot) return `<div class="hop"><span class="hp-dot"></span></div>`;
+function hopHtml(mode, time, km){
   const icon  = (typeof HOP!=="undefined" && HOP[mode]) || (typeof HOP!=="undefined" && HOP.didi) || "";
   const label = HOP_LABEL[mode] || mode;
   return `<div class="hop"><span class="hp-pill">${icon}<em>${esc(time ? time+" · "+label : label)}</em>`
@@ -336,33 +335,39 @@ function feedTokens(all, base, count){
 /* everything else is just a time and a title, in small rectangles */
 function rowsInner(all, base, count){
   const tok = feedTokens(all, base, count);
-  let html = "";
+
+  // pass 1 — keep the travel pills; for a same-location pair drop the marker
+  // entirely and pull the two cards together instead (no dot)
   tok.forEach((k, i) => {
+    if(k.t !== "mark") return;
+    let d = null, ov = null, mode = k.mode;
+    if(!k.dot){
+      const prev = coordNear(all, k.gi-1, -1), own = all[k.gi];
+      let to = own;
+      if(k.hop){ const d0 = kmRaw(prev, own); if(d0 == null || d0 < 0.5) to = coordNear(all, k.gi+1, +1); }
+      d  = kmRaw(prev, to);
+      ov = (own && own.km != null) ? own.km : null;
+      if(ov == null && !k.hop && mode === "didi" && d != null && d < 1.2) mode = "walk";
+    }
+    if(ov == null && (k.dot || (d != null && d < 0.05))){
+      k.drop = true;
+      for(let j = i+1; j < tok.length; j++){ if(tok[j].t === "rect"){ tok[j].tight = true; break; } }
+      return;
+    }
+    k.mode = mode;
+    k.km   = ov != null ? directKm(ov) : fmtKm(mode, d);
+  });
+
+  // pass 2 — render
+  let html = "";
+  tok.forEach(k => {
+    if(k.drop) return;
     if(k.t === "seam"){
-      // the header card already shows this date — don't repeat it directly beneath
       if(k.d !== all[base].d) html += `<div class="dayseam">${esc(DAY_LABEL[k.d] || k.d)}</div>`;
       return;
     }
-    if(k.t === "mark"){
-      if(k.dot){ html += hopHtml(null, null, null, true); return; }
-      const prev = coordNear(all, k.gi-1, -1), own = all[k.gi];
-      let to = own;
-      if(k.hop){                               // a route row: its own coord may be the ORIGIN
-        const d0 = kmRaw(prev, own);           // if so, measure to the next located stop instead
-        if(d0 == null || d0 < 0.5) to = coordNear(all, k.gi+1, +1);
-      }
-      const d = kmRaw(prev, to);
-      const ov = (own && own.km != null) ? own.km : null;   // an authored distance wins
-      if(ov == null && d != null && d < 0.05){               // the same spot — a dot says so
-        html += hopHtml(null, null, null, true); return;
-      }
-      let mode = k.mode;
-      // an inferred hop under ~1.2 km is one you would simply walk
-      if(ov == null && !k.hop && mode === "didi" && d != null && d < 1.2) mode = "walk";
-      html += hopHtml(mode, k.time, ov != null ? directKm(ov) : fmtKm(mode, d));
-      return;
-    }
-    html += `<button class="rowb" data-jump="${k.gi}">
+    if(k.t === "mark"){ html += hopHtml(k.mode, k.time, k.km); return; }
+    html += `<button class="rowb${k.tight ? " tight" : ""}" data-jump="${k.gi}">
       <span class="rb-t">${esc(shortRange(k.it.t))}</span>
       <span class="rb-n">${esc(k.it.title)}</span></button>`;
   });

@@ -255,6 +255,9 @@ body.tab-now main{
    margin cannot reach the header card — shift it up out of the list to bridge
    the header and the first stop, without shortening the space between them. */
 .rows > .hop:first-child{ margin-top:-25px; }
+/* same area: no marker, the cards themselves sit close together */
+.rowb.tight{ margin-top:6px; }
+.rows > .rowb.tight:first-child{ margin-top:-16px; }
 .sentinel{ height:1px; }
 
 /* the card stack: date · Now · Up Next · Then */
@@ -617,17 +620,6 @@ a.btn:active, button.btn:active{ background:rgba(255,255,255,.42); }
 }
 .hp-pill svg{ width:12px; height:12px; flex:0 0 auto; opacity:.95; }
 .hp-pill em{ font-style:normal; }
-/* same location, no travel */
-.hp-dot{
-  position:relative; z-index:1;
-  width:25px; height:25px; border-radius:50%;   /* same height as the pill, so it reaches both boxes */
-  border:3px solid transparent;
-  background-origin:border-box;
-  background-image:linear-gradient(rgba(48,12,32,.88), rgba(48,12,32,.88)), var(--page-grad);
-  background-clip:padding-box, border-box;
-  background-attachment:scroll, fixed;
-  background-size:auto, cover;
-}
 /* the distance keeps its own case, so 584 m never reads as 584 M */
 .hp-km{
   text-transform:none; letter-spacing:.2px; font-weight:750; opacity:.82;
