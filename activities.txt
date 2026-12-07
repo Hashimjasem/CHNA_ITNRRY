@@ -1,0 +1,196 @@
+# ACTIVITY TYPES — reference palette
+# format:  Specific name — where  [type]
+# slot any line into a day; the [type] is what the app uses to pick art
+
+
+=== 1. TRANSPORT — IN CITY ===
+Didi to the hotel — Shenzhen Station → Sungang, Luohu  [taxi]
+Didi to the border — Luohu → Luohu port  [taxi]
+Didi to the station — Luohu → Futian station  [taxi]
+Didi to the market — Liwan → Zhongda market, Haizhu  [taxi]
+Didi to the agent — Zhongda → Kecun, Haizhu  [taxi]
+Didi to the coast — Luohu → Dapeng, Shenzhen  [taxi]
+Didi to the airport — Liwan → Baiyun, Guangzhou  [taxi]
+Didi back from the coast — Dapeng → Luohu  [taxi]
+Walk — Dongmen street to hotel, Luohu  [walk]
+Walk — Yongqing Fang lanes, Liwan  [walk]
+Bicycle share — Shenzhen Bay waterfront, Nanshan  [bike]
+
+
+=== 2. TRANSPORT — BETWEEN CITIES ===
+Intercity train — Guangzhou → Shenzhen Luohu  [train]
+High-speed train — Shenzhen Futian → West Kowloon, Hong Kong  [train]
+High-speed train — West Kowloon → Futian, Hong Kong  [train]
+G-train — Shenzhen Futian → Guangzhou South  [train]
+Flight — Guangzhou Baiyun → Singapore Changi  [flight]
+Flight — Singapore Changi → Perth  [flight]
+Airport Skytrain — Changi T2 ↔ T3  [train]
+Star Ferry — Tsim Sha Tsui → Central, Hong Kong  [ferry]
+
+
+=== 3. BORDER / IMMIGRATION ===
+Border crossing — Luohu port, Shenzhen → Hong Kong  [border]
+Border crossing — Lo Wu, Hong Kong → Shenzhen  [border]
+Passport check — China exit, Luohu  [border]
+Immigration — Changi transit security re-check  [border]
+
+
+=== 4. AIRPORT ===
+Airport arrival — Baiyun, Guangzhou  [airport]
+Airport check-in desk — Baiyun  [checkin]
+Bag drop — through-checked to Perth  [checkin]
+Security screening — Changi transit  [airport]
+Airside transfer — Changi T1 / T2 / T3 Skytrain  [airport]
+Lounge — Plaza Premium, T1 Changi  [lounge]
+Shower — Ambassador Transit lounge, T2/T3 Changi  [shower]
+Transit hotel — Ambassador, T3 Changi, 6 h block  [hotel]
+Snooze lounge — free rest area, Changi  [rest]
+Rooftop pool — Aerotel, T1 Changi, near D40  [pool]
+Free cinema — T3 Changi, 24 h  [cinema]
+Butterfly Garden — T3 Changi, airside  [garden]
+Cactus Garden — T1 Changi, airside  [garden]
+Sunflower Garden — T2 Changi, airside  [garden]
+Orchid Garden + Koi Pond — T2 Changi, airside  [garden]
+Rain Vortex — Jewel, Changi (landside, needs immigration)  [landmark]
+Duty-free shopping — Changi transit  [shopping]
+Left luggage — Changi  [admin]
+Prayer room — every Changi terminal, airside  [rest]
+Boarding gate — Changi  [gate]
+
+
+=== 5. FOOD — MEALS BY TYPE ===
+Dinner — Shenzhen Muslim Hotel Restaurant, Wenjin Rd, Luohu  [food]
+Dinner — 1001 Western Region, OCT Harbour, Nanshan  [food]
+Lunch — halal, Meilin, Futian  [food]
+Lunch — halal, near the hotel, Luohu  [food]
+Halal dim sum — N-power Park, Guangming  [food]
+Halal Uyghur — OCT Harbour, Nanshan  [food]
+Turkish / kebab — Guangzhou  [food]
+Korean BBQ — Shenzhen  [food]
+Cantonese — Guangzhou  [food]
+Hot pot — Shenzhen  [food]
+Noodles — Guangzhou  [food]
+Dumplings — Dongmen, Luohu  [food]
+Dim sum (yum cha) — Guangzhou  [food]
+Breakfast — hotel, Luohu  [breakfast]
+Breakfast — Changi, T3 Encik Tan, 24 h  [breakfast]
+Late lunch — Changi, T3 Fathima Nasi Lemak, 24 h  [food]
+Dinner — Changi, T1 SG Hawker  [food]
+Food court — Changi T1, 24 h  [food]
+Street food — Dongmen, Luohu  [food]
+Hawker centre — Singapore  [food]
+Bakery — Yongqing Fang, Liwan  [bakery]
+Coffee shop — Sheung Wan, Hong Kong  [cafe]
+Matcha bar — 90 Ye Matcha, Luohu MixC  [matcha]
+Matcha bar — Matcha Laboratory, Wongtee Plaza, Futian  [matcha]
+Dessert — Yu Jin Fang HK dessert, Dongmen  [dessert]
+Dessert — Hedeji double-skin milk, Huaqiangbei  [dessert]
+Dessert — Shawan ginger milk, Panyu  [dessert]
+Bubble tea — Dongmen, Luohu  [drink]
+Ice cream — Nanshan  [dessert]
+Convenience store — 7-Eleven, Dongmen South Rd  [seven]
+Convenience store — 7-Eleven, Huaqiangbei  [seven]
+Bar / drinks — OCT Loft, Nanshan  [drink]
+Late-night supper — Luohu  [food]
+
+
+=== 6. SHOPPING / MARKETS ===
+Electronics market — Huaqiangbei, Futian  [market]
+Retro cameras + CCDs — Modern Windows, Huaqiangbei  [vintage]
+Vintage clothing — Meilin Sculpture Garden, Futian  [vintage]
+Vintage boutiques — Fa Yuen St, Mong Kok, Hong Kong  [vintage]
+Antiques — Hollywood Road + Cat Street, Sheung Wan  [vintage]
+Antique market — Shenzhen Antiques City, Xinxiu Rd, Luohu  [vintage]
+Jade + curios — Hualin Jade Street, Liwan, Guangzhou  [vintage]
+Vintage quarter — Dongshankou, Yuexiu, Guangzhou  [vintage]
+Fabric market — Zhongda, Xingang West Rd, Haizhu  [market]
+Mall — One Avenue, Futian  [shopping]
+Mall — MixC World, Nanshan  [shopping]
+Mall — Luohu MixC  [shopping]
+Bookstore — Shenzhen Book City, Futian  [bookstore]
+Bookstore — Old Paradise, OCT Loft, Nanshan  [bookstore]
+Bookstore — Zhongshuge, OH Bay, Bao'an  [bookstore]
+Ladies' Market — Mong Kok, Hong Kong  [market]
+Pedestrian shopping street — Dongmen, Luohu  [shopping]
+Souvenir shop — Nantou Ancient City  [shopping]
+
+
+=== 7. SIGHTS / WALKS / PHOTO ===
+Canal walk — Lizhiwan Canal, Liwan, Guangzhou  [canal]
+Old-quarter lanes — Yongqing Fang, Liwan, Guangzhou  [landmark]
+Old town — Nantou Ancient City, Nanshan  [landmark]
+Hakka village — Gankeng Townlet, Longgang (pork-heavy, no halal inside)  [landmark]
+Cantonese ancient town — Shawan, Panyu  [landmark]
+Lingnan garden — Baomo Garden, Panyu  [garden]
+Glass beach — Angel Beach, Yunhai Angel Bay, Dapeng  [beach]
+Cliff walk — Yunhai Angel Bay, Dapeng  [walk]
+Waterfront — Shenzhen Talent Park, Nanshan  [park]
+Harbourfront — Tsim Sha Tsui, Kowloon  [walk]
+Mid-Levels escalator — Central, Hong Kong  [walk]
+Harbour view — IFC, Central, Hong Kong  [landmark]
+Plateau + monastery — Po Lin Monastery, Ngong Ping  [temple]
+Big Buddha — Tian Tan Buddha, 268 steps, Ngong Ping  [temple]
+Skyline viewpoint — Lianhuashan Park, Futian  [park]
+Skyline tower — Ping An Free Sky, 116F, Futian  [landmark]
+Skyline tower — Canton Tower light show, Haizhu  [landmark]
+Ferris wheel — Bay Glory, OH Bay, Bao'an  [landmark]
+
+
+=== 8. MUSEUMS / CULTURE ===
+Museum — Shenzhen Museum, Futian  [museum]
+Museum — MOCAUP (contemporary art), Futian  [museum]
+Art district — OCT Loft, Nanshan  [art]
+Art village — Dafen Oil Painting Village, Longgang  [art]
+Temple — Po Lin Monastery, Ngong Ping  [temple]
+Temple / ancestral hall — Shawan, Panyu  [temple]
+
+
+=== 9. THEME PARKS / ENTERTAINMENT ===
+Theme park — Window of the World, Nanshan  [park]
+Theme park — Splendid China, Nanshan  [park]
+Theme park — Hong Kong Disneyland, Lantau  [disney]
+Theme park — OCT East, Yantian  [park]
+
+
+=== 10. ACCOMMODATION ===
+Hotel check-in — Zhongmin Shidai Plaza A, Sungang, Luohu  [checkin]
+Hotel check-out — Sungang, Luohu, 13:55  [checkout]
+Drop bags — hotel, Luohu  [hotel]
+Hotel check-in — near Yongqing Fang, Liwan, Guangzhou  [checkin]
+Transit hotel — Ambassador, Changi T3  [hotel]
+Nap — snooze lounge, Changi  [rest]
+
+
+=== 11. WATER / OUTDOORS ===
+Swimming pool — Aerotel rooftop, Changi T1  [pool]
+Beach — Angel Beach, Yunhai Angel Bay, Dapeng  [beach]
+Beach — Dameisha, Yantian  [beach]
+Sea world — Shekou Sea World, Nanshan  [landmark]
+Park — Lianhuashan, Futian  [park]
+Park — Talent Park, Shenzhen Bay, Nanshan  [park]
+Deer lawn — Yunhai Angel Bay, Dapeng  [park]
+Ocean swing — Angel Beach, Dapeng  [beach]
+
+
+=== 12. ADMIN / PRACTICAL ===
+Coffee + wifi stop — cafe, Sheung Wan, Hong Kong  [cafe]
+SIM card / data — arrival in Shenzhen  [admin]
+ATM / cash — Luohu  [admin]
+Laundry — Luohu  [admin]
+Pharmacy — Luohu  [admin]
+Pick up repaired GPU — Huaqiangbei, Futian  [admin]
+Print tickets / documents — Luohu  [admin]
+Charge phone — Changi free charging point  [admin]
+
+
+=== 13. REST / WIND DOWN ===
+Sleep — Luohu hotel, Sungang  [sleep]
+Nap — 3½ h, Changi  [rest]
+Wind down — hotel room  [rest]
+Sleep on the plane — SIN → Perth  [sleep]
+
+
+=== 14. HOME (PERTH) ===
+Land — Perth Airport  [airport]
+Didi home — Perth Airport → home  [taxi]
+Unpack + laundry  [admin]
