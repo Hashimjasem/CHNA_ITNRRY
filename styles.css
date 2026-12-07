@@ -597,12 +597,7 @@ a.btn:active, button.btn:active{ background:rgba(255,255,255,.42); }
   height:25px; margin:-6px 0;              /* bites into the box above and below */
   padding-left:10%;                        /* offset ~10% of the width off the side */
 }
-/* the connector spans the gap to the right of the offset */
-.hop::before{
-  content:""; position:absolute; left:10%; right:0; top:50%; height:2px; border-radius:2px;
-  transform:translateY(-50%);
-  background:rgba(255,255,255,.20);
-}
+/* no connector line — the marker alone marks the gap */
 .hp-pill{
   position:relative; z-index:1;                   /* above the connector line */
   display:inline-flex; align-items:center; gap:5px;
@@ -632,10 +627,10 @@ a.btn:active, button.btn:active{ background:rgba(255,255,255,.42); }
 /* the distance keeps its own case, so 584 m never reads as 584 M */
 .hp-km{
   text-transform:none; letter-spacing:.2px; font-weight:750; opacity:.82;
-  margin-left:5px; padding-left:6px; border-left:1px solid rgba(255,255,255,.22);
+  margin-left:6px;
 }
 /* where you are going — the thing the mode alone never said */
 .hp-to{
   text-transform:none; letter-spacing:.1px; font-weight:700; opacity:.9;
-  margin-left:5px; padding-left:6px; border-left:1px solid rgba(255,255,255,.18);
+  margin-left:6px;
 }
