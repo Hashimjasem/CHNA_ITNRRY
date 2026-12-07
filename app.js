@@ -288,7 +288,7 @@ function kmRaw(a, b){
 function fmtKm(mode, d){
   if(d == null) return null;
   const km = d * (ROUTE[mode] || 1.3);
-  if(km < 0.15) return null;                          // same venue — nothing to show
+  if(km < 0.03) return null;                          // negligible — show the mode only
   if(km < 1)   return Math.round(km*1000)+" m";
   if(km < 100) return km.toFixed(1)+" km";
   return Math.round(km).toLocaleString()+" km";
@@ -342,6 +342,7 @@ function rowsInner(all, base, count){
         if(d0 == null || d0 < 0.5) to = coordNear(all, k.gi+1, +1);
       }
       const d = kmRaw(prev, to);
+      if(d != null && d < 0.05) return;        // the same spot — there is no travel to draw
       let mode = k.mode;
       // an inferred hop under ~1.2 km is one you would simply walk
       if(!k.hop && mode === "didi" && d != null && d < 1.2) mode = "walk";
