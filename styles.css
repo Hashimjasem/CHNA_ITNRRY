@@ -251,6 +251,10 @@ body.tab-now main{
 .rb-t{ font-size:13.5px; font-weight:800; font-variant-numeric:tabular-nums; opacity:.95; min-width:50px; }
 .rb-n{ flex:1; min-width:0; font-size:13.5px; font-weight:650;
   white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+/* the first marker has no sibling above it inside .rows, so a normal negative
+   margin cannot reach the header card — shift it up out of the list to bridge
+   the header and the first stop, without shortening the space between them. */
+.rows > .hop:first-child{ margin-top:-25px; }
 .sentinel{ height:1px; }
 
 /* the card stack: date · Now · Up Next · Then */
