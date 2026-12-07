@@ -131,25 +131,26 @@ a.btn, button.btn{
 a.btn.nav{ background:#FCE7EE; border-color:#F4C6D6; color:#C2456B; font-weight:650; }
 a.btn:active, button.btn:active{ transform:scale(.95); background:#F7DEE6; }
 
-/* ---------- 9. CLOSE-BY CHIPS ---------- */
-.chips{
-  display:flex; gap:9px; overflow-x:auto; padding:2px 0 8px; margin:0;
-  -webkit-overflow-scrolling:touch; scrollbar-width:none;
-}
-.chips::-webkit-scrollbar{ display:none; }
-.chip{
-  flex:0 0 auto; display:inline-flex; align-items:center; gap:8px;
-  padding:11px 16px; border-radius:999px; background:var(--card);
+/* ---------- 9. CLOSE BY (preloaded picks per area) ---------- */
+.nearby{ display:grid; grid-template-columns:1fr 1fr; gap:9px; margin-top:4px; }
+.near{
+  display:flex; flex-direction:column; gap:3px;
+  padding:12px 13px; border-radius:14px; background:var(--card);
   border:1px solid var(--line); box-shadow:var(--shadow);
-  color:var(--text); text-decoration:none; font-size:13.5px; font-weight:650;
-  transition:transform .08s ease;
+  color:var(--text); text-decoration:none; transition:transform .08s ease;
 }
-.chip .dot{ width:9px; height:9px; border-radius:50%; background:var(--accent); }
-.chip.c-halal   .dot{ background:#34A853; }
-.chip.c-matcha  .dot{ background:#7CB342; }
-.chip.c-dessert .dot{ background:#E0708F; }
-.chip.c-seven   .dot{ background:#E4572E; }
-.chip:active{ transform:scale(.95); }
+.near-cat{ font-size:10px; text-transform:uppercase; letter-spacing:.9px; font-weight:750; color:var(--muted); }
+.near-cat::before{
+  content:""; display:inline-block; width:7px; height:7px; border-radius:50%;
+  margin-right:6px; background:var(--accent); vertical-align:middle;
+}
+.near.c-halal   .near-cat::before{ background:#34A853; }
+.near.c-matcha  .near-cat::before{ background:#7CB342; }
+.near.c-dessert .near-cat::before{ background:#E0708F; }
+.near.c-seven   .near-cat::before{ background:#E4572E; }
+.near-name{ font-size:13.5px; font-weight:650; line-height:1.3; }
+.near-go{ font-size:11px; color:#C2456B; font-weight:600; margin-top:1px; }
+.near:active{ transform:scale(.97); }
 
 /* ---------- 10. MISC ---------- */
 .empty{ color:var(--muted); text-align:center; padding:28px 10px; font-size:13.5px; }

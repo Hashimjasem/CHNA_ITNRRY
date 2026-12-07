@@ -20,14 +20,40 @@
 
 const CITY_CN = { shenzhen:"深圳", guangzhou:"广州", hongkong:"" };
 
-/* Close-by quick searches shown on the home tab.
-   cn = Amap keyword (mainland) · en = Google Maps query (Hong Kong) */
-const CLOSE_BY = [
-  { key:"halal",   label:"Halal food", cn:"清真餐厅",   en:"halal restaurant" },
-  { key:"matcha",  label:"Matcha",     cn:"抹茶",       en:"matcha cafe" },
-  { key:"dessert", label:"Dessert",    cn:"甜品",       en:"dessert" },
-  { key:"seven",   label:"7-Eleven",   cn:"7-11便利店", en:"7-Eleven" }
-];
+/* ---------- Close by: PRELOADED picks per area (no live location) ----------
+   cat  = halal | matcha | dessert | seven
+   q    = Amap query (mainland)  ·  gm = Google Maps query (Hong Kong)
+   Edit the lists under NEARBY to change what shows for each area. */
+const AREA_BY_DATE = {
+  "2026-12-07":"luohu",  "2026-12-08":"futian", "2026-12-09":"hk",
+  "2026-12-10":"nanshan","2026-12-11":"guangming","2026-12-12":"hk",
+  "2026-12-13":"luohu",  "2026-12-14":"gz-haizhu","2026-12-15":"gz-liwan"
+};
+const AREA_LABEL = {
+  luohu:"Luohu", futian:"Futian", nanshan:"Nanshan · OCT", guangming:"Guangming",
+  hk:"Hong Kong", "gz-liwan":"Guangzhou · Liwan", "gz-haizhu":"Guangzhou · Haizhu"
+};
+const CAT_LABEL = { halal:"Halal food", matcha:"Matcha", dessert:"Dessert", seven:"7-Eleven" };
+
+const NEARBY = {
+  luohu: [
+    {cat:"halal", name:"Shenzhen Muslim Hotel Restaurant", q:"穆斯林宾馆清真餐厅", c:"shenzhen"}
+  ],
+  futian: [
+    {cat:"halal", name:"Shangmeilin halal cluster", q:"上梅林清真餐厅", c:"shenzhen"}
+  ],
+  nanshan: [
+    {cat:"halal", name:"1001 Western Region · OCT Harbour", q:"欢乐海岸", c:"shenzhen"}
+  ],
+  guangming: [
+    {cat:"halal", name:"Halal dim sum · N-power Park L4", q:"光明N次方公园", c:"shenzhen"}
+  ],
+  hk: [],
+  "gz-liwan": [
+    {cat:"halal", name:"Huimin Restaurant (halal Cantonese)", q:"回民饭店 光塔路", c:"guangzhou"}
+  ],
+  "gz-haizhu": []
+};
 
 const ITEMS = [
   // ---- Mon 7 Dec : arrive Shenzhen

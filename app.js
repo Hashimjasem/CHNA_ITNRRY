@@ -52,29 +52,38 @@ const dayBlock = date =>
 
 /* ---- close-by quick searches ---- */
 
-function dayCity(){
+function dayArea(){
   const today=dstr(new Date());
-  let list=sorted(ITEMS.filter(i=>i.d===today));
-  if(!list.length){
-    const days=[...new Set(ITEMS.map(i=>i.d))].sort();
-    const d=days.find(x=>x>=today)||days[days.length-1];
-    list=sorted(ITEMS.filter(i=>i.d===d));
-  }
-  if(list.some(i=>i.tag==="hk")) return "hongkong";
-  const withCity=list.find(i=>i.c);
-  return withCity ? withCity.c : "shenzhen";
+  const map=(typeof AREA_BY_DATE!=="undefined")?AREA_BY_DATE:{};
+  if(map[today]) return map[today];
+  const days=Object.keys(map).sort();
+  if(!days.length) return null;
+  const d=days.find(x=>x>=today)||days[days.length-1];
+  return map[d];
 }
 
-function closeByHtml(){
-  const city=dayCity();
-  const chips=(typeof CLOSE_BY!=="undefined"?CLOSE_BY:[]).map(c=>{
-    const url = city==="hongkong"
-      ? "https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(c.en+" near me")
-      : "https://uri.amap.com/search?keyword="+encodeURIComponent(c.cn)+(CITY_CN[city]?("&city="+encodeURIComponent(CITY_CN[city])):"");
-    return `<a class="chip c-${c.key}" href="${url}" target="_blank" rel="noopener"><span class="dot"></span>${esc(c.label)}</a>`;
+function nearUrl(p){
+  if(p.gm) return "https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(p.gm);
+  if(!p.q) return null;
+  const city=(typeof CITY_CN!=="undefined" && CITY_CN[p.c]) || "";
+  return "https://uri.amap.com/search?keyword="+encodeURIComponent(p.q)+(city?("&city="+encodeURIComponent(city)):"");
+}
+
+function nearbyHtml(){
+  const area=dayArea();
+  const picks=(typeof NEARBY!=="undefined" && NEARBY[area]) || [];
+  if(!picks.length) return "";
+  const cells=picks.map(p=>{
+    const u=nearUrl(p);
+    const tag=(typeof CAT_LABEL!=="undefined" && CAT_LABEL[p.cat]) || p.cat;
+    return `<a class="near c-${p.cat}"${u?` href="${u}" target="_blank" rel="noopener"`:""}>`
+      + `<span class="near-cat">${esc(tag)}</span>`
+      + `<span class="near-name">${esc(p.name)}</span>`
+      + (u?`<span class="near-go">${p.gm?"Google Maps":"Amap"} ↗</span>`:"")
+      + `</a>`;
   }).join("");
-  if(!chips) return "";
-  return `<h2 class="section">Close by</h2><div class="chips">${chips}</div>`;
+  const label=(typeof AREA_LABEL!=="undefined" && AREA_LABEL[area]) || "";
+  return `<h2 class="section">Close by${label?" · "+esc(label):""}</h2><div class="nearby">${cells}</div>`;
 }
 
 /* ---- the "now" panel ---- */
@@ -104,10 +113,10 @@ function renderNow(){
 
   if(today<first){
     const day1=sorted(ITEMS.filter(i=>i.d===first))[0];
-    return nowBlock(day1,false,0)+dayBlock(first)+closeByHtml();
+    return nowBlock(day1,false,0)+dayBlock(first)+nearbyHtml();
   }
   if(today>last)  return `<div class="empty">Trip complete — safe travels home.</div>`;
-  if(!list.length) return `<div class="empty">Nothing scheduled today.</div>`+closeByHtml();
+  if(!list.length) return `<div class="empty">Nothing scheduled today.</div>`+nearbyHtml();
 
   let idx=-1;
   for(let i=0;i<list.length;i++){ if(mins>=minutes(list[i].t)) idx=i; else break; }
@@ -119,7 +128,7 @@ function renderNow(){
 
   return nowBlock(focus, !!cur, wait)
     + (rest[0] ? `<h2 class="section">Up next</h2>`+itemHtml(rest[0]) : "")
-    + closeByHtml()
+    + nearbyHtml()
     + (rest[1] ? `<h2 class="section">After that</h2>`+itemHtml(rest[1]) : "");
 }
 
