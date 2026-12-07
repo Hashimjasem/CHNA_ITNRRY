@@ -206,8 +206,25 @@ function renderToday(){
   return dayBlock(today);
 }
 
+/* Full tab: collapsed day accordion. Open days are remembered across renders. */
+const OPEN_DAYS = new Set();
+
 function renderFull(){
-  return [...new Set(ITEMS.map(i=>i.d))].sort().map(dayBlock).join("");
+  const days=[...new Set(ITEMS.map(i=>i.d))].sort();
+  const groups=days.map(d=>{
+    const list=sorted(ITEMS.filter(i=>i.d===d));
+    if(!list.length) return "";
+    const meta=list.length+" stop"+(list.length>1?"s":"")+" · "+list[0].t+"–"+list[list.length-1].t;
+    return `<details class="daygrp" data-date="${d}"${OPEN_DAYS.has(d)?" open":""}>
+      <summary>
+        <span class="dname">${esc(DAY_LABEL[d]||d)}</span>
+        <span class="dmeta">${esc(meta)}</span>
+        <svg class="chev" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M8 10l4 4 4-4"/></svg>
+      </summary>
+      <div class="daybody">${list.map(i=>itemHtml(i)).join("")}</div>
+    </details>`;
+  }).join("");
+  return `<div class="fullbar"><button class="btn" id="toggleAll">Expand all</button></div>`+groups;
 }
 
 /* ---- wiring ---- */
@@ -243,6 +260,22 @@ document.addEventListener("click",e=>{
       const o=c.textContent; c.textContent="Copied ✓";
       setTimeout(()=>c.textContent=o,1200);
     });
+    return;
+  }
+  // remember open/closed day accordions (Full tab)
+  const sum=e.target.closest("details.daygrp > summary");
+  if(sum){
+    const det=sum.parentElement;
+    if(det.open) OPEN_DAYS.delete(det.dataset.date);
+    else         OPEN_DAYS.add(det.dataset.date);
+    return;
+  }
+  const ta=e.target.closest("#toggleAll");
+  if(ta){
+    const all=[...document.querySelectorAll("details.daygrp")];
+    const expand=all.some(d=>!d.open);
+    all.forEach(d=>{ d.open=expand; expand?OPEN_DAYS.add(d.dataset.date):OPEN_DAYS.delete(d.dataset.date); });
+    ta.textContent=expand?"Collapse all":"Expand all";
   }
 });
 
