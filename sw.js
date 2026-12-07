@@ -1,5 +1,5 @@
 // App-shell service worker: cache-first, network fallback.
-const CACHE = "china-trip-v33";
+const CACHE = "china-trip-v34";
 const ASSETS = [
   "./", "./index.html", "./styles.css", "./data.js", "./config.js", "./art.js", "./app.js",
   "./manifest.json", "./icon-192.png", "./icon-512.png", "./apple-touch-icon.png"
@@ -19,15 +19,26 @@ self.addEventListener("activate", e => {
 self.addEventListener("fetch", e => {
   const req = e.request;
   if (req.method !== "GET") return;
+  const url = new URL(req.url);
   // Only handle our own origin; map / deep links go straight to the network.
-  if (new URL(req.url).origin !== location.origin) return;
-  // The cull/triage page is a working tool — always take it from the network.
-  if (new URL(req.url).pathname.endsWith("cull.html")) return;
+  if (url.origin !== location.origin) return;
+  // Working tools: bypass entirely.
+  if (url.pathname.endsWith("cull.html")) return;
+
+  // NETWORK-FIRST for everything of ours, cache as the offline fallback.
+  // A cache-first shell means an installed PWA keeps serving the old build
+  // and edits never show up — that bit us. Online you always get the latest.
   e.respondWith(
-    caches.match(req).then(hit => hit || fetch(req).then(res => {
-      const copy = res.clone();
-      caches.open(CACHE).then(c => c.put(req, copy)).catch(() => {});
+    fetch(req).then(res => {
+      if (res && res.ok) {
+        const copy = res.clone();
+        caches.open(CACHE).then(c => c.put(req, copy)).catch(() => {});
+      }
       return res;
-    }).catch(() => caches.match("./index.html")))
+    }).catch(() =>
+      caches.match(req).then(hit =>
+        hit || (req.mode === "navigate" ? caches.match("./index.html") : new Response("", { status: 504 }))
+      )
+    )
   );
 });
