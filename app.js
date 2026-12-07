@@ -294,7 +294,8 @@ function directKm(km){
 /* measured: straight line x the mode's route factor. authored (km:) is taken as given. */
 function fmtKm(mode, d){ return d == null ? null : directKm(d * (ROUTE[mode] || 1.3)); }
 
-function hopHtml(mode, time, km){
+function hopHtml(mode, time, km, dot){
+  if(dot) return `<div class="hop"><span class="hp-dot"></span></div>`;
   const icon  = (typeof HOP!=="undefined" && HOP[mode]) || (typeof HOP!=="undefined" && HOP.didi) || "";
   const label = HOP_LABEL[mode] || mode;
   return `<div class="hop"><span class="hp-pill">${icon}<em>${esc(time ? time+" · "+label : label)}</em>`
@@ -320,8 +321,12 @@ function feedTokens(all, base, count){
       tok.push({t:"mark", gi, mode:it.via||"didi", time:it.t, hop:true});
       wasMarker = true; return;
     }
-    if(!wasMarker && it.via !== "none")
-      tok.push({t:"mark", gi, mode:it.via||"didi", time:null, toStart:gi});
+    if(it.via === "none"){ 
+      tok.push({t:"mark", gi, dot:true});          // same premises -> a dot, not a pill
+      wasMarker = true;
+    } else if(!wasMarker){
+      tok.push({t:"mark", gi, mode:it.via||"didi", time:null});
+    }
     tok.push({t:"rect", gi, it});
     wasMarker = false;
   });
@@ -335,6 +340,7 @@ function rowsInner(all, base, count){
   tok.forEach((k, i) => {
     if(k.t === "seam"){ html += `<div class="dayseam">${esc(DAY_LABEL[k.d] || k.d)}</div>`; return; }
     if(k.t === "mark"){
+      if(k.dot){ html += hopHtml(null, null, null, true); return; }
       const prev = coordNear(all, k.gi-1, -1), own = all[k.gi];
       let to = own;
       if(k.hop){                               // a route row: its own coord may be the ORIGIN
@@ -343,7 +349,9 @@ function rowsInner(all, base, count){
       }
       const d = kmRaw(prev, to);
       const ov = (own && own.km != null) ? own.km : null;   // an authored distance wins
-      if(ov == null && d != null && d < 0.05) return;       // the same spot — no travel to draw
+      if(ov == null && d != null && d < 0.05){               // the same spot — a dot says so
+        html += hopHtml(null, null, null, true); return;
+      }
       let mode = k.mode;
       // an inferred hop under ~1.2 km is one you would simply walk
       if(ov == null && !k.hop && mode === "didi" && d != null && d < 1.2) mode = "walk";

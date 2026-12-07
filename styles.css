@@ -591,12 +591,13 @@ a.btn:active, button.btn:active{ background:rgba(255,255,255,.42); }
 
 /* ---------- 5b. TRAVEL MARKERS between stops ---------- */
 .hop{
-  position:relative; display:flex; align-items:center; height:20px;
-  padding-left:18px; margin:1px 0;
+  position:relative; display:flex; align-items:center; height:22px; margin:1px 0;
 }
+/* the connector runs across the gap; the marker rides on it at the left */
 .hop::before{
-  content:""; position:absolute; left:25px; top:-4px; bottom:-4px; width:1.5px; border-radius:2px;
-  background:linear-gradient(180deg, rgba(255,255,255,.08), rgba(255,255,255,.30), rgba(255,255,255,.08));
+  content:""; position:absolute; left:0; right:0; top:50%; height:2px; border-radius:2px;
+  transform:translateY(-50%);
+  background:rgba(255,255,255,.22);
 }
 .hp-pill{
   position:relative; z-index:1; display:inline-flex; align-items:center; gap:5px;
@@ -608,6 +609,13 @@ a.btn:active, button.btn:active{ background:rgba(255,255,255,.42); }
 }
 .hp-pill svg{ width:12px; height:12px; flex:0 0 auto; opacity:.95; }
 .hp-pill em{ font-style:normal; }
+/* same location, no travel */
+.hp-dot{
+  position:relative; z-index:1;
+  width:9px; height:9px; border-radius:50%;
+  background:rgba(48,12,32,.85);
+  border:1.5px solid rgba(255,255,255,.38);
+}
 /* the distance keeps its own case, so 584 m never reads as 584 M */
 .hp-km{
   text-transform:none; letter-spacing:.2px; font-weight:750; opacity:.82;
