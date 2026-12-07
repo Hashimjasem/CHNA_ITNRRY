@@ -277,35 +277,82 @@ function headHtml(all, base, isLive, nowM){
 const HOP_LABEL = { walk:"walk", didi:"didi", train:"train", plane:"plane", ferry:"ferry" };
 const isHopRow = it => (it.tags||[]).includes("hop");
 
-function hopHtml(mode, time){
-  const icon = (typeof HOP!=="undefined" && HOP[mode]) || (typeof HOP!=="undefined" && HOP.didi) || "";
+/* straight-line km x a per-mode route factor — roads are not straight */
+const ROUTE = { walk:1.25, didi:1.35, train:1.05, ferry:1.0, plane:1.0 };
+function kmRaw(a, b){
+  if(!a || !b || a.lat == null || b.lat == null) return null;
+  const r=Math.PI/180, dLa=(b.lat-a.lat)*r, dLo=(b.lon-a.lon)*r;
+  const h = Math.sin(dLa/2)**2 + Math.cos(a.lat*r)*Math.cos(b.lat*r)*Math.sin(dLo/2)**2;
+  return 2*6371*Math.asin(Math.sqrt(h));
+}
+function fmtKm(mode, d){
+  if(d == null) return null;
+  const km = d * (ROUTE[mode] || 1.3);
+  if(km < 0.15) return null;                          // same venue — nothing to show
+  if(km < 1)   return Math.round(km*1000)+" m";
+  if(km < 100) return km.toFixed(1)+" km";
+  return Math.round(km).toLocaleString()+" km";
+}
+
+function hopHtml(mode, time, km){
+  const icon  = (typeof HOP!=="undefined" && HOP[mode]) || (typeof HOP!=="undefined" && HOP.didi) || "";
   const label = HOP_LABEL[mode] || mode;
-  return `<div class="hop"><span class="hp-pill">${icon}<em>${esc(time ? time+" · "+label : label)}</em></span></div>`;
+  return `<div class="hop"><span class="hp-pill">${icon}<em>${esc(time ? time+" · "+label : label)}</em>`
+       + (km ? `<span class="hp-km">${esc(km)}</span>` : "") + `</span></div>`;
+}
+
+/* the nearest stop with coordinates, walking outwards from `start` */
+function coordNear(all, start, step){
+  for(let i=start; i>=0 && i<all.length; i+=step){
+    if(all[i] && all[i].lat != null) return all[i];
+  }
+  return null;
+}
+
+/* build the feed as tokens so a marker can measure the stops either side of it */
+function feedTokens(all, base, count){
+  const from = base+1, slice = all.slice(from, from+count), tok = [];
+  let lastD=null, wasMarker=false;
+  slice.forEach((it,i)=>{
+    const gi = from+i;
+    if(it.d !== lastD){ tok.push({t:"seam", d:it.d}); lastD=it.d; wasMarker=false; }
+    if(isHopRow(it)){
+      tok.push({t:"mark", gi, mode:it.via||"didi", time:it.t, hop:true});
+      wasMarker = true; return;
+    }
+    if(!wasMarker && it.via !== "none")
+      tok.push({t:"mark", gi, mode:it.via||"didi", time:null, toStart:gi});
+    tok.push({t:"rect", gi, it});
+    wasMarker = false;
+  });
+  return tok;
 }
 
 /* everything else is just a time and a title, in small rectangles */
 function rowsInner(all, base, count){
-  const from = base + 1;
-  const slice = all.slice(from, from + count);
-  let html = "", lastD = null, lastWasMarker = false;
-  slice.forEach((it, i) => {
-    if(it.d !== lastD){
-      html += `<div class="dayseam">${esc(DAY_LABEL[it.d] || it.d)}</div>`;
-      lastD = it.d; lastWasMarker = false;
-    }
-    if(isHopRow(it)){                       // a travel row IS the marker
-      html += hopHtml(it.via || "didi", it.t);
-      lastWasMarker = true;
+  const tok = feedTokens(all, base, count);
+  let html = "";
+  tok.forEach((k, i) => {
+    if(k.t === "seam"){ html += `<div class="dayseam">${esc(DAY_LABEL[k.d] || k.d)}</div>`; return; }
+    if(k.t === "mark"){
+      const prev = coordNear(all, k.gi-1, -1), own = all[k.gi];
+      let to = own;
+      if(k.hop){                               // a route row: its own coord may be the ORIGIN
+        const d0 = kmRaw(prev, own);           // if so, measure to the next located stop instead
+        if(d0 == null || d0 < 0.5) to = coordNear(all, k.gi+1, +1);
+      }
+      const d = kmRaw(prev, to);
+      let mode = k.mode;
+      // an inferred hop under ~1.2 km is one you would simply walk
+      if(!k.hop && mode === "didi" && d != null && d < 1.2) mode = "walk";
+      html += hopHtml(mode, k.time, fmtKm(mode, d));
       return;
     }
-    // via:none = same premises as the stop before, so there is no travel to show
-    if(!lastWasMarker && it.via !== "none") html += hopHtml(it.via || "didi", null);
-    html += `<button class="rowb" data-jump="${from + i}">
-      <span class="rb-t">${esc(shortRange(it.t))}</span>
-      <span class="rb-n">${esc(it.title)}</span></button>`;
-    lastWasMarker = false;
+    html += `<button class="rowb" data-jump="${k.gi}">
+      <span class="rb-t">${esc(shortRange(k.it.t))}</span>
+      <span class="rb-n">${esc(k.it.title)}</span></button>`;
   });
-  if(from + count < all.length) html += `<div class="sentinel" id="more"></div>`;
+  if(base+1+count < all.length) html += `<div class="sentinel" id="more"></div>`;
   return html;
 }
 

@@ -25,7 +25,7 @@
 
 07:30-08:15 | Morning Routine | Luohu hotel, Sungang | Up, washed, out the door. | 中民时代广场  via:none
 
-08:30-09:00 | 7-Eleven refreshments | Dongmen South Rd, Luohu | Water, snacks, cash — before a long day of markets. | 7-11便利店 东门南路3047号  via:walk
+08:30-09:00 | 7-Eleven refreshments | Dongmen South Rd, Luohu | Water, snacks, cash — before a long day of markets. | 7-11便利店 东门南路3047号
 
 09:00-09:45 | Halal breakfast — Lanzhou beef noodles | Chunfeng Rd, Luohu | Hui-halal clear-broth beef noodles, ¥12–30, opens 06:30 — the earliest proper halal start on this street. Eat, then Didi across to Futian. | 德元兰州纯汤牛肉面(春风路店) | img:chinesefood  #halal  via:walk
 
@@ -48,7 +48,7 @@
 
 20:30-22:00 | Night-market wander | Dongmen, Luohu | The stalls run late and it is 1.3 km from the hotel. | 东门步行街
 
-22:30-23:15 | Back to the hotel | Sungang, Luohu |  #hop via:walk
+22:30-23:15 | Back to the hotel | Sungang, Luohu |  #hop via:didi
 
 23:15 | Sleep | Sungang, Luohu | Lights out. | 中民时代广场
 
@@ -106,7 +106,7 @@
 
 
 == 2026-12-11 | Fri 11 Dec · Lantau: Ngong Ping + Disney | shenzhen
-07:00 | HSR: Futian → West Kowloon | Shenzhen → Hong Kong | ~14 min, ¥68. Book ahead — peak trains sell out. | 福田站 #hk | img:bullettrain  #hop via:train
+07:00 | HSR: Futian → West Kowloon | Shenzhen → Hong Kong | ~14 min, ¥68. Book ahead — peak trains sell out. | gm:West Kowloon Station #hk | img:bullettrain  #hop via:train
 
 09:00 | To Tung Chung | West Kowloon → Tung Chung | ~30 min. Buy Ngong Ping 360 tickets online first — the cable-car queue is the time sink. | gm:Tung Chung Station #hk  #hop via:train
 
@@ -134,7 +134,7 @@
 
 18:00-19:00 | TBC — RAIN SWAP: stay in Shenzhen | Futian / Nanshan | If it is wet, skip the 4-hour round trip entirely. Shenzhen Museum, MOCAUP, Huaqiangbei and the malls are all indoors and rain-proof, and you already have them as anchors. | 深圳博物馆 #tbc
 
-19:30 | Didi back to Luohu | Dapeng → Luohu | ~1½–2 h. Eat once you're back.  #hop via:didi
+19:30 | Didi back to Luohu | Dapeng → Luohu | ~1½–2 h. Eat once you're back. | 罗湖  #hop via:didi
 
 21:00-22:00 | Dinner — Shenzhen Muslim Hotel Restaurant | Wenjin Rd, Luohu | Halal. ~¥150–260 for two. | 穆斯林宾馆清真餐厅 #halal | img:chinesefood
 
@@ -167,9 +167,9 @@
 
 21:00-22:30 | Yongqing Fang + Lizhiwan at night | Liwan | The lanes light up — walk it after dinner. | 永庆坊  via:walk
 
-23:00-23:45 | Back to the hotel | Sungang, Luohu |  #hop via:didi
+23:00-23:45 | Back to the hotel | Liwan, Guangzhou |  #hop via:didi
 
-23:45 | Sleep | Sungang, Luohu | Lights out. | 中民时代广场
+23:45 | Sleep | Liwan, Guangzhou | Lights out. | 永庆坊
 
 
 == 2026-12-14 | Mon 14 Dec · Guangzhou (business + vintage) | guangzhou
@@ -189,10 +189,9 @@
 
 18:00-19:30 | TBC — evening in Guangzhou | Liwan / Yuexiu | Needs a pick. Canton Tower is parked — re-add it, or Shamian Island as the alternative. | 广州
 
-20:00-20:45 | Back to the hotel | Sungang, Luohu |  #hop via:didi
+20:00-20:45 | Back to the hotel | Liwan, Guangzhou |  #hop via:didi
 
-23:00 | Sleep | Sungang, Luohu | Lights out. | 中民时代广场
-
+23:00 | Sleep | Liwan, Guangzhou | Lights out. | 永庆坊
 
 == 2026-12-15 | Tue 15 Dec · Fly to Singapore — Changi stopover | shenzhen
 06:15-07:00 | Leave hotel → Baiyun Airport | Liwan → Guangzhou Baiyun (CAN) | ~50–70 min. 2 h+ before an international flight. | 广州白云国际机场 | img:drive  #hop via:didi

@@ -603,3 +603,8 @@ a.btn:active, button.btn:active{ background:rgba(255,255,255,.42); }
 }
 .hp-pill svg{ width:12px; height:12px; flex:0 0 auto; opacity:.95; }
 .hp-pill em{ font-style:normal; }
+/* the distance keeps its own case, so 584 m never reads as 584 M */
+.hp-km{
+  text-transform:none; letter-spacing:.2px; font-weight:750; opacity:.82;
+  margin-left:5px; padding-left:6px; border-left:1px solid rgba(255,255,255,.22);
+}

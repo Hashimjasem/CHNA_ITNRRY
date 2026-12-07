@@ -4,6 +4,9 @@ const fs   = require("fs");
 const path = require("path");
 const root = path.join(__dirname, "..");
 
+let COORDS = {};
+try { COORDS = JSON.parse(fs.readFileSync(path.join(root, "tools", "coords.json"), "utf8")); } catch (e) {}
+
 const text = fs.readFileSync(path.join(root, "itinerary.txt"), "utf8");
 const items = [], labels = {};
 let date = null, city = "shenzhen";
@@ -42,6 +45,10 @@ for (const raw of text.split(/\r?\n/)) {
   }
   const img = (f[5] || "").replace(/^img:/i, "").trim();
   if (img) it.img = img;
+  // coords resolve LAST — it.q / it.gm only exist once the map field is parsed
+  const co = COORDS[it.q || it.gm || it.place || it.title || ""];
+  if (co && co.length === 2) { it.lat = co[0]; it.lon = co[1]; }
+
   items.push(it);
 }
 
@@ -59,6 +66,7 @@ for (const it of items) {
   if (it.img)   p.push(`img:${q(it.img)}`);
   if (it.te)    p.push(`te:${q(it.te)}`);
   if (it.via)   p.push(`via:${q(it.via)}`);
+  if (it.lat !== undefined) { p.push(`lat:${it.lat}`, `lon:${it.lon}`); }
   if (it.tags)   p.push(`tags:${JSON.stringify(it.tags)}`);
   out += "  {" + p.join(", ") + "},\n";
 }
