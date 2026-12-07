@@ -48,8 +48,18 @@
 
 /* ---------- 2. BASE ---------- */
 *{ box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
-html{ -webkit-text-size-adjust:100%; }
+html{ -webkit-text-size-adjust:100%; background:#B0346A; }
 html,body{ margin:0; height:100%; }
+/* On a phone the gradient paints the CANVAS itself, not just the stage —
+   so any exposed strip (status bar, overscroll) is gradient, never cream. */
+@media (max-width:430px){
+  html{
+    background-image:radial-gradient(120% 100% at 14% 0%,
+      #FF9E44 0%, #FFC49A 14%, #F9C0D0 38%, #DE7FA6 64%, #B0346A 100%);
+    background-attachment:fixed; background-size:cover; background-repeat:no-repeat;
+  }
+}
+@media (min-width:431px){ html{ background:#0F0C12; } }
 body{
   background:#B0346A;          /* matches the gradient's end — nothing cream ever shows */
   color:var(--text);
