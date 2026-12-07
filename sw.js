@@ -1,5 +1,5 @@
 // App-shell service worker: cache-first, network fallback.
-const CACHE = "china-trip-v54";
+const CACHE = "china-trip-v55";
 const ASSETS = [
   "./", "./index.html", "./styles.css", "./data.js", "./config.js", "./art.js", "./app.js",
   "./manifest.json", "./icon-192.png", "./icon-512.png", "./apple-touch-icon.png"
@@ -28,8 +28,10 @@ self.addEventListener("fetch", e => {
   // NETWORK-FIRST for everything of ours, cache as the offline fallback.
   // A cache-first shell means an installed PWA keeps serving the old build
   // and edits never show up — that bit us. Online you always get the latest.
+  // cache:"reload" bypasses the browser HTTP cache too — without it the worker
+  // "fetches fresh" and still gets a 10-minute-old file off disk.
   e.respondWith(
-    fetch(req).then(res => {
+    fetch(req, { cache: "reload" }).then(res => {
       if (res && res.ok) {
         const copy = res.clone();
         caches.open(CACHE).then(c => c.put(req, copy)).catch(() => {});
