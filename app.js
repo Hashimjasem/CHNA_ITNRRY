@@ -90,6 +90,10 @@ function nextOf(it){
   const a=allSorted(), i=a.indexOf(it);
   return (i>=0 && i<a.length-1) ? a[i+1] : null;
 }
+function prevOf(it){
+  const a=allSorted(), i=a.indexOf(it);
+  return i>0 ? a[i-1] : null;
+}
 function shortDay(d){ return String(DAY_LABEL[d]||d).split("·")[0].trim(); }
 
 function heroArt(kind){
@@ -97,11 +101,13 @@ function heroArt(kind){
   return `<div class="hero-art">${a}</div>`;
 }
 
-function screenHero(item,label,timeText,next,isLive,nextIdx){
+function screenHero(item,label,timeText,isLive){
   const kind=kindOf(item);
   const img = (item && item.img) ? "assets/"+item.img+".webp" : null;
   homeImg = img; homeKind = kind;
-  const dayTag = (next && next.d!==item.d) ? `<span class="hn-day">${esc(shortDay(next.d))}</span>` : "";
+  const a = allSorted(), gi = a.indexOf(item);
+  const next = a[gi+1] || null, prev = a[gi-1] || null;
+  const dayTag = it => `<span class="hn-day">${esc(shortDay(it.d))}</span>`;
   return `<section class="screen-hero kind-${kind}${img ? " has-img" : ""}">
     ${img ? "" : heroArt(kind)}
     ${isLive ? "" : `<button class="live-pill" data-live>Live</button>`}
@@ -110,8 +116,14 @@ function screenHero(item,label,timeText,next,isLive,nextIdx){
     <div class="hero-title">${esc(item.title)}${tagHtml(item)}</div>
     <div class="hero-place">${esc(item.place||"")}</div>
     <div class="hero-foot">
-      ${next ? `<div class="hero-next" data-next="${nextIdx}">
-        <span class="hn-k">Up next</span>${dayTag}
+      ${prev ? `<div class="hero-step prev" data-prev="${gi-1}">
+        <span class="hn-a">←</span>
+        <span class="hn-k">Previous</span>${prev.d!==item.d ? dayTag(prev) : ""}
+        <span class="hn-t">${esc(prev.t)}</span>
+        <span class="hn-d">${esc(prev.title)}</span>
+      </div>` : ""}
+      ${next ? `<div class="hero-step next" data-next="${gi+1}">
+        <span class="hn-k">Up next</span>${next.d!==item.d ? dayTag(next) : ""}
         <span class="hn-t">${esc(next.t)}</span>
         <span class="hn-d">${esc(next.title)}</span>
         <span class="hn-a">→</span>
@@ -201,16 +213,15 @@ function renderNow(){
   if(viewIdx!=null){
     const gi=Math.max(0, Math.min(viewIdx, all.length-1));
     const item=all[gi];
-    const next=all[gi+1] || null;
     const label = (item.d===today) ? "Coming up" : shortDay(item.d);
-    return screenHero(item,label,item.t,next,false,gi+1) + futureHtml(all.slice(gi+1)) + bentoHtml(item.d);
+    return screenHero(item,label,item.t,false) + futureHtml(all.slice(gi+1)) + bentoHtml(item.d);
   }
 
   const list=sorted(ITEMS.filter(i=>i.d===today));
 
   if(!list.length && today<first){
     const day1=sorted(ITEMS.filter(i=>i.d===first));
-    return screenHero(day1[0],"Up next",day1[0].t,nextOf(day1[0]),false,all.indexOf(day1[0])+1) + bentoHtml(day1[0].d);
+    return screenHero(day1[0],"Up next",day1[0].t,false) + bentoHtml(day1[0].d);
   }
   if(!list.length){
     homeImg=null; homeKind="landmark";
@@ -223,10 +234,9 @@ function renderNow(){
   for(let i=0;i<list.length;i++){ if(mins>=minutes(list[i].t)) liveIdx=i; else break; }
 
   const shown = list[liveIdx>=0 ? liveIdx : 0];
-  const next  = nextOf(shown);          // rolls into the next day when today's list ends
   const label = liveIdx>=0 ? "Right now" : "Up next in "+(minutes(list[0].t)-mins)+" min";
 
-  return screenHero(shown,label,hhmm(now),next,true,all.indexOf(shown)+1) + bentoHtml(shown.d);
+  return screenHero(shown,label,hhmm(now),true) + bentoHtml(shown.d);
 }
 
 function renderToday(){
@@ -281,12 +291,7 @@ function nowKey(){
   return today+"|"+idx;
 }
 
-function fitScreen(){
-  const hd=document.querySelector(".app-header"), nv=document.querySelector(".app-nav");
-  if(!hd||!nv) return;
-  const h=window.innerHeight - hd.getBoundingClientRect().height - nv.getBoundingClientRect().height;
-  document.documentElement.style.setProperty("--screen-h", Math.max(320,Math.round(h))+"px");
-}
+function fitScreen(){}
 
 function paint(){
   document.getElementById("view").innerHTML = RENDER[tab]();
@@ -299,12 +304,9 @@ function paint(){
     : ("tab-"+tab);
   if(isHome && homeImg) document.documentElement.style.setProperty("--home-img", 'url("'+homeImg+'")');
   else document.documentElement.style.removeProperty("--home-img");
-  if(tab==="now"){
-    if(isPreview) document.documentElement.style.removeProperty("--screen-h");
-    else { lastKey = nowKey(); fitScreen(); }
-  }
-  else document.documentElement.style.removeProperty("--screen-h");
-  window.scrollTo({top:0});
+  if(tab==="now") lastKey = nowKey();
+  const m=document.getElementById("view");
+  if(m) m.scrollTop = 0;
 }
 
 document.querySelectorAll(".app-nav button").forEach(b=>
@@ -319,9 +321,11 @@ document.addEventListener("click",e=>{
     });
     return;
   }
-  // tap the in-card up-next line -> show it as the card
+  // tap the previous / up-next row -> show that stop as the card
   const nx=e.target.closest("[data-next]");
   if(nx){ viewIdx=parseInt(nx.dataset.next,10); paint(); return; }
+  const pv=e.target.closest("[data-prev]");
+  if(pv){ viewIdx=parseInt(pv.dataset.prev,10); paint(); return; }
   // back to following the clock
   const lv=e.target.closest("[data-live]");
   if(lv){ viewIdx=null; paint(); return; }
@@ -346,8 +350,7 @@ function tick(){
   if(el) el.textContent = hhmm(new Date());
 }
 
-window.addEventListener("resize",()=>{ if(tab==="now") fitScreen(); });
-window.addEventListener("orientationchange",()=>{ if(tab==="now") setTimeout(fitScreen,250); });
+window.addEventListener("orientationchange",()=>{ if(tab==="now") setTimeout(paint,250); });
 
 tick(); paint();
 setInterval(tick, 15000);
