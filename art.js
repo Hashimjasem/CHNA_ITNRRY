@@ -75,3 +75,34 @@ const ART = {
     <path d="M96 20l2 5 5 2-5 2-2 5-2-5-5-2 5-2z"/>
     <path d="M26 58l1.5 4 4 1.5-4 1.5-1.5 4-1.5-4-4-1.5 4-1.5z"/></svg>`
 };
+
+
+/* ---- HOP: the little markers that sit between stops ---- */
+const HOP = {
+  walk: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="13.5" cy="4.2" r="1.9"/>
+    <path d="M12.6 8.4 9.4 10l-.9 4"/>
+    <path d="M12.6 8.4l2.6 1.7 1.2 3.4"/>
+    <path d="M8.5 14 11 16.4l-1.2 4.4"/>
+    <path d="M13.8 12.4 16 16l2.6 1"/></svg>`,
+
+  didi: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M4 15h16"/>
+    <path d="M6.2 15v-3c0-.9.5-1.6 1.4-1.8l1.7-.5L10.8 6h3.6l1.6 3.7 1.8.5c.9.2 1.4.9 1.4 1.8v3"/>
+    <circle cx="8.4" cy="16.4" r="1.5"/><circle cx="15.6" cy="16.4" r="1.5"/></svg>`,
+
+  train: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="6" y="3.4" width="12" height="13" rx="3"/>
+    <path d="M6 10.6h12"/>
+    <circle cx="9.6" cy="13.4" r="1"/><circle cx="14.4" cy="13.4" r="1"/>
+    <path d="M9.2 19.2 7 21.4M14.8 19.2 17 21.4"/></svg>`,
+
+  plane: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M12 2.4c1 0 1.8.8 1.8 1.8v5.4l6.8 3.8v2.1l-6.8-2v4.9l2.4 1.8v1.6L12 21.4l-4.2.8v-1.6l2.4-1.8v-4.9l-6.8 2v-2.1l6.8-3.8V4.2c0-1 .8-1.8 1.8-1.8z"/></svg>`,
+
+  ferry: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M4.4 15.4h15.2L17.8 20H6.2z"/>
+    <path d="M7.2 15.4V8.2h9.6v7.2"/>
+    <path d="M12 8.2V5.2"/>
+    <path d="M2.8 21.4c1.5 0 2-1 3.5-1s2 1 3.5 1 2-1 3.5-1 2 1 3.5 1"/></svg>`
+};

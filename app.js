@@ -273,16 +273,36 @@ function headHtml(all, base, isLive, nowM){
   </section>`;
 }
 
+/* ---- travel sits BETWEEN the stops as a mini marker ---- */
+const HOP_LABEL = { walk:"walk", didi:"didi", train:"train", plane:"plane", ferry:"ferry" };
+const isHopRow = it => (it.tags||[]).includes("hop");
+
+function hopHtml(mode, time){
+  const icon = (typeof HOP!=="undefined" && HOP[mode]) || (typeof HOP!=="undefined" && HOP.didi) || "";
+  const label = HOP_LABEL[mode] || mode;
+  return `<div class="hop"><span class="hp-pill">${icon}<em>${esc(time ? time+" · "+label : label)}</em></span></div>`;
+}
+
 /* everything else is just a time and a title, in small rectangles */
 function rowsInner(all, base, count){
   const from = base + 1;
   const slice = all.slice(from, from + count);
-  let html = "", lastD = null;
+  let html = "", lastD = null, lastWasMarker = false;
   slice.forEach((it, i) => {
-    if(it.d !== lastD){ html += `<div class="dayseam">${esc(DAY_LABEL[it.d] || it.d)}</div>`; lastD = it.d; }
+    if(it.d !== lastD){
+      html += `<div class="dayseam">${esc(DAY_LABEL[it.d] || it.d)}</div>`;
+      lastD = it.d; lastWasMarker = false;
+    }
+    if(isHopRow(it)){                       // a travel row IS the marker
+      html += hopHtml(it.via || "didi", it.t);
+      lastWasMarker = true;
+      return;
+    }
+    if(!lastWasMarker) html += hopHtml(it.via || "didi", null);   // hop between two places
     html += `<button class="rowb" data-jump="${from + i}">
       <span class="rb-t">${esc(shortRange(it.t))}</span>
       <span class="rb-n">${esc(it.title)}</span></button>`;
+    lastWasMarker = false;
   });
   if(from + count < all.length) html += `<div class="sentinel" id="more"></div>`;
   return html;

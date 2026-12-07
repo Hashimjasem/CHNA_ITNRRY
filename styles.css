@@ -583,3 +583,23 @@ a.btn:active, button.btn:active{ background:rgba(255,255,255,.42); }
   .sc-title{ font-size:13.5px; }
   .sc-place{ font-size:12px; }
 }
+
+/* ---------- 5b. TRAVEL MARKERS between stops ---------- */
+.hop{
+  position:relative; display:flex; align-items:center; height:20px;
+  padding-left:18px; margin:1px 0;
+}
+.hop::before{
+  content:""; position:absolute; left:25px; top:-4px; bottom:-4px; width:1.5px; border-radius:2px;
+  background:linear-gradient(180deg, rgba(255,255,255,.08), rgba(255,255,255,.30), rgba(255,255,255,.08));
+}
+.hp-pill{
+  position:relative; z-index:1; display:inline-flex; align-items:center; gap:5px;
+  height:19px; padding:0 9px 0 6px; border-radius:99px;
+  background:rgba(48,12,32,.72);
+  border:1px solid rgba(255,255,255,.20);
+  color:rgba(255,255,255,.86);
+  font-size:9.5px; font-weight:800; letter-spacing:.6px; text-transform:uppercase;
+}
+.hp-pill svg{ width:12px; height:12px; flex:0 0 auto; opacity:.95; }
+.hp-pill em{ font-style:normal; }
