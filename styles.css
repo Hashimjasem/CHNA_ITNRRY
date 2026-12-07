@@ -80,24 +80,52 @@ h2.section{
 .day{ font-size:11.5px; color:var(--accent-2); margin:22px 0 4px;
   font-weight:750; letter-spacing:.5px; text-transform:uppercase; }
 
-/* ---------- 5. HOME "NOW" PANEL ---------- */
-.now{
-  padding:22px 0 20px;
-  border-bottom:1px solid var(--line);
+/* ---------- 5. NOW SCREEN (fixed height, no scrolling) ---------- */
+body.tab-now{ overflow:hidden; }
+body.tab-now main{
+  height:var(--screen-h, auto);
+  display:flex; flex-direction:column; gap:10px;
+  overflow:hidden;
+  padding-bottom:calc(var(--nav-h) + env(safe-area-inset-bottom) + 10px);
 }
-.now-top{ display:flex; align-items:baseline; gap:10px; }
-.now-time{
-  font-size:46px; font-weight:800; letter-spacing:-1.5px; line-height:.95;
-  color:var(--accent-2); font-variant-numeric:tabular-nums;
+
+.screen-hero{
+  position:relative; flex:1 1 auto; min-height:0;
+  border-radius:22px; padding:18px 18px 16px; overflow:hidden;
+  color:#fff; display:flex; flex-direction:column;
+  background:linear-gradient(140deg, #E88AA6, #B4446A);
 }
-.now-date{ font-size:13px; font-weight:650; color:var(--muted); }
-.now-k{
-  margin-top:16px; font-size:11px; text-transform:uppercase;
-  letter-spacing:1.3px; font-weight:750; color:var(--accent);
+.screen-hero .hero-art{
+  position:absolute; right:-10px; bottom:-8px; width:66%; max-width:300px;
+  color:rgba(255,255,255,.92); opacity:.95; pointer-events:none;
 }
-.now-title{ margin-top:5px; font-size:22px; font-weight:750; line-height:1.28; color:#3D2830; }
-.now-place{ margin-top:5px; color:var(--muted); font-size:13.5px; }
-.now-note{ margin-top:9px; color:var(--note); font-size:13.5px; }
+.screen-hero .hero-art svg{ width:100%; height:auto; display:block; }
+.hero-k{ font-size:11px; text-transform:uppercase; letter-spacing:1.4px; font-weight:750; opacity:.85; }
+.hero-time{
+  font-size:clamp(46px,15vw,68px); font-weight:800; letter-spacing:-2px;
+  line-height:1; margin-top:6px; font-variant-numeric:tabular-nums;
+}
+.hero-title{ font-size:21px; font-weight:750; line-height:1.25; margin-top:12px; max-width:80%; position:relative; z-index:1; }
+.hero-place{ font-size:13px; opacity:.85; margin-top:5px; max-width:80%; position:relative; z-index:1; }
+.screen-hero .tag{ background:rgba(255,255,255,.24); color:#fff; margin-left:8px; }
+
+/* per-kind hero colour */
+.kind-food  { background:linear-gradient(140deg,#EFA05A,#C2551F); }
+.kind-disney{ background:linear-gradient(140deg,#8B6BE0,#4B2FA0); }
+.kind-market{ background:linear-gradient(140deg,#E3A94E,#A9520F); }
+.kind-taxi, .kind-train, .kind-flight{ background:linear-gradient(140deg,#2B3240,#0E1218); }
+
+/* up-next line */
+.upnext{
+  flex:0 0 auto; display:flex; align-items:center; gap:9px;
+  padding:11px 14px; border-radius:14px; background:var(--card);
+  border:1px solid var(--line); box-shadow:var(--shadow);
+  text-decoration:none; color:var(--text);
+}
+.un-k{ font-size:10px; text-transform:uppercase; letter-spacing:1px; font-weight:750; color:var(--muted); }
+.un-t{ font-size:12.5px; font-weight:750; color:var(--accent-2); font-variant-numeric:tabular-nums; }
+.un-d{ flex:1; min-width:0; font-size:13.5px; font-weight:600; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.un-a{ color:var(--accent); font-weight:700; }
 
 /* ---------- 6. LIST ROWS (flat, not boxy) ---------- */
 .item{
@@ -137,26 +165,29 @@ a.btn, button.btn{
 a.btn.nav{ background:#FCE7EE; border-color:#F4C6D6; color:#C2456B; font-weight:650; }
 a.btn:active, button.btn:active{ transform:scale(.95); background:#F7DEE6; }
 
-/* ---------- 9. CLOSE BY (preloaded picks per area) ---------- */
-.nearby{ display:grid; grid-template-columns:1fr 1fr; gap:9px; margin-top:4px; }
-.near{
-  display:flex; flex-direction:column; gap:3px;
-  padding:12px 13px; border-radius:14px; background:var(--card);
-  border:1px solid var(--line); box-shadow:var(--shadow);
-  color:var(--text); text-decoration:none; transition:transform .08s ease;
+/* ---------- 9. BENTO — close-by tiles ---------- */
+.bento-wrap{ flex:0 0 auto; }
+.bento-k{ font-size:10.5px; text-transform:uppercase; letter-spacing:1px; font-weight:750; color:var(--muted); margin:0 2px 6px; }
+.bento{ display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+.tile{
+  display:flex; flex-direction:column; gap:2px; padding:10px 12px; border-radius:14px;
+  background:var(--card); border:1px solid var(--line); box-shadow:var(--shadow);
+  text-decoration:none; color:var(--text); transition:transform .08s ease; min-width:0;
 }
-.near-cat{ font-size:10px; text-transform:uppercase; letter-spacing:.9px; font-weight:750; color:var(--muted); }
-.near-cat::before{
-  content:""; display:inline-block; width:7px; height:7px; border-radius:50%;
-  margin-right:6px; background:var(--accent); vertical-align:middle;
+.tile-cat{ font-size:9.5px; text-transform:uppercase; letter-spacing:.8px; font-weight:750; color:var(--muted); }
+.tile-cat::before{
+  content:""; display:inline-block; width:6px; height:6px; border-radius:50%;
+  margin-right:5px; vertical-align:middle; background:var(--accent);
 }
-.near.c-halal   .near-cat::before{ background:#34A853; }
-.near.c-matcha  .near-cat::before{ background:#7CB342; }
-.near.c-dessert .near-cat::before{ background:#E0708F; }
-.near.c-seven   .near-cat::before{ background:#E4572E; }
-.near-name{ font-size:13.5px; font-weight:650; line-height:1.3; }
-.near-go{ font-size:11px; color:#C2456B; font-weight:600; margin-top:1px; }
-.near:active{ transform:scale(.97); }
+.tile.c-halal   .tile-cat::before{ background:#34A853; }
+.tile.c-matcha  .tile-cat::before{ background:#7CB342; }
+.tile.c-dessert .tile-cat::before{ background:#E0708F; }
+.tile.c-seven   .tile-cat::before{ background:#E4572E; }
+.tile-name{
+  font-size:12.5px; font-weight:650; line-height:1.25;
+  display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden;
+}
+.tile:active{ transform:scale(.97); }
 
 /* ---------- 10. FULL TAB — collapsed day accordion ---------- */
 .fullbar{ display:flex; justify-content:flex-end; margin:12px 0 2px; }

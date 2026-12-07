@@ -1,8 +1,8 @@
 /* ============================================================
    app.js — LOGIC
    ------------------------------------------------------------
-   Reads the itinerary from data.js (ITEMS, DAY_LABEL, CITY_CN,
-   CLOSE_BY) and renders it. Visual styling lives in styles.css.
+   Static data: data.js (itinerary) + config.js (cities, nearby)
+   + art.js (hero illustrations). Looks live in styles.css.
    ============================================================ */
 
 const pad  = n => String(n).padStart(2,"0");
@@ -11,9 +11,6 @@ const hhmm = x => pad(x.getHours())+":"+pad(x.getMinutes());
 const esc  = s => (s||"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const minutes = t => { const [a,b]=t.split(":").map(Number); return a*60+b; };
 const sorted  = list => list.slice().sort((a,b)=>minutes(a.t)-minutes(b.t));
-
-/* Itinerary data is static, from data.js (loaded in index.html).
-   itinerary.txt is a separate, human-editable document — not loaded by the app. */
 
 function mapUrl(it){
   if(it.gm) return "https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(it.gm);
@@ -49,8 +46,20 @@ const dayBlock = date =>
   `<div class="day">${DAY_LABEL[date]||date}</div>`
   + sorted(ITEMS.filter(i=>i.d===date)).map(i=>itemHtml(i)).join("");
 
-/* ---- close-by quick searches ---- */
+/* ---- activity kind → hero illustration ---- */
+function kindOf(it){
+  const t=(it.title||"").toLowerCase(), tags=it.tags||[];
+  if(/disney/.test(t)) return "disney";
+  if(/flight|airport/.test(t)) return "flight";
+  if(/check in|check out|hotel/.test(t)) return "hotel";
+  if(/didi|taxi|port\b/.test(t)) return "taxi";
+  if(/train|hsr|g-train|ferry|mtr/.test(t)) return "train";
+  if(/dinner|lunch|breakfast|restaurant|meal/.test(t) || tags.includes("halal")) return "food";
+  if(tags.includes("vintage") || /market|bookstore|mall|shopping|jade|street|walk|stroll/.test(t)) return "market";
+  return "landmark";
+}
 
+/* ---- close by ---- */
 function dayArea(){
   const today=dstr(new Date());
   const map=(typeof AREA_BY_DATE!=="undefined")?AREA_BY_DATE:{};
@@ -60,7 +69,6 @@ function dayArea(){
   const d=days.find(x=>x>=today)||days[days.length-1];
   return map[d];
 }
-
 function nearUrl(p){
   if(p.gm) return "https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(p.gm);
   if(!p.q) return null;
@@ -68,67 +76,84 @@ function nearUrl(p){
   return "https://uri.amap.com/search?keyword="+encodeURIComponent(p.q)+(city?("&city="+encodeURIComponent(city)):"");
 }
 
-function nearbyHtml(){
-  const area=dayArea();
-  const picks=(typeof NEARBY!=="undefined" && NEARBY[area]) || [];
-  if(!picks.length) return "";
-  const cells=picks.map(p=>{
-    const u=nearUrl(p);
-    const tag=(typeof CAT_LABEL!=="undefined" && CAT_LABEL[p.cat]) || p.cat;
-    return `<a class="near c-${p.cat}"${u?` href="${u}" target="_blank" rel="noopener"`:""}>`
-      + `<span class="near-cat">${esc(tag)}</span>`
-      + `<span class="near-name">${esc(p.name)}</span>`
-      + (u?`<span class="near-go">${p.gm?"Google Maps":"Amap"} ↗</span>`:"")
-      + `</a>`;
-  }).join("");
-  const label=(typeof AREA_LABEL!=="undefined" && AREA_LABEL[area]) || "";
-  return `<h2 class="section">Close by${label?" · "+esc(label):""}</h2><div class="nearby">${cells}</div>`;
+/* ---- Now screen pieces ---- */
+function heroArt(kind){
+  const a=(typeof ART!=="undefined" && ART[kind]) || (typeof ART!=="undefined" && ART.landmark) || "";
+  return `<div class="hero-art">${a}</div>`;
 }
 
-/* ---- the "now" panel ---- */
-
-function nowBlock(item,isCur,wait){
-  const n=new Date();
-  const dateStr=n.toLocaleDateString(undefined,{weekday:"short",day:"numeric",month:"short"});
-  return `<section class="now">
-    <div class="now-top">
-      <span class="now-time" id="nowClock">${hhmm(n)}</span>
-      <span class="now-date">${dateStr}</span>
-    </div>
-    <div class="now-k">${isCur ? "Right now" : "Up next in "+wait+" min"}</div>
-    <div class="now-title">${esc(item.title)}${tagHtml(item)}</div>
-    <div class="now-place">${esc(item.place||"")}</div>
-    ${item.note?`<div class="now-note">${esc(item.note)}</div>`:""}
-    ${itemButtons(item)}
+function screenHero(item,isCur,wait){
+  const kind=kindOf(item);
+  return `<section class="screen-hero kind-${kind}">
+    ${heroArt(kind)}
+    <div class="hero-k">${isCur ? "Right now" : "Up next in "+wait+" min"}</div>
+    <div class="hero-time" id="nowClock">${hhmm(new Date())}</div>
+    <div class="hero-title">${esc(item.title)}${tagHtml(item)}</div>
+    <div class="hero-place">${esc(item.place||"")}</div>
   </section>`;
 }
 
-/* ---- the four views ---- */
+function upNextLine(next){
+  if(!next) return "";
+  const u=mapUrl(next);
+  return `<a class="upnext"${u?` href="${u}" target="_blank" rel="noopener"`:""}>
+    <span class="un-k">Up next</span>
+    <span class="un-t">${esc(next.t)}</span>
+    <span class="un-d">${esc(next.title)}</span>
+    <span class="un-a">→</span>
+  </a>`;
+}
+
+function bentoHtml(){
+  const area=dayArea();
+  const picks=(typeof NEARBY!=="undefined" && NEARBY[area]) || [];
+  if(!picks.length) return "";
+  const tiles=picks.map(p=>{
+    const u=nearUrl(p);
+    const tag=(typeof CAT_LABEL!=="undefined" && CAT_LABEL[p.cat]) || p.cat;
+    return `<a class="tile c-${p.cat}"${u?` href="${u}" target="_blank" rel="noopener"`:""}>
+      <span class="tile-cat">${esc(tag)}</span>
+      <span class="tile-name">${esc(p.name)}</span>
+    </a>`;
+  }).join("");
+  const label=(typeof AREA_LABEL!=="undefined" && AREA_LABEL[area]) || "";
+  return `<div class="bento-wrap">
+    <div class="bento-k">Close by${label ? " · "+esc(label) : ""}</div>
+    <div class="bento">${tiles}</div>
+  </div>`;
+}
+
+/* ---- views ---- */
 
 function renderNow(){
   const now=new Date(), today=dstr(now), mins=now.getHours()*60+now.getMinutes();
   const list=sorted(ITEMS.filter(i=>i.d===today));
   const first=ITEMS[0].d, last=ITEMS[ITEMS.length-1].d;
 
-  if(today<first){
-    const day1=sorted(ITEMS.filter(i=>i.d===first))[0];
-    return nowBlock(day1,false,0)+dayBlock(first)+nearbyHtml();
+  if(today>last){
+    return `<section class="screen-hero kind-hotel">${heroArt("hotel")}
+      <div class="hero-k">Trip complete</div><div class="hero-time">✓</div>
+      <div class="hero-title">Safe travels home</div></section>` + bentoHtml();
   }
-  if(today>last)  return `<div class="empty">Trip complete — safe travels home.</div>`;
-  if(!list.length) return `<div class="empty">Nothing scheduled today.</div>`+nearbyHtml();
+  if(today<first){
+    const day1=sorted(ITEMS.filter(i=>i.d===first));
+    return screenHero(day1[0],false,0) + upNextLine(day1[1]) + bentoHtml();
+  }
+  if(!list.length){
+    return `<section class="screen-hero kind-landmark">${heroArt("landmark")}
+      <div class="hero-k">Free day</div><div class="hero-time" id="nowClock">${hhmm(now)}</div>
+      <div class="hero-title">Nothing scheduled</div></section>` + bentoHtml();
+  }
 
   let idx=-1;
   for(let i=0;i<list.length;i++){ if(mins>=minutes(list[i].t)) idx=i; else break; }
   const cur      = idx>=0 ? list[idx] : null;
   const upcoming = idx>=0 ? list.slice(idx+1) : list.slice();
   const focus    = cur || upcoming[0];
-  const rest     = cur ? upcoming.slice(0,2) : upcoming.slice(1,3);
+  const next     = cur ? upcoming[0] : upcoming[1];
   const wait     = cur ? 0 : minutes(focus.t)-mins;
 
-  return nowBlock(focus, !!cur, wait)
-    + (rest[0] ? `<h2 class="section">Up next</h2>`+itemHtml(rest[0]) : "")
-    + nearbyHtml()
-    + (rest[1] ? `<h2 class="section">After that</h2>`+itemHtml(rest[1]) : "");
+  return screenHero(focus,!!cur,wait) + upNextLine(next) + bentoHtml();
 }
 
 function renderNext(){
@@ -139,11 +164,11 @@ function renderNext(){
     for(const it of sorted(ITEMS.filter(i=>i.d===d))){
       if(d>today || (d===today && minutes(it.t)>mins)) upcoming.push(it);
     }
-    if(upcoming.length>=5) break;
+    if(upcoming.length>=6) break;
   }
   if(!upcoming.length) return `<div class="empty">Nothing left — enjoy the last evening.</div>`;
   let html=`<h2 class="section">Up next</h2>`, lastDay=null;
-  for(const it of upcoming.slice(0,5)){
+  for(const it of upcoming.slice(0,6)){
     if(it.d!==lastDay){ html+=`<div class="day">${DAY_LABEL[it.d]||it.d}</div>`; lastDay=it.d; }
     html+=itemHtml(it);
   }
@@ -159,7 +184,7 @@ function renderToday(){
   return dayBlock(today);
 }
 
-/* Full tab: collapsed day accordion. Open days are remembered across renders. */
+/* Full tab: collapsed day accordion. Open days remembered across renders. */
 const OPEN_DAYS = new Set();
 
 function renderFull(){
@@ -195,11 +220,20 @@ function nowKey(){
   return today+"|"+idx;
 }
 
+function fitScreen(){
+  const hd=document.querySelector(".app-header"), nv=document.querySelector(".app-nav");
+  if(!hd||!nv) return;
+  const h=window.innerHeight - hd.getBoundingClientRect().height - nv.getBoundingClientRect().height;
+  document.documentElement.style.setProperty("--screen-h", Math.max(320,Math.round(h))+"px");
+}
+
 function paint(){
   document.getElementById("view").innerHTML = RENDER[tab]();
   document.querySelectorAll(".app-nav button")
     .forEach(b=>b.classList.toggle("on", b.dataset.tab===tab));
-  if(tab==="now") lastKey = nowKey();
+  document.body.classList.toggle("tab-now", tab==="now");
+  if(tab==="now"){ lastKey = nowKey(); fitScreen(); }
+  else document.documentElement.style.removeProperty("--screen-h");
   window.scrollTo({top:0});
 }
 
@@ -215,7 +249,6 @@ document.addEventListener("click",e=>{
     });
     return;
   }
-  // remember open/closed day accordions (Full tab)
   const sum=e.target.closest("details.daygrp > summary");
   if(sum){
     const det=sum.parentElement;
@@ -236,6 +269,9 @@ function tick(){
   const el=document.getElementById("nowClock");
   if(el) el.textContent = hhmm(new Date());
 }
+
+window.addEventListener("resize",()=>{ if(tab==="now") fitScreen(); });
+window.addEventListener("orientationchange",()=>{ if(tab==="now") setTimeout(fitScreen,250); });
 
 tick(); paint();
 setInterval(tick, 15000);
