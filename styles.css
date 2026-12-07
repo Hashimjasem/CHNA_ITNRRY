@@ -629,8 +629,4 @@ a.btn:active, button.btn:active{ background:rgba(255,255,255,.42); }
   text-transform:none; letter-spacing:.2px; font-weight:750; opacity:.82;
   margin-left:6px;
 }
-/* where you are going — the thing the mode alone never said */
-.hp-to{
-  text-transform:none; letter-spacing:.1px; font-weight:700; opacity:.9;
-  margin-left:6px;
-}
+
