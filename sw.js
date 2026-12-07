@@ -21,6 +21,8 @@ self.addEventListener("fetch", e => {
   if (req.method !== "GET") return;
   // Only handle our own origin; map / deep links go straight to the network.
   if (new URL(req.url).origin !== location.origin) return;
+  // The cull/triage page is a working tool — always take it from the network.
+  if (new URL(req.url).pathname.endsWith("cull.html")) return;
   e.respondWith(
     caches.match(req).then(hit => hit || fetch(req).then(res => {
       const copy = res.clone();

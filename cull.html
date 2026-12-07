@@ -1,0 +1,429 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#FFF6F1">
+<title>Cull list — places</title>
+<style>
+:root{
+  --bg:#FFF6F1; --text:#4A3A40; --muted:#A98C93; --line:#F1DAD4;
+  --accent:#E0708F; --accent-2:#C4577C;
+  --keep:#2E8B57; --park:#C08A1E; --trash:#C0576A;
+  --app-h:852px;
+}
+*{ box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+html,body{ margin:0; height:100%; }
+body{
+  font:15.5px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,system-ui,sans-serif;
+  color:var(--text); background:var(--bg); overflow:hidden;
+}
+@media (min-width:431px){
+  body{ background:#0F0C12; display:grid; place-items:center; }
+}
+.stage{
+  position:relative; height:100%; overflow:hidden;
+  display:flex; flex-direction:column;
+  background:
+    radial-gradient(120% 70% at 15% 0%, #FFE9D2 0%, rgba(255,233,210,0) 60%),
+    radial-gradient(120% 80% at 90% 100%, #EEE8FB 0%, rgba(238,232,251,0) 60%),
+    linear-gradient(160deg,#FFF1EA,#FBE4EC 55%,#EEE8FB);
+}
+@media (min-width:431px){
+  .stage{
+    height:min(var(--app-h), 100dvh);
+    width:calc(min(var(--app-h), 100dvh) * 393 / 852);
+    border-radius:40px;
+    box-shadow:0 44px 110px -44px rgba(0,0,0,.9), 0 0 0 1px rgba(255,255,255,.10);
+  }
+}
+header{
+  flex:0 0 auto; padding:calc(12px + env(safe-area-inset-top)) 16px 10px;
+  background:rgba(255,255,255,.34);
+  -webkit-backdrop-filter:blur(22px) saturate(180%); backdrop-filter:blur(22px) saturate(180%);
+  border-bottom:1px solid rgba(255,255,255,.6);
+}
+h1{ margin:0; font-size:16.5px; letter-spacing:.2px; color:#59303E; }
+.sub{ font-size:12px; color:var(--muted); margin-top:1px; }
+.bar{ height:5px; border-radius:99px; background:rgba(255,255,255,.6); margin-top:9px; overflow:hidden; }
+.bar > i{ display:block; height:100%; background:linear-gradient(90deg,var(--accent),var(--accent-2)); width:0; transition:width .25s ease; }
+.tally{ display:flex; gap:10px; margin-top:7px; font-size:11.5px; font-weight:700; }
+.tally span{ display:inline-flex; align-items:center; gap:4px; color:var(--muted); }
+.tally i{ width:7px; height:7px; border-radius:50%; display:inline-block; }
+.t-keep i{ background:var(--keep); } .t-park i{ background:var(--park); } .t-trash i{ background:var(--trash); }
+
+main{ flex:1 1 auto; min-height:0; overflow-y:auto; padding:14px 16px 20px; }
+
+.card{
+  border-radius:24px; padding:16px; margin-bottom:12px;
+  background-color:rgba(255,255,255,.34);
+  background-image:linear-gradient(150deg, rgba(255,255,255,.62), rgba(255,255,255,.16));
+  border:1px solid rgba(255,255,255,.66);
+  -webkit-backdrop-filter:blur(24px) saturate(180%); backdrop-filter:blur(24px) saturate(180%);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.9), 0 18px 40px -30px rgba(70,20,40,.6);
+}
+.area{ font-size:10.5px; text-transform:uppercase; letter-spacing:1.1px; font-weight:750; color:var(--accent-2); }
+.name{ font-size:23px; font-weight:800; line-height:1.2; margin-top:6px; letter-spacing:-.4px; }
+.chips{ display:flex; flex-wrap:wrap; gap:6px; margin-top:10px; }
+.chip{
+  font-size:11px; font-weight:700; padding:3px 9px; border-radius:999px;
+  background:rgba(255,255,255,.66); border:1px solid rgba(255,255,255,.8); color:#6B5158;
+}
+.chip.day{ background:rgba(224,112,143,.16); border-color:rgba(224,112,143,.32); color:var(--accent-2); }
+.chip.flag{ background:rgba(192,138,30,.18); border-color:rgba(192,138,30,.35); color:#8A6312; }
+.desc{ font-size:14px; color:#5C464C; margin-top:11px; }
+.walk{ font-size:13px; color:var(--muted); margin-top:8px; }
+.links{ display:flex; gap:8px; margin-top:12px; flex-wrap:wrap; }
+.links a{
+  font-size:12.5px; font-weight:650; text-decoration:none; color:#C2456B;
+  background:rgba(252,231,238,.9); border:1px solid rgba(244,198,214,.9);
+  padding:7px 13px; border-radius:999px;
+}
+.verdicts{ display:grid; grid-template-columns:1fr 1fr 1fr; gap:8px; margin-top:14px; }
+.verdicts button{
+  font:inherit; font-size:13.5px; font-weight:750; cursor:pointer;
+  padding:13px 4px; border-radius:16px; border:1px solid rgba(255,255,255,.7);
+  background:rgba(255,255,255,.6); color:#6B5158;
+  -webkit-backdrop-filter:blur(10px); backdrop-filter:blur(10px);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.9);
+}
+.verdicts button:active{ transform:scale(.96); }
+.verdicts button.on[data-v=keep]{ background:rgba(46,139,87,.9); color:#fff; border-color:rgba(255,255,255,.5); }
+.verdicts button.on[data-v=park]{ background:rgba(192,138,30,.9); color:#fff; border-color:rgba(255,255,255,.5); }
+.verdicts button.on[data-v=trash]{ background:rgba(192,87,106,.9); color:#fff; border-color:rgba(255,255,255,.5); }
+.navrow{ display:flex; gap:8px; margin-top:10px; }
+.navrow button{
+  flex:1; font:inherit; font-size:13px; font-weight:700; cursor:pointer;
+  padding:11px; border-radius:14px; border:1px solid rgba(255,255,255,.66);
+  background:rgba(255,255,255,.44); color:var(--text);
+}
+.navrow button:active{ transform:scale(.97); }
+
+h2.sec{ font-size:10.5px; text-transform:uppercase; letter-spacing:1.1px; font-weight:750; color:var(--muted); margin:20px 2px 6px; }
+.grp{ margin-bottom:4px; }
+.grp > summary{
+  list-style:none; cursor:pointer; display:flex; align-items:center; gap:8px;
+  padding:13px 2px; border-bottom:1px solid var(--line);
+}
+.grp > summary::-webkit-details-marker{ display:none; }
+.grp .gn{ flex:1; font-size:13.5px; font-weight:750; color:var(--accent-2); }
+.grp .gc{ font-size:11.5px; color:var(--muted); font-weight:650; }
+.prow{
+  display:flex; align-items:center; gap:9px; padding:11px 2px;
+  border-bottom:1px solid var(--line); cursor:pointer;
+}
+.prow:last-child{ border-bottom:0; }
+.dot{ width:9px; height:9px; border-radius:50%; background:#D9C6CB; flex:0 0 auto; }
+.dot.keep{ background:var(--keep); } .dot.park{ background:var(--park); } .dot.trash{ background:var(--trash); }
+.prow .pn{ flex:1; min-width:0; font-size:13.5px; }
+.prow.done .pn{ color:var(--muted); }
+.prow.trash .pn{ text-decoration:line-through; }
+.prow .pt{ font-size:11px; color:var(--muted); white-space:nowrap; }
+
+.foot{
+  flex:0 0 auto; display:flex; gap:8px; padding:9px 12px calc(9px + env(safe-area-inset-bottom));
+  background:rgba(255,255,255,.5);
+  -webkit-backdrop-filter:blur(24px) saturate(180%); backdrop-filter:blur(24px) saturate(180%);
+  border-top:1px solid rgba(255,255,255,.7);
+}
+.foot button{
+  flex:1; font:inherit; font-size:12.5px; font-weight:750; cursor:pointer;
+  padding:12px 6px; border-radius:14px; border:1px solid rgba(255,255,255,.7);
+  background:rgba(255,255,255,.62); color:var(--text);
+}
+.foot button:active{ transform:scale(.97); }
+#toast{
+  position:absolute; left:50%; bottom:78px; transform:translate(-50%,10px);
+  background:rgba(30,20,30,.92); color:#fff; font-size:13px; font-weight:650;
+  padding:11px 18px; border-radius:999px; opacity:0; pointer-events:none; transition:all .2s ease;
+  max-width:80%; text-align:center;
+}
+#toast.on{ opacity:1; transform:translate(-50%,0); }
+</style>
+</head>
+<body>
+<div class="stage">
+
+  <header>
+    <h1>Cull list</h1>
+    <div class="sub" id="where">Places only — no restaurants, no transport, no hotels.</div>
+    <div class="bar"><i id="barFill"></i></div>
+    <div class="tally">
+      <span class="t-keep"><i></i><b id="cKeep">0</b> keep</span>
+      <span class="t-park"><i></i><b id="cPark">0</b> park</span>
+      <span class="t-trash"><i></i><b id="cTrash">0</b> trash</span>
+      <span style="margin-left:auto"><b id="cLeft">0</b> left</span>
+    </div>
+  </header>
+
+  <main id="view"></main>
+
+  <div class="foot">
+    <button id="bOverview">Overview</button>
+    <button id="bExport">Copy decisions</button>
+    <button id="bReset">Reset</button>
+  </div>
+
+  <div id="toast"></div>
+</div>
+
+<script>
+/* ============================================================
+   Cull list — triage every "place we go" from activities.txt
+   Keep / Park / Trash. Decisions live in localStorage.
+   ============================================================ */
+
+const AREAS = [
+  { key:"sz-futian",   label:"Shenzhen · Futian",    day:"Tue 8 Dec" },
+  { key:"sz-nanshan",  label:"Shenzhen · Nanshan",   day:"Wed 9 Dec" },
+  { key:"sz-luohu",    label:"Shenzhen · Luohu",     day:"Sun 13 Dec" },
+  { key:"sz-longgang", label:"Shenzhen · Longgang",  day:"" },
+  { key:"sz-dapeng",   label:"Shenzhen · Dapeng",    day:"Sat 12 Dec" },
+  { key:"sz-yantian",  label:"Shenzhen · Yantian",   day:"" },
+  { key:"sz-baoan",    label:"Shenzhen · Bao'an",    day:"" },
+  { key:"hk-kowloon",  label:"Hong Kong · Kowloon",  day:"Thu 10 Dec" },
+  { key:"hk-island",   label:"Hong Kong · Island",   day:"Thu 10 Dec" },
+  { key:"hk-lantau",   label:"Hong Kong · Lantau",   day:"Fri 11 Dec" },
+  { key:"gz-liwan",    label:"Guangzhou · Liwan",    day:"Sun 13 / Mon 14 Dec" },
+  { key:"gz-haizhu",   label:"Guangzhou · Haizhu",   day:"Mon 14 Dec" },
+  { key:"gz-yuexiu",   label:"Guangzhou · Yuexiu",   day:"Mon 14 Dec" },
+  { key:"gz-panyu",    label:"Guangzhou · Panyu",    day:"TBC" }
+];
+
+const P = [
+  /* ---- Shenzhen · Futian ---- */
+  {id:"hqb",    a:"sz-futian", n:"Huaqiangbei electronics market", t:"market",   d:"The electronics grid — components, phones, repair stalls. Your GPU repair drop-off.", w:"the day's hub"},
+  {id:"modern", a:"sz-futian", n:"Modern Windows (retro cameras & CCDs)", t:"vintage", d:"Second-hand film cameras, CCD compacts, retro digital. The vintage pick of Huaqiangbei.", w:"inside Huaqiangbei"},
+  {id:"meilin", a:"sz-futian", n:"Meilin Sculpture Garden (vintage clothing)", t:"vintage", d:"Genuine 古着 + vinyl cluster. 13:00–22:00, closed Mondays.", w:"same area as Meilin dinner"},
+  {id:"oneave", a:"sz-futian", n:"One Avenue mall", t:"shopping", d:"Big modern mall in Futian's CBD.", w:"~10 min from Huaqiangbei"},
+  {id:"bookcity", a:"sz-futian", n:"Shenzhen Book City (Central)", t:"bookstore", d:"The huge flagship — Central Book City.", w:"~10 min from One Avenue"},
+  {id:"lianhua", a:"sz-futian", n:"Lianhuashan Park", t:"park", d:"Hill park with the best free skyline view. Sunset spot.", w:"~10 min from Book City"},
+  {id:"pingan", a:"sz-futian", n:"Ping An Free Sky (116F)", t:"landmark", d:"Observation deck in Ping An Finance Centre. Ticketed.", w:"Futian CBD"},
+  {id:"szmuseum", a:"sz-futian", n:"Shenzhen Museum", t:"museum", d:"City history. Free, closed Mondays.", w:"Civic Centre"},
+  {id:"mocaup", a:"sz-futian", n:"MOCAUP (contemporary art)", t:"museum", d:"Museum of Contemporary Art & Planning. Free, closed Mondays.", w:"Civic Centre"},
+
+  /* ---- Shenzhen · Nanshan ---- */
+  {id:"wow", a:"sz-nanshan", n:"Window of the World", t:"park", d:"Theme park of world landmarks. Splendid China is next door.", w:"the day's hub"},
+  {id:"splendid", a:"sz-nanshan", n:"Splendid China Folk Village", t:"park", d:"Miniature China. Next door to Window of the World — both is too much.", w:"next to Window of the World"},
+  {id:"nantou", a:"sz-nanshan", n:"Nantou Ancient City", t:"landmark", d:"Restored old town, plus a 中古 / vintage-shop cluster in the lanes.", w:"~15 min from OCT"},
+  {id:"octloft", a:"sz-nanshan", n:"OCT Loft (art district)", t:"art", d:"Converted factory art district — galleries, studios, bars.", w:"the day's hub (pm)"},
+  {id:"oldpara", a:"sz-nanshan", n:"Old Paradise bookstore (OCT Loft)", t:"bookstore", d:"Second-hand books, tapes, vinyl. Inside OCT Loft.", w:"inside OCT Loft"},
+  {id:"talent", a:"sz-nanshan", n:"Shenzhen Talent Park", t:"park", d:"Waterfront park, skyline views. Free.", w:"~10 min from MixC World"},
+  {id:"mixc", a:"sz-nanshan", n:"MixC World", t:"shopping", d:"Mall + dining + the Bay area.", w:"~10 min from Talent Park"},
+  {id:"seaworld", a:"sz-nanshan", n:"Shekou Sea World", t:"landmark", d:"Waterfront plaza, expat dining strip, old ship.", w:"~20 min from Nanshan centre"},
+
+  /* ---- Shenzhen · Luohu ---- */
+  {id:"dongmen", a:"sz-luohu", n:"Dongmen pedestrian street", t:"shopping", d:"The old shopping street. 1.3 km from your hotel — walkable.", w:"~5 min from the hotel"},
+  {id:"antique", a:"sz-luohu", n:"Shenzhen Antiques City", t:"vintage", d:"The city's only real antique market; weekend flea at the south gate, ~10:00–17:00.", w:"Xinxiu Rd, ~15 min from hotel"},
+  {id:"luohumixc", a:"sz-luohu", n:"Luohu MixC", t:"shopping", d:"Mall attached to the Luohu border area.", w:"~10 min from Dongmen"},
+
+  /* ---- Shenzhen · Longgang ---- */
+  {id:"gankeng", a:"sz-longgang", n:"Gankeng Hakka Townlet", t:"landmark", d:"Restored 350-year Hakka village. Free, ~40–60 min. Pork-heavy — no halal meal inside.", w:"~1 h from Luohu"},
+  {id:"dafen", a:"sz-longgang", n:"Dafen Oil Painting Village", t:"art", d:"Studio after studio of reproduction and original oil painting.", w:"~20 min from Gankeng"},
+
+  /* ---- Shenzhen · Dapeng ---- */
+  {id:"yunhai", a:"sz-dapeng", n:"Yunhai Angel Bay (glass beach + capsule train)", t:"beach", d:"Glass-clear beach, cliffside capsule train ¥15/¥25, deer lawn, ocean swing. Free.", w:"~1½–2 h from Luohu"},
+
+  /* ---- Shenzhen · Yantian ---- */
+  {id:"dameisha", a:"sz-yantian", n:"Dameisha Beach", t:"beach", d:"The big, busy city beach.", w:"~1 h from Luohu"},
+  {id:"octeast", a:"sz-yantian", n:"OCT East", t:"park", d:"Theme park + tea valley in the hills.", w:"~1 h from Luohu"},
+
+  /* ---- Shenzhen · Bao'an ---- */
+  {id:"zhongshuge", a:"sz-baoan", n:"Zhongshuge bookstore (OH Bay)", t:"bookstore", d:"The photogenic mirrored-ceiling bookstore, next to the Bay Glory wheel.", w:"OH Bay waterfront"},
+  {id:"bayglory", a:"sz-baoan", n:"Bay Glory ferris wheel (OH Bay)", t:"landmark", d:"Waterfront wheel + park on the west side.", w:"same complex as Zhongshuge"},
+
+  /* ---- Hong Kong · Kowloon ---- */
+  {id:"tst", a:"hk-kowloon", n:"Tsim Sha Tsui harbourfront", t:"walk", d:"The classic harbour view, museums, the clock tower.", w:"the day's hub"},
+  {id:"mongkok", a:"hk-kowloon", n:"Mong Kok vintage (Fa Yuen St)", t:"vintage", d:"古着 boutiques and upstairs shops.", w:"~10 min from the market"},
+  {id:"ladies", a:"hk-kowloon", n:"Ladies' Market, Mong Kok", t:"market", d:"Street market — clothes, bags, tat. Bargain hard.", w:"~5 min from Fa Yuen St"},
+
+  /* ---- Hong Kong · Island ---- */
+  {id:"central", a:"hk-island", n:"Central + Mid-Levels escalator", t:"walk", d:"The world's longest outdoor escalator, through the wet market lanes.", w:"the day's hub"},
+  {id:"ifc", a:"hk-island", n:"IFC mall + harbour view", t:"landmark", d:"Roof garden over the harbour.", w:"~10 min from Central"},
+  {id:"hollywood", a:"hk-island", n:"Hollywood Road + Cat Street antiques", t:"vintage", d:"THE antique row — curios, jade, old cameras, Mao-era goods. ~11:00–18:00, many shut Sunday.", w:"~10 min from Central"},
+
+  /* ---- Hong Kong · Lantau ---- */
+  {id:"ngongping", a:"hk-lantau", n:"Ngong Ping 360 + Tian Tan Buddha", t:"temple", d:"Cable car 5.7 km over the bay; 268 steps to the Big Buddha; Po Lin Monastery. ~3–4 h.", w:"~30 min from Tung Chung"},
+  {id:"disney", a:"hk-lantau", n:"Hong Kong Disneyland", t:"disney", d:"Full day on its own. Currently sharing a day with Ngong Ping — that is the squeeze.", w:"~20 min from Tung Chung"},
+
+  /* ---- Guangzhou · Liwan ---- */
+  {id:"yongqing", a:"gz-liwan", n:"Yongqing Fang", t:"landmark", d:"Restored old-quarter lanes — Bruce Lee's ancestral house area.", w:"the evening's hub"},
+  {id:"lizhiwan", a:"gz-liwan", n:"Lizhiwan Canal", t:"canal", d:"Canal walk with the lights on. Dinner along it.", w:"~10 min from Yongqing Fang"},
+  {id:"hualin", a:"gz-liwan", n:"Hualin Jade Street", t:"vintage", d:"Guangzhou's real jade & curio hub — Grade-A jade down to rough.", w:"~15 min from Yongqing Fang"},
+
+  /* ---- Guangzhou · Haizhu ---- */
+  {id:"zhongda", a:"gz-haizhu", n:"Zhongda fabric market", t:"market", d:"Men's suiting fabric zone, 5th floor — whole floor. The supplier tour.", w:"the morning's hub"},
+  {id:"cantontower", a:"gz-haizhu", n:"Canton Tower", t:"landmark", d:"The tower + the river light show. Final evening.", w:"~15 min from Haizhu centre"},
+
+  /* ---- Guangzhou · Yuexiu ---- */
+  {id:"dongshankou", a:"gz-yuexiu", n:"Dongshankou vintage quarter", t:"vintage", d:"The city's 古着 / 中古 boutique quarter — vintage clothing + independent design.", w:"~20 min from Haizhu"},
+
+  /* ---- Guangzhou · Panyu ---- */
+  {id:"baomo", a:"gz-panyu", n:"Baomo Garden", t:"garden", d:"Lingnan garden — koi ponds, bridges, ceramics.", w:"~25 min from Guangzhou South"},
+  {id:"shawan", a:"gz-panyu", n:"Shawan Ancient Town", t:"landmark", d:"800-year Cantonese town; birthplace of ginger-milk dessert. Next door to Baomo.", w:"~25 min from Guangzhou South"}
+];
+
+const TYPES = { market:"Market", vintage:"Vintage", shopping:"Mall / shopping", bookstore:"Bookstore",
+  park:"Park", landmark:"Landmark", museum:"Museum", art:"Art district", beach:"Beach",
+  walk:"Walk", temple:"Temple", disney:"Theme park", garden:"Garden", canal:"Canal" };
+
+const KEY = "china-trip-cull-v1";
+let V = {};                       // id -> keep | park | trash
+let i = 0;                        // cursor into the ordered list
+let mode = "card";                // card | overview
+
+/* redundancy: how many of each type are in the list */
+const TYPE_COUNT = P.reduce((m,p)=>{ m[p.t]=(m[p.t]||0)+1; return m; },{});
+const REDUNDANT = { bookstore:"bookstores", park:"theme parks", landmark:"landmarks",
+  vintage:"vintage stops", market:"markets", shopping:"malls", museum:"museums" };
+
+function save(){ try{ localStorage.setItem(KEY, JSON.stringify(V)); }catch(e){} }
+function load(){ try{ V = JSON.parse(localStorage.getItem(KEY)||"{}"); }catch(e){ V={}; } }
+
+const areaOf = id => AREAS.find(a=>a.key===id) || {label:id, day:""};
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;" }[c]));
+const bare = p => p.n.replace(/\s*\(.*\)\s*$/,"").trim();
+const cityOf = p => areaOf(p.a).label.split("·")[0].trim();
+const gurl = p => "https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(bare(p)+" "+cityOf(p));
+const aurl = p => "https://www.google.com/search?q="+encodeURIComponent(bare(p)+" "+areaOf(p.a).label.split("·")[1].trim());
+
+function toast(msg){
+  const t = document.getElementById("toast");
+  t.textContent = msg; t.classList.add("on");
+  clearTimeout(toast._t); toast._t = setTimeout(()=>t.classList.remove("on"), 1600);
+}
+
+function counts(){
+  const c = { keep:0, park:0, trash:0, left:0 };
+  P.forEach(p=>{ const v=V[p.id]; if(v) c[v]++; else c.left++; });
+  return c;
+}
+
+function paintHeader(){
+  const c = counts();
+  document.getElementById("cKeep").textContent  = c.keep;
+  document.getElementById("cPark").textContent  = c.park;
+  document.getElementById("cTrash").textContent = c.trash;
+  document.getElementById("cLeft").textContent  = c.left;
+  const done = P.length - c.left;
+  document.getElementById("barFill").style.width = (done/P.length*100)+"%";
+  const p = P[i];
+  document.getElementById("where").textContent = p
+    ? areaOf(p.a).label + "  ·  " + (i+1) + " of " + P.length
+    : "All " + P.length + " triaged";
+}
+
+function cardHtml(p){
+  const a = areaOf(p.a);
+  const v = V[p.id];
+  const mates = P.filter(x=>x.a===p.a && x.id!==p.id).map(x=>x.n.replace(/\s*\(.*\)$/,""));
+  const matesRow = mates.length
+    ? '<div class="walk"><b>Same area:</b> ' + mates.map(esc).join(" · ") + '</div>' : "";
+  const flag = (TYPE_COUNT[p.t] > 2 && REDUNDANT[p.t])
+    ? '<span class="chip flag">1 of ' + TYPE_COUNT[p.t] + ' ' + REDUNDANT[p.t] + '</span>' : "";
+  const day = a.day
+    ? '<span class="chip day">On the plan · ' + esc(a.day) + '</span>'
+    : '<span class="chip">Not on a day yet</span>';
+  return '<div class="card">' +
+    '<div class="area">' + esc(a.label) + '</div>' +
+    '<div class="name">' + esc(p.n) + '</div>' +
+    '<div class="chips"><span class="chip">' + esc(TYPES[p.t]||p.t) + '</span>' + day + flag + '</div>' +
+    '<div class="desc">' + esc(p.d) + '</div>' +
+    (p.w ? '<div class="walk"><b>Getting there:</b> ' + esc(p.w) + '</div>' : "") +
+    matesRow +
+    '<div class="links"><a href="' + gurl(p) + '" target="_blank" rel="noopener">Research on Maps ↗</a>' +
+      '<a href="' + aurl(p) + '" target="_blank" rel="noopener">Search the web ↗</a></div>' +
+    '<div class="verdicts">' +
+      '<button data-v="keep"'  + (v==="keep" ?' class="on"':"") + '>Keep</button>' +
+      '<button data-v="park"'  + (v==="park" ?' class="on"':"") + '>Park</button>' +
+      '<button data-v="trash"' + (v==="trash"?" class=\"on\"":"") + '>Trash</button>' +
+    '</div>' +
+    '<div class="navrow">' +
+      '<button id="bPrev"' + (i===0?' disabled':'') + '>← Back</button>' +
+      '<button id="bNext"' + (i>=P.length-1?' disabled':'') + '>Next →</button>' +
+    '</div></div>';
+}
+
+function overviewHtml(){
+  return AREAS.map(a=>{
+    const list = P.filter(p=>p.a===a.key);
+    if(!list.length) return "";
+    const rows = list.map(p=>{
+      const v = V[p.id] || "";
+      return '<div class="prow ' + v + '" data-jump="' + p.id + '">' +
+        '<span class="dot ' + v + '"></span>' +
+        '<span class="pn">' + esc(p.n) + '</span>' +
+        '<span class="pt">' + esc(v || "—") + '</span></div>';
+    }).join("");
+    const done = list.filter(p=>V[p.id]).length;
+    return '<details class="grp"' + (done<list.length ? " open" : "") + '><summary>' +
+      '<span class="gn">' + esc(a.label) + '</span>' +
+      '<span class="gc">' + done + '/' + list.length + ' · ' + esc(a.day||"unscheduled") + '</span></summary>' +
+      rows + '</details>';
+  }).join("");
+}
+
+function render(){
+  paintHeader();
+  const view = document.getElementById("view");
+  if(mode==="overview"){
+    view.innerHTML = '<h2 class="sec">Everything, by area</h2>' + overviewHtml();
+  } else {
+    const p = P[i];
+    view.innerHTML = p ? cardHtml(p) : '<div class="card"><div class="name">Done.</div><div class="desc">Every place has a verdict. Open <b>Overview</b> to change any of them, or <b>Copy decisions</b> to send them back.</div></div>';
+  }
+  view.scrollTop = 0;
+}
+
+function setVerdict(v){
+  const p = P[i]; if(!p) return;
+  if(V[p.id]===v){ delete V[p.id]; }     // tap again to clear
+  else V[p.id] = v;
+  save();
+  if(mode==="card" && V[p.id] && i < P.length-1) i++;
+  render();
+}
+
+document.addEventListener("click", e=>{
+  const vb = e.target.closest("[data-v]");
+  if(vb){ setVerdict(vb.dataset.v); return; }
+  if(e.target.id==="bNext"){ i=Math.min(P.length-1,i+1); render(); return; }
+  if(e.target.id==="bPrev"){ i=Math.max(0,i-1); render(); return; }
+  const j = e.target.closest("[data-jump]");
+  if(j){ i = P.findIndex(x=>x.id===j.dataset.jump); mode="card"; if(i<0) i=0; render(); return; }
+  if(e.target.id==="bOverview"){ mode = mode==="overview" ? "card" : "overview"; e.target.textContent = mode==="overview" ? "One by one" : "Overview"; render(); return; }
+  if(e.target.id==="bReset"){
+    if(confirm("Clear every verdict?")){ V={}; save(); i=0; render(); }
+    return;
+  }
+  if(e.target.id==="bExport"){
+    const c = counts();
+    let out = "CHNA_ITNRRY cull decisions\n\n";
+    ["keep","park","trash"].forEach(v=>{
+      const list = P.filter(p=>(V[p.id]||"")===v);
+      out += v.toUpperCase() + " (" + list.length + ")\n";
+      out += list.length ? list.map(p=>"- "+p.n+"  ["+areaOf(p.a).label+"]").join("\n") : "- (none)";
+      out += "\n\n";
+    });
+    out += "untouched: " + P.filter(p=>!V[p.id]).map(p=>p.n).join("; ");
+    navigator.clipboard.writeText(out)
+      .then(()=>toast("Copied — " + c.keep + " keep · " + c.park + " park · " + c.trash + " trash"))
+      .catch(()=>toast("Copy failed — long-press to select"));
+    return;
+  }
+});
+
+document.addEventListener("keydown", e=>{
+  if(mode!=="card") return;
+  if(e.key==="ArrowRight"){ i=Math.min(P.length-1,i+1); render(); }
+  else if(e.key==="ArrowLeft"){ i=Math.max(0,i-1); render(); }
+  else if(e.key==="k") setVerdict("keep");
+  else if(e.key==="p") setVerdict("park");
+  else if(e.key==="t") setVerdict("trash");
+  else if(e.key==="u"){ const p=P[i]; if(p){ delete V[p.id]; save(); render(); } }
+});
+
+load(); render();
+</script>
+</body>
+</html>
