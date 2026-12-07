@@ -1,5 +1,5 @@
 // App-shell service worker: cache-first, network fallback.
-const CACHE = "china-trip-v2";
+const CACHE = "china-trip-v3";
 const ASSETS = [
   "./", "./index.html", "./styles.css", "./app.js", "./data.js",
   "./manifest.json", "./icon-192.png", "./icon-512.png", "./apple-touch-icon.png"
