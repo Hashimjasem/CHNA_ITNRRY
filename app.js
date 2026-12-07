@@ -78,32 +78,30 @@ function nearUrl(p){
   return "https://uri.amap.com/search?keyword="+encodeURIComponent(p.q)+(city?("&city="+encodeURIComponent(city)):"");
 }
 
-/* ---- Now screen pieces ---- */
+/* ---- Home screen pieces ---- */
+let viewIdx = null;   // null = follow the clock · a number = previewing that stop
+
 function heroArt(kind){
   const a=(typeof ART!=="undefined" && ART[kind]) || (typeof ART!=="undefined" && ART.landmark) || "";
   return `<div class="hero-art">${a}</div>`;
 }
 
-function screenHero(item,isCur,wait){
+function screenHero(item,label,timeText,next,isLive,nextIdx){
   const kind=kindOf(item);
   return `<section class="screen-hero kind-${kind}">
     ${heroArt(kind)}
-    <div class="hero-k">${isCur ? "Right now" : "Up next in "+wait+" min"}</div>
-    <div class="hero-time" id="nowClock">${hhmm(new Date())}</div>
+    ${isLive ? "" : `<button class="live-pill" data-live>Live</button>`}
+    <div class="hero-k">${esc(label)}</div>
+    <div class="hero-time"${isLive ? ' id="nowClock"' : ""}>${esc(timeText)}</div>
     <div class="hero-title">${esc(item.title)}${tagHtml(item)}</div>
     <div class="hero-place">${esc(item.place||"")}</div>
+    ${next ? `<div class="hero-next" data-next="${nextIdx}">
+      <span class="hn-k">Up next</span>
+      <span class="hn-t">${esc(next.t)}</span>
+      <span class="hn-d">${esc(next.title)}</span>
+      <span class="hn-a">→</span>
+    </div>` : ""}
   </section>`;
-}
-
-function upNextLine(next){
-  if(!next) return "";
-  const u=mapUrl(next);
-  return `<a class="upnext"${u?` href="${u}" target="_blank" rel="noopener"`:""}>
-    <span class="un-k">Up next</span>
-    <span class="un-t">${esc(next.t)}</span>
-    <span class="un-d">${esc(next.title)}</span>
-    <span class="un-a">→</span>
-  </a>`;
 }
 
 function bentoHtml(){
@@ -137,9 +135,9 @@ function renderNow(){
       <div class="hero-k">Trip complete</div><div class="hero-time">✓</div>
       <div class="hero-title">Safe travels home</div></section>` + bentoHtml();
   }
-  if(today<first){
+  if(!list.length && today<first){
     const day1=sorted(ITEMS.filter(i=>i.d===first));
-    return screenHero(day1[0],false,0) + upNextLine(day1[1]) + bentoHtml();
+    return screenHero(day1[0],"Up next",day1[0].t,day1[1],false,1) + bentoHtml();
   }
   if(!list.length){
     return `<section class="screen-hero kind-landmark">${heroArt("landmark")}
@@ -147,15 +145,18 @@ function renderNow(){
       <div class="hero-title">Nothing scheduled</div></section>` + bentoHtml();
   }
 
-  let idx=-1;
-  for(let i=0;i<list.length;i++){ if(mins>=minutes(list[i].t)) idx=i; else break; }
-  const cur      = idx>=0 ? list[idx] : null;
-  const upcoming = idx>=0 ? list.slice(idx+1) : list.slice();
-  const focus    = cur || upcoming[0];
-  const next     = cur ? upcoming[0] : upcoming[1];
-  const wait     = cur ? 0 : minutes(focus.t)-mins;
+  let liveIdx=-1;
+  for(let i=0;i<list.length;i++){ if(mins>=minutes(list[i].t)) liveIdx=i; else break; }
 
-  return screenHero(focus,!!cur,wait) + upNextLine(next) + bentoHtml();
+  const showIdx = (viewIdx!=null && viewIdx>=0 && viewIdx<list.length) ? viewIdx : (liveIdx>=0 ? liveIdx : 0);
+  const isLive  = viewIdx==null;
+  const shown   = list[showIdx];
+  const next    = list[showIdx+1] || null;
+
+  const label    = isLive ? (liveIdx>=0 ? "Right now" : "Up next in "+(minutes(list[0].t)-mins)+" min") : "Coming up";
+  const timeText = isLive ? hhmm(now) : shown.t;
+
+  return screenHero(shown,label,timeText,next,isLive,showIdx+1) + bentoHtml();
 }
 
 function renderNext(){
@@ -240,7 +241,7 @@ function paint(){
 }
 
 document.querySelectorAll(".app-nav button").forEach(b=>
-  b.addEventListener("click",()=>{ tab=b.dataset.tab; paint(); }));
+  b.addEventListener("click",()=>{ tab=b.dataset.tab; viewIdx=null; paint(); }));
 
 document.addEventListener("click",e=>{
   const c=e.target.closest("[data-copy]");
@@ -251,6 +252,12 @@ document.addEventListener("click",e=>{
     });
     return;
   }
+  // tap the in-card up-next line -> show it as the card
+  const nx=e.target.closest("[data-next]");
+  if(nx){ viewIdx=parseInt(nx.dataset.next,10); paint(); return; }
+  // back to following the clock
+  const lv=e.target.closest("[data-live]");
+  if(lv){ viewIdx=null; paint(); return; }
   const sum=e.target.closest("details.daygrp > summary");
   if(sum){
     const det=sum.parentElement;
