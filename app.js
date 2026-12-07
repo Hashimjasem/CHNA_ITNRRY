@@ -229,61 +229,91 @@ function pctThrough(startT,endT,nowM){
   return Math.round((nowM-s)/(e-s)*100);
 }
 
-/* ---- the Home card stack: date \u00b7 now \u00b7 up next \u00b7 then ---- */
-function cardStack(all, base, isLive, nowM){
-  const nowIt = all[base];
-  const nextIt = all[base+1] || null;
-  const thenIt = all[base+2] || null;
-  const img = (nowIt && nowIt.img) ? "assets/"+nowIt.img+".webp" : null;
-  homeImg = null; homeKind = nowIt ? kindOf(nowIt) : "landmark";
-  const pct = isLive ? pctThrough(nowIt.t, endOf(all, base), nowM) : 100;
-  const d = new Date();
+/* ---- Home: a header (clock + Now) over an infinite list of everything else ---- */
+let homeBase = 0;
+let shownCount = 24;
 
-  const dateCard = `<section class="cardglass datecard">
+function nowIndex(all, mins, today){
+  const list = sorted(ITEMS.filter(i => i.d === today));
+  if(!list.length){
+    let k = all.findIndex(i => i.d >= today);
+    return { base: k < 0 ? all.length-1 : k, live:false };
+  }
+  let k = -1;
+  for(let i=0;i<list.length;i++){ if(mins >= minutes(list[i].t)) k = i; else break; }
+  return { base: Math.max(0, all.indexOf(list[k >= 0 ? k : 0])), live:true };
+}
+
+/* clock and Now share one card — they are the same category */
+function headHtml(all, base, isLive, nowM){
+  const it  = all[base];
+  const img = it.img ? "assets/"+it.img+".webp" : null;
+  homeImg = null; homeKind = kindOf(it);
+  const pct = isLive ? pctThrough(it.t, endOf(all, base), nowM) : 100;
+  const d = new Date();
+  return `<section class="head">
+    ${isLive ? "" : `<button class="live-pill" data-live>Live</button>`}
+    <div class="clock">
       <div class="d-time"${isLive ? ' id="nowClock"' : ""}>${esc(fmtClock(d))}</div>
       <div class="d-day">${esc(d.toLocaleDateString("en-AU",{weekday:"long"}))}</div>
       <div class="d-date">${esc(d.toLocaleDateString("en-AU",{day:"numeric",month:"long"}))}</div>
-    </section>`;
+    </div>
+    <div class="nowblock">
+      <div class="sq"${img ? ` style="background-image:url('${img}')"` : ""}>
+        ${img ? "" : heroArt(kindOf(it))}
+        <span class="sq-bar"><i style="width:${pct}%"></i></span>
+      </div>
+      <div class="nowmeta">
+        <div class="now-k">${isLive ? "Now" : esc(shortDay(it.d))}</div>
+        <div class="now-title">${esc(it.title)}</div>
+        <div class="now-range">${esc(rangeLabel(all, base))}</div>
+        <div class="now-place">${esc(it.place||"")}${it.q ? `<button class="copybtn" data-copy="${esc(it.q)}" aria-label="copy"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 012-2h10"/></svg></button>` : ""}</div>
+      </div>
+    </div>
+  </section>`;
+}
 
-  const nowCard = `<section class="cardglass nowcard">
-      <div class="nc-label">${isLive ? "Now" : esc(shortDay(nowIt.d))}</div>
-      <div class="nc-img"${img ? ` style="background-image:url('${img}')"` : ""}>${img ? "" : heroArt(kindOf(nowIt))}</div>
-      <div class="nc-title">${esc(nowIt.title)}${tagHtml(nowIt)}</div>
-      <div class="nc-bar"><i style="width:${pct}%"></i></div>
-    </section>`;
-
-  const step = (it, label, idx) => !it ? "" : `<section class="cardglass stepcard" data-next="${idx}">
-      <div class="sc-label">${label}</div>
-      <div class="sc-range">${esc(rangeLabel(all, idx))}</div>
-      <div class="sc-title">${esc(it.title)}${tagHtml(it)}</div>
-      ${it.place ? `<div class="sc-place">${esc(it.place)}${it.q ? `<button class="copybtn" data-copy="${esc(it.q)}" aria-label="copy"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 012-2h10"/></svg></button>` : ""}</div>` : ""}
-    </section>`;
-
-  return dateCard + nowCard + step(nextIt, "Up Next", base+1) + step(thenIt, "Then", base+2);
+/* everything else is just a time and a title, in small rectangles */
+function rowsInner(all, base, count){
+  const from = base + 1;
+  const slice = all.slice(from, from + count);
+  let html = "", lastD = null;
+  slice.forEach((it, i) => {
+    if(it.d !== lastD){ html += `<div class="dayseam">${esc(DAY_LABEL[it.d] || it.d)}</div>`; lastD = it.d; }
+    html += `<button class="rowb" data-jump="${from + i}">
+      <span class="rb-t">${esc(shortRange(it.t))}</span>
+      <span class="rb-n">${esc(it.title)}</span></button>`;
+  });
+  if(from + count < all.length) html += `<div class="sentinel" id="more"></div>`;
+  return html;
 }
 
 function renderNow(){
-  const now = new Date(), today = dstr(now), mins = now.getHours()*60+now.getMinutes();
+  const now = new Date(), today = dstr(now), mins = now.getHours()*60 + now.getMinutes();
   const all = allSorted();
+  let base, isLive;
+  if(viewIdx != null){ base = Math.max(0, Math.min(viewIdx, all.length-1)); isLive = false; }
+  else { const n = nowIndex(all, mins, today); base = n.base; isLive = n.live; }
+  homeBase = base;
+  return headHtml(all, base, isLive, mins)
+       + `<div class="rows">${rowsInner(all, base, shownCount)}</div>`;
+}
 
-  if(viewIdx != null){                                   // previewing: walks the whole trip
-    const base = Math.max(0, Math.min(viewIdx, all.length-1));
-    return cardStack(all, base, false, mins)
-         + futureHtml(all.slice(base+1));
-  }
-
-  const list = sorted(ITEMS.filter(i => i.d === today));
-  if(!list.length){                                      // between days
-    let base = 0;
-    for(let i=0;i<all.length;i++){ if(all[i].d >= today){ base = i; break; } }
-    return cardStack(all, base, false, mins);
-  }
-
-  let k = -1;
-  for(let i=0;i<list.length;i++){ if(mins >= minutes(list[i].t)) k = i; else break; }
-  const shown = list[k >= 0 ? k : 0];
-  const base = Math.max(0, all.indexOf(shown));
-  return cardStack(all, base, true, mins);
+/* infinite scroll: grow the window as the sentinel comes into view */
+let sentinelObs = null;
+function watchSentinel(){
+  if(sentinelObs){ sentinelObs.disconnect(); sentinelObs = null; }
+  const s = document.getElementById("more"), root = document.getElementById("view");
+  if(!s || !root || !("IntersectionObserver" in window)) return;
+  sentinelObs = new IntersectionObserver(es => {
+    if(es.some(e => e.isIntersecting)){
+      sentinelObs.disconnect(); sentinelObs = null;
+      shownCount += 24;
+      const el = document.querySelector(".rows");
+      if(el){ el.innerHTML = rowsInner(allSorted(), homeBase, shownCount); watchSentinel(); }
+    }
+  }, { root: root, rootMargin: "320px" });
+  sentinelObs.observe(s);
 }
 
 function renderToday(){
@@ -325,7 +355,7 @@ function renderFull(){
 
 /* ---- wiring ---- */
 
-const RENDER = { now:renderNow, today:renderToday, full:renderFull };
+const RENDER = { now:renderNow, full:renderFull };
 let tab = "now";
 let lastKey = "";
 
@@ -354,21 +384,21 @@ function moveNavInd(){
   if(!navIndReady){ void ind.offsetWidth; ind.style.transition = ""; navIndReady = true; }
 }
 
+let lastTab = null;
 function paint(){
-  document.getElementById("view").innerHTML = RENDER[tab]();
+  const v = document.getElementById("view");
+  const tabChanged = tab !== lastTab;
+  if(tabChanged) shownCount = 24;                 // fresh window per tab
+  v.innerHTML = RENDER[tab]();
   document.querySelectorAll(".app-nav button")
     .forEach(b=>b.classList.toggle("on", b.dataset.tab===tab));
   moveNavInd();
   const isHome = tab==="now";
-  const isPreview = isHome && viewIdx!=null;
-  document.body.className = isHome
-    ? ("tab-now kind-"+(homeKind||"landmark")+(homeImg?" has-img":"")+(isPreview?" preview":""))
-    : ("tab-"+tab);
-  if(isHome && homeImg) document.documentElement.style.setProperty("--home-img", 'url("'+homeImg+'")');
-  else document.documentElement.style.removeProperty("--home-img");
-  if(tab==="now") lastKey = nowKey();
-  const m=document.getElementById("view");
-  if(m) m.scrollTop = 0;
+  document.body.className = isHome ? ("tab-now kind-"+(homeKind||"landmark")) : ("tab-"+tab);
+  document.documentElement.style.removeProperty("--home-img");
+  if(isHome){ lastKey = nowKey(); watchSentinel(); }
+  if(tabChanged) v.scrollTop = 0;
+  lastTab = tab;
 }
 
 document.querySelectorAll(".app-nav button").forEach(b=>
@@ -388,6 +418,15 @@ document.addEventListener("click",e=>{
   if(nx){ viewIdx=parseInt(nx.dataset.next,10); paint(); return; }
   const pv=e.target.closest("[data-prev]");
   if(pv){ viewIdx=parseInt(pv.dataset.prev,10); paint(); return; }
+  // tap a row in the Home list -> show that stop in the header
+  const jm=e.target.closest("[data-jump]");
+  if(jm){
+    viewIdx = parseInt(jm.dataset.jump,10);
+    shownCount = 24;
+    paint();
+    const v=document.getElementById("view"); if(v) v.scrollTop = 0;
+    return;
+  }
   // back to following the clock
   const lv=e.target.closest("[data-live]");
   if(lv){ viewIdx=null; paint(); return; }

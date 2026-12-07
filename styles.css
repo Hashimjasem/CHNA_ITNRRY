@@ -182,12 +182,68 @@ h2.section{
 .day{ font-size:11.5px; color:var(--accent-2); margin:22px 0 4px;
   font-weight:750; letter-spacing:.5px; text-transform:uppercase; }
 
-/* ---------- 5. HOME — the card fills the stage, no scrolling ---------- */
+/* ---------- 5. HOME — header card + infinite list ---------- */
 body.tab-now main{
   display:flex; flex-direction:column; gap:10px;
-  overflow:hidden; padding-bottom:10px; scroll-padding-bottom:0;
+  overflow-y:auto; padding-bottom:16px;
 }
-body.tab-now.preview main{ overflow-y:auto; padding-bottom:22px; }
+
+.head{
+  position:relative; flex:0 0 auto; border-radius:24px; padding:16px; color:#fff;
+  background-color:rgba(92,32,60,.34);
+  background-image:linear-gradient(150deg, rgba(255,255,255,.16), rgba(255,255,255,.02));
+  border:1px solid rgba(255,255,255,.26);
+  -webkit-backdrop-filter:blur(20px) saturate(175%); backdrop-filter:blur(20px) saturate(175%);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.34), 0 18px 38px -28px rgba(60,16,38,.75);
+}
+.clock .d-time{
+  font-size:clamp(38px,12.5vw,50px); font-weight:800; letter-spacing:-1.8px;
+  line-height:1; font-variant-numeric:tabular-nums;
+}
+.clock .d-day{ font-size:17px; font-weight:750; margin-top:7px; }
+.clock .d-date{ font-size:17px; font-weight:750; }
+
+.nowblock{ display:flex; gap:14px; align-items:center; margin-top:14px; }
+/* Now is a square */
+.sq{
+  flex:0 0 auto; width:116px; height:116px; border-radius:20px; overflow:hidden;
+  position:relative; display:flex; align-items:center; justify-content:center;
+  background-color:rgba(255,255,255,.22); background-size:cover; background-position:center;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.4);
+}
+.sq svg{ height:60%; aspect-ratio:120 / 90; width:auto; display:block; opacity:.9; }
+.sq-bar{
+  position:absolute; left:10px; right:10px; bottom:10px; height:7px;
+  border-radius:99px; overflow:hidden; background:rgba(255,255,255,.45);
+}
+.sq-bar > i{ display:block; height:100%; border-radius:99px;
+  background:linear-gradient(180deg,#A4EC5B,#7ACC3F); }
+.nowmeta{ flex:1; min-width:0; }
+.now-k{ font-size:11px; font-weight:800; letter-spacing:1.1px; text-transform:uppercase; color:#CBFB6A; }
+.now-title{ font-size:19px; font-weight:800; line-height:1.2; margin-top:4px; }
+.now-range{ font-size:14px; font-weight:750; opacity:.92; margin-top:6px; font-variant-numeric:tabular-nums; }
+.now-place{ font-size:12.5px; opacity:.8; margin-top:4px; display:flex; align-items:center; gap:6px; }
+
+/* everything else: small rectangles with a time and a title */
+.rows{ display:flex; flex-direction:column; gap:7px; margin-top:12px; }
+.dayseam{
+  font-size:10px; text-transform:uppercase; letter-spacing:1.1px; font-weight:750;
+  color:rgba(255,255,255,.78); margin:14px 4px 1px;
+}
+.rowb{
+  font:inherit; cursor:pointer; text-align:left; color:#fff; width:100%;
+  display:flex; align-items:center; gap:12px; padding:10px 14px; border-radius:14px;
+  background-color:rgba(92,32,60,.26);
+  background-image:linear-gradient(150deg, rgba(255,255,255,.14), rgba(255,255,255,.02));
+  border:1px solid rgba(255,255,255,.20);
+  -webkit-backdrop-filter:blur(14px) saturate(170%); backdrop-filter:blur(14px) saturate(170%);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.22);
+}
+.rowb:active{ transform:scale(.99); }
+.rb-t{ font-size:13.5px; font-weight:800; font-variant-numeric:tabular-nums; opacity:.95; min-width:50px; }
+.rb-n{ flex:1; min-width:0; font-size:13.5px; font-weight:650;
+  white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.sentinel{ height:1px; }
 
 /* the card stack: date · Now · Up Next · Then */
 .cardglass{
