@@ -21,7 +21,7 @@
 
 
 == 2026-12-08 | Tue 8 Dec · Futian | shenzhen
-00:00-07:30 | Sleep | Luohu hotel, Sungang | Down for the night. | 中民时代广场
+00:00-07:30 | Sleep | Luohu hotel, Sungang | Down for the night. | 中民时代广场 | img:sleep
 
 07:30-08:15 | Morning Routine | Luohu hotel, Sungang | Up, washed, out the door. | 中民时代广场  via:none
 
@@ -52,13 +52,13 @@
 
 22:45-23:15 | Night routine | Luohu hotel, Sungang | Wash, pack for tomorrow, bed. | 中民时代广场  via:none
 
-23:15 | Sleep | Sungang, Luohu | Lights out. | 中民时代广场
+23:15 | Sleep | Sungang, Luohu | Lights out. | 中民时代广场 | img:sleep
 
 
 == 2026-12-09 | Wed 9 Dec · Nanshan | shenzhen
 08:45-09:30 | Morning Routine | Luohu hotel, Sungang | Up, washed, out the door. | 中民时代广场  via:none
 
-00:00-08:45 | Sleep | Luohu hotel, Sungang | Down for the night. | 中民时代广场  via:none
+00:00-08:45 | Sleep | Luohu hotel, Sungang | Down for the night. | 中民时代广场  via:none | img:sleep
 
 09:30-12:30 | Splendid China Folk Village | Nanshan / OCT | Miniature China. Window of the World (next door) is cut — this is the park instead. | 锦绣中华
 
@@ -80,13 +80,13 @@
 
 23:15-23:45 | Night routine | Luohu hotel, Sungang | Wash, pack for tomorrow, bed. | 中民时代广场  via:none
 
-23:45 | Sleep | Sungang, Luohu | Lights out. | 中民时代广场
+23:45 | Sleep | Sungang, Luohu | Lights out. | 中民时代广场 | img:sleep
 
 
 == 2026-12-10 | Thu 10 Dec · Hong Kong #1 (antiques) | shenzhen
 06:00-06:45 | Morning Routine | Luohu hotel, Sungang | Up, washed, out the door. | 中民时代广场  via:none
 
-00:00-06:00 | Sleep | Luohu hotel, Sungang | Down for the night. | 中民时代广场  via:none
+00:00-06:00 | Sleep | Luohu hotel, Sungang | Down for the night. | 中民时代广场  via:none | img:sleep
 
 06:45 | Didi to Luohu port | Luohu, Shenzhen | Port open 06:30–24:00. | 罗湖口岸 #hk | img:drive  #hop via:didi
 
@@ -116,13 +116,13 @@
 
 22:30-23:00 | Night routine | Luohu hotel, Sungang | Wash, pack for tomorrow, bed. | 中民时代广场  via:none
 
-23:00 | Sleep | Sungang, Luohu | Lights out. | 中民时代广场
+23:00 | Sleep | Sungang, Luohu | Lights out. | 中民时代广场 | img:sleep
 
 
 == 2026-12-11 | Fri 11 Dec · Lantau: Ngong Ping + Disney | shenzhen
 06:15-07:00 | Morning Routine | Luohu hotel, Sungang | Up, washed, out the door. | 中民时代广场  via:none
 
-00:00-06:15 | Sleep | Luohu hotel, Sungang | Down for the night. | 中民时代广场  via:none
+00:00-06:15 | Sleep | Luohu hotel, Sungang | Down for the night. | 中民时代广场  via:none | img:sleep
 
 07:00 | HSR: Futian → West Kowloon | Shenzhen → Hong Kong | ~14 min, ¥68. Book ahead — peak trains sell out. | gm:West Kowloon Station #hk | img:bullettrain  #hop via:train
 
@@ -142,13 +142,13 @@
 
 23:15-23:45 | Night routine | Luohu hotel, Sungang | Wash, pack for tomorrow, bed. | 中民时代广场  via:none
 
-23:45 | Sleep | Sungang, Luohu | Lights out. | 中民时代广场
+23:45 | Sleep | Sungang, Luohu | Lights out. | 中民时代广场 | img:sleep
 
 
 == 2026-12-12 | Sat 12 Dec · Yunhai Angel Bay (Dapeng) | shenzhen
 08:15-09:00 | Morning Routine | Luohu hotel, Sungang | Up, washed, out the door. | 中民时代广场  via:none
 
-00:00-08:15 | Sleep | Luohu hotel, Sungang | Down for the night. | 中民时代广场  via:none
+00:00-08:15 | Sleep | Luohu hotel, Sungang | Down for the night. | 中民时代广场  via:none | img:sleep
 
 09:00-11:30 | Didi to Yunhai Angel Bay | Luohu → Dapeng New District | ~1½–2 h each way — the long haul of the trip. Beach is free and normally walk-in; on busy weekends the resort has run a booking cap (~1,000/day) via the "云海天使湾" mini-program — check it the day before. This is a Saturday. | 云海天使湾 | img:drive  #hop via:didi
 
@@ -165,13 +165,13 @@
 
 22:30-23:00 | Night routine | Luohu hotel, Sungang | Wash, pack for tomorrow, bed. | 中民时代广场  via:none
 
-23:00 | Sleep | Sungang, Luohu | Lights out. | 中民时代广场
+23:00 | Sleep | Sungang, Luohu | Lights out. | 中民时代广场 | img:sleep
 
 
 == 2026-12-13 | Sun 13 Dec · Luohu → Guangzhou | guangzhou
 08:15-09:00 | Morning Routine | Luohu hotel, Sungang | Up, washed, out the door. | 中民时代广场  via:none
 
-00:00-08:15 | Sleep | Luohu hotel, Sungang | Down for the night. | 中民时代广场  via:none
+00:00-08:15 | Sleep | Luohu hotel, Sungang | Down for the night. | 中民时代广场  via:none | img:sleep
 
 09:00-10:30 | Antique flea — Shenzhen Antiques City | 罗湖区新秀路168号 | The city's only real antique market; weekend flea at the south gate (~10:00–17:00). Ceramics, jade, coins, calligraphy. | 深圳古玩城 #vintage @shenzhen
 
@@ -201,13 +201,13 @@
 
 23:15-23:45 | Night routine | Liwan, Guangzhou | Wash, pack for tomorrow, bed. | 永庆坊  via:none
 
-23:45 | Sleep | Liwan, Guangzhou | Lights out. | 永庆坊
+23:45 | Sleep | Liwan, Guangzhou | Lights out. | 永庆坊 | img:sleep
 
 
 == 2026-12-14 | Mon 14 Dec · Guangzhou (business + vintage) | guangzhou
 07:45-08:30 | Morning Routine | Liwan, Guangzhou | Up, washed, out the door. | 永庆坊  via:none
 
-00:00-07:45 | Sleep | Liwan, Guangzhou | Down for the night. | 永庆坊  via:none
+00:00-07:45 | Sleep | Liwan, Guangzhou | Down for the night. | 永庆坊  via:none | img:sleep
 
 08:30-09:00 | Didi to Zhongda fabric market | Liwan → Haizhu | ~25 min. | 广州中大门 | img:drive  #hop via:didi
 
@@ -229,12 +229,12 @@
 
 22:30-23:00 | Night routine | Liwan, Guangzhou | Wash, pack for tomorrow, bed. | 永庆坊  via:none
 
-23:00 | Sleep | Liwan, Guangzhou | Lights out. | 永庆坊
+23:00 | Sleep | Liwan, Guangzhou | Lights out. | 永庆坊 | img:sleep
 
 == 2026-12-15 | Tue 15 Dec · Fly to Singapore — Changi stopover | shenzhen
 05:30-06:15 | Morning Routine | Liwan, Guangzhou | Up, washed, out the door. | 永庆坊  via:none
 
-00:00-05:30 | Sleep | Liwan, Guangzhou | Down for the night. | 永庆坊  via:none
+00:00-05:30 | Sleep | Liwan, Guangzhou | Down for the night. | 永庆坊  via:none | img:sleep
 
 06:15-07:00 | Leave hotel → Baiyun Airport | Liwan → Guangzhou Baiyun (CAN) | ~50–70 min. 2 h+ before an international flight. | 广州白云国际机场 | img:drive  #hop via:didi
 
