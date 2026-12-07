@@ -2,7 +2,6 @@
    Edit itinerary.txt, then run:  node tools/txt2data.js  */
 
 const ITEMS = [
-  {d:"2026-12-07", t:"21:00", title:"Sleep", place:"Luohu hotel, Sungang", note:"The plan opens here: bags down, lights out.", q:"中民时代广场", c:"shenzhen"},
   {d:"2026-12-08", t:"09:30", title:"Huaqiangbei electronics market", place:"Futian", note:"GPU repair drop-off here — expect ¥150–700, done same/next day.", q:"华强北", c:"shenzhen"},
   {d:"2026-12-08", t:"11:00", title:"Retro cameras & CCDs — Modern Windows", place:"华强北路1080号", note:"Second-hand film cameras, CCD compacts, retro digital. The vintage pick of Huaqiangbei.", q:"现代之窗数码广场", c:"shenzhen", tags:["vintage"]},
   {d:"2026-12-08", t:"12:30", title:"Lunch — halal (Futian)", place:"Meilin / Huaqiangbei cluster", q:"上梅林", c:"shenzhen", img:"chinesefood", tags:["halal"]},
@@ -74,7 +73,6 @@ const ITEMS = [
 ];
 
 const DAY_LABEL = {
-  "2026-12-07": "Mon 7 Dec · Shenzhen — beds down",
   "2026-12-08": "Tue 8 Dec · Futian",
   "2026-12-09": "Wed 9 Dec · Nanshan",
   "2026-12-10": "Thu 10 Dec · Hong Kong #1 (antiques)",
