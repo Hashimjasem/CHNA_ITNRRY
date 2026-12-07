@@ -62,14 +62,13 @@ function kindOf(it){
 }
 
 /* ---- close by ---- */
-function dayArea(){
-  const today=dstr(new Date());
+function dayArea(date){
+  const d=date||dstr(new Date());
   const map=(typeof AREA_BY_DATE!=="undefined")?AREA_BY_DATE:{};
-  if(map[today]) return map[today];
+  if(map[d]) return map[d];
   const days=Object.keys(map).sort();
   if(!days.length) return null;
-  const d=days.find(x=>x>=today)||days[days.length-1];
-  return map[d];
+  return map[days.find(x=>x>=d)||days[days.length-1]];
 }
 function nearUrl(p){
   if(p.gm) return "https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(p.gm);
@@ -79,9 +78,19 @@ function nearUrl(p){
 }
 
 /* ---- Home screen pieces ---- */
-let viewIdx = null;   // null = follow the clock · a number = previewing that stop
+let viewIdx = null;   // null = follow the clock · a number = previewing that stop (index into ALL stops)
 let homeImg = null;   // whole-page background for the Home tab (assets/<name>.webp)
 let homeKind = "landmark";   // drives the pastel backdrop when there's no picture
+
+/* every stop in the trip, in order — the up-next chain runs along this, to the last stop */
+function allSorted(){
+  return ITEMS.slice().sort((a,b)=> a.d===b.d ? minutes(a.t)-minutes(b.t) : (a.d<b.d ? -1 : 1));
+}
+function nextOf(it){
+  const a=allSorted(), i=a.indexOf(it);
+  return (i>=0 && i<a.length-1) ? a[i+1] : null;
+}
+function shortDay(d){ return String(DAY_LABEL[d]||d).split("·")[0].trim(); }
 
 function heroArt(kind){
   const a=(typeof ART!=="undefined" && ART[kind]) || (typeof ART!=="undefined" && ART.landmark) || "";
@@ -92,6 +101,7 @@ function screenHero(item,label,timeText,next,isLive,nextIdx){
   const kind=kindOf(item);
   const img = (item && item.img) ? "assets/"+item.img+".webp" : null;
   homeImg = img; homeKind = kind;
+  const dayTag = (next && next.d!==item.d) ? `<span class="hn-day">${esc(shortDay(next.d))}</span>` : "";
   return `<section class="screen-hero kind-${kind}${img ? " has-img" : ""}">
     ${img ? "" : heroArt(kind)}
     ${isLive ? "" : `<button class="live-pill" data-live>Live</button>`}
@@ -101,7 +111,7 @@ function screenHero(item,label,timeText,next,isLive,nextIdx){
     <div class="hero-place">${esc(item.place||"")}</div>
     <div class="hero-foot">
       ${next ? `<div class="hero-next" data-next="${nextIdx}">
-        <span class="hn-k">Up next</span>
+        <span class="hn-k">Up next</span>${dayTag}
         <span class="hn-t">${esc(next.t)}</span>
         <span class="hn-d">${esc(next.title)}</span>
         <span class="hn-a">→</span>
@@ -111,8 +121,19 @@ function screenHero(item,label,timeText,next,isLive,nextIdx){
   </section>`;
 }
 
-function bentoHtml(){
-  const area=dayArea();
+/* the rest of the trip, from wherever you've tapped to — scrollable */
+function futureHtml(later){
+  if(!later.length) return "";
+  let html="", lastD=null;
+  for(const it of later){
+    if(it.d!==lastD){ html+=`<div class="day">${esc(DAY_LABEL[it.d]||it.d)}</div>`; lastD=it.d; }
+    html+=itemHtml(it);
+  }
+  return `<div class="future">${html}</div>`;
+}
+
+function bentoHtml(date){
+  const area=dayArea(date);
   const picks=(typeof NEARBY!=="undefined" && NEARBY[area]) || [];
   if(!picks.length) return "";
   const tiles=picks.map(p=>{
@@ -166,21 +187,33 @@ function sleepRow(){
 
 function renderNow(){
   const now=new Date(), today=dstr(now), mins=now.getHours()*60+now.getMinutes();
-  const list=sorted(ITEMS.filter(i=>i.d===today));
   const first=ITEMS[0].d, last=ITEMS[ITEMS.length-1].d;
+  const all=allSorted();
 
   if(today>last){
-    homeImg=null;
+    homeImg=null; homeKind="hotel";
     return `<section class="screen-hero kind-hotel">${heroArt("hotel")}
       <div class="hero-k">Trip complete</div><div class="hero-time">✓</div>
       <div class="hero-title">Safe travels home</div></section>` + bentoHtml();
   }
+
+  /* previewing: tapping "up next" walks the whole trip — past today, day by day, to the last stop */
+  if(viewIdx!=null){
+    const gi=Math.max(0, Math.min(viewIdx, all.length-1));
+    const item=all[gi];
+    const next=all[gi+1] || null;
+    const label = (item.d===today) ? "Coming up" : shortDay(item.d);
+    return screenHero(item,label,item.t,next,false,gi+1) + futureHtml(all.slice(gi+1)) + bentoHtml(item.d);
+  }
+
+  const list=sorted(ITEMS.filter(i=>i.d===today));
+
   if(!list.length && today<first){
     const day1=sorted(ITEMS.filter(i=>i.d===first));
-    return screenHero(day1[0],"Up next",day1[0].t,day1[1],false,1) + bentoHtml();
+    return screenHero(day1[0],"Up next",day1[0].t,nextOf(day1[0]),false,all.indexOf(day1[0])+1) + bentoHtml(day1[0].d);
   }
   if(!list.length){
-    homeImg=null;
+    homeImg=null; homeKind="landmark";
     return `<section class="screen-hero kind-landmark">${heroArt("landmark")}
       <div class="hero-k">Free day</div><div class="hero-time" id="nowClock">${hhmm(now)}</div>
       <div class="hero-title">Nothing scheduled</div></section>` + bentoHtml();
@@ -189,15 +222,11 @@ function renderNow(){
   let liveIdx=-1;
   for(let i=0;i<list.length;i++){ if(mins>=minutes(list[i].t)) liveIdx=i; else break; }
 
-  const showIdx = (viewIdx!=null && viewIdx>=0 && viewIdx<list.length) ? viewIdx : (liveIdx>=0 ? liveIdx : 0);
-  const isLive  = viewIdx==null;
-  const shown   = list[showIdx];
-  const next    = list[showIdx+1] || null;
+  const shown = list[liveIdx>=0 ? liveIdx : 0];
+  const next  = nextOf(shown);          // rolls into the next day when today's list ends
+  const label = liveIdx>=0 ? "Right now" : "Up next in "+(minutes(list[0].t)-mins)+" min";
 
-  const label    = isLive ? (liveIdx>=0 ? "Right now" : "Up next in "+(minutes(list[0].t)-mins)+" min") : "Coming up";
-  const timeText = isLive ? hhmm(now) : shown.t;
-
-  return screenHero(shown,label,timeText,next,isLive,showIdx+1) + bentoHtml();
+  return screenHero(shown,label,hhmm(now),next,true,all.indexOf(shown)+1) + bentoHtml(shown.d);
 }
 
 function renderToday(){
@@ -264,12 +293,16 @@ function paint(){
   document.querySelectorAll(".app-nav button")
     .forEach(b=>b.classList.toggle("on", b.dataset.tab===tab));
   const isHome = tab==="now";
+  const isPreview = isHome && viewIdx!=null;
   document.body.className = isHome
-    ? ("tab-now kind-"+(homeKind||"landmark")+(homeImg?" has-img":""))
+    ? ("tab-now kind-"+(homeKind||"landmark")+(homeImg?" has-img":"")+(isPreview?" preview":""))
     : ("tab-"+tab);
   if(isHome && homeImg) document.documentElement.style.setProperty("--home-img", 'url("'+homeImg+'")');
   else document.documentElement.style.removeProperty("--home-img");
-  if(tab==="now"){ lastKey = nowKey(); fitScreen(); }
+  if(tab==="now"){
+    if(isPreview) document.documentElement.style.removeProperty("--screen-h");
+    else { lastKey = nowKey(); fitScreen(); }
+  }
   else document.documentElement.style.removeProperty("--screen-h");
   window.scrollTo({top:0});
 }

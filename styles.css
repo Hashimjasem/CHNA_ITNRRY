@@ -127,6 +127,12 @@ body.tab-now .bento .tile{
   box-shadow:0 10px 26px -20px rgba(90,30,50,.5), inset 0 0 0 1px rgba(255,255,255,.5);
 }
 
+/* previewing the rest of the trip — the page becomes scrollable */
+body.tab-now.preview{ overflow:auto; }
+body.tab-now.preview main{ height:auto; overflow:visible; }
+.future .day{ margin-top:20px; }
+.future .item.past{ opacity:1; filter:none; }
+
 /* ---------- 4. SECTION LABELS ---------- */
 h2.section{
   font-size:11px; text-transform:uppercase; letter-spacing:1.1px;
@@ -180,6 +186,8 @@ body.tab-now main{
   position:relative; z-index:1; transition:transform .08s ease;
 }
 .hn-k{ font-size:9.5px; text-transform:uppercase; letter-spacing:1px; font-weight:750; opacity:.85; }
+.hn-day{ font-size:9.5px; text-transform:uppercase; letter-spacing:.8px; font-weight:750;
+  padding:1px 6px; border-radius:999px; background:rgba(255,255,255,.24); }
 .hn-t{ font-size:12.5px; font-weight:750; font-variant-numeric:tabular-nums; }
 .hn-d{ flex:1; min-width:0; font-size:13px; font-weight:600; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
 .hn-a{ font-weight:700; }
