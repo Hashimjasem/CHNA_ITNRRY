@@ -24,7 +24,11 @@ function tagHtml(it){
   return ((it.tags)||[]).map(t => T[t] ? `<span class="tag ${t}">${T[t]}</span>` : "").join("");
 }
 
+/* a routine / spine card has nowhere to navigate to — no map link */
+const NO_MAP = /^(sleep|wake up|morning routine|night routine|nap\b|back to the hotel|check out)/i;
+
 function itemButtons(it){
+  if(NO_MAP.test((it.title||"").trim())) return "";
   const u = mapUrl(it);
   const nav  = u ? `<a class="btn nav" href="${u}" target="_blank" rel="noopener">${it.gm?"Google Maps":"Amap"} ↗</a>` : "";
   const copy = it.q ? `<button class="btn" data-copy="${esc(it.q)}">Copy name</button>` : "";
@@ -244,33 +248,46 @@ function nowIndex(all, mins, today){
   return { base: Math.max(0, all.indexOf(list[k >= 0 ? k : 0])), live:true };
 }
 
-/* clock and Now share one card — they are the same category */
-function headHtml(all, base, isLive, nowM){
+/* the card's contents — time range · progress · Now + title + picture · notes.
+   Swapped in place on scroll, so the sticky card always shows the covered stop. */
+function headInner(all, base, isLive, nowM){
   const it  = all[base];
   const img = it.img ? "assets/"+it.img+".webp" : null;
-  homeImg = null; homeKind = kindOf(it);
-  const pct = isLive ? pctThrough(it.t, endOf(all, base), nowM) : 100;
-  const d = new Date();
-  return `<section class="head">
-    ${isLive ? "" : `<button class="live-pill" data-live>Live</button>`}
-    <div class="clock">
-      <div class="d-time"${isLive ? ' id="nowClock"' : ""}>${esc(fmtClock(d))}</div>
-      <div class="d-day">${esc(d.toLocaleDateString("en-AU",{weekday:"long"}))}</div>
-      <div class="d-date">${esc(d.toLocaleDateString("en-AU",{day:"numeric",month:"long"}))}</div>
+  homeKind = kindOf(it);
+  const start = it.t, end = endOf(all, base);
+  const pct   = isLive ? pctThrough(start, end, nowM) : 0;
+  const mins  = m => m >= 60 ? Math.floor(m/60)+"h "+pad(m%60)+"m" : m+" mins";
+  let left = minutes(end) - nowM; if(left < 0) left = 0;
+  let dur  = minutes(end) - minutes(start); if(dur < 0) dur += 1440;
+  const label = isLive
+    ? `<span class="hc-now">Now</span><span class="hc-left">${esc(mins(left))} left</span>`
+    : `<button class="hc-live" data-live>${esc(shortDay(it.d))}</button><span class="hc-left">${esc(mins(dur))}</span>`;
+  const dmy  = d => { const [y,m,dd] = d.split("-"); return dd+"/"+m+"/"+y.slice(2); };
+  const btns = itemButtons(it);
+  return `
+    <div class="hc-times">
+      <div class="hc-t"><span class="hc-hh">${esc(start)}</span><span class="hc-d">${esc(dmy(it.d))}</span></div>
+      <span class="hc-dash">–</span>
+      <div class="hc-t hc-t-end"><span class="hc-hh">${esc(end)}</span><span class="hc-d">${esc(dmy(it.d))}</span></div>
     </div>
-    <div class="nowblock">
-      <div class="sq"${img ? ` style="background-image:url('${img}')"` : ""}>
-        ${img ? "" : heroArt(kindOf(it))}
-        <span class="sq-bar"><i style="width:${pct}%"></i></span>
+    <div class="hc-bar"><i style="width:${pct}%"></i></div>
+    <div class="hc-row">
+      <div class="hc-main">
+        <div class="hc-label">${label}</div>
+        <div class="hc-title">${esc(it.title)}</div>
       </div>
-      <div class="nowmeta">
-        <div class="now-k">${isLive ? "Now" : esc(shortDay(it.d))}</div>
-        <div class="now-title">${esc(it.title)}</div>
-        <div class="now-range">${esc(rangeLabel(all, base))}</div>
-        <div class="now-place">${esc(it.place||"")}${it.q ? `<button class="copybtn" data-copy="${esc(it.q)}" aria-label="copy"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 012-2h10"/></svg></button>` : ""}</div>
-      </div>
+      <div class="hc-img"${img ? ` style="background-image:url('${img}')"` : ""}>${img ? "" : heroArt(kindOf(it))}</div>
     </div>
-  </section>`;
+    <div class="hc-notes">${it.note?`<div class="hc-note">${esc(it.note)}</div>`:""}${btns}</div>`;
+}
+
+/* the sticky info-centre card: pinned to the top, showing whichever stop the
+   feed has just scrolled under it. */
+function headHtml(all, base, isLive, nowM){
+  homeImg = null; homeKind = kindOf(all[base]);
+  return `<div class="headwrap">
+    <section class="head" data-base="${base}">${headInner(all, base, isLive, nowM)}</section>
+  </div>`;
 }
 
 /* ---- travel sits BETWEEN the stops as a mini marker ---- */
@@ -378,12 +395,50 @@ function rowsInner(all, base, count){
 function renderNow(){
   const now = new Date(), today = dstr(now), mins = now.getHours()*60 + now.getMinutes();
   const all = allSorted();
-  let base, isLive;
-  if(viewIdx != null){ base = Math.max(0, Math.min(viewIdx, all.length-1)); isLive = false; }
-  else { const n = nowIndex(all, mins, today); base = n.base; isLive = n.live; }
-  homeBase = base;
-  return headHtml(all, base, isLive, mins)
-       + `<div class="rows">${rowsInner(all, base, shownCount)}</div>`;
+  const n = nowIndex(all, mins, today);
+  liveBase = n.base; spyBase = n.base; homeBase = n.base;
+  return headHtml(all, n.base, n.live, mins)
+       + `<div class="rows">${rowsInner(all, n.base, shownCount)}</div>`;
+}
+
+/* ---- scroll-spy: the card is the info centre — it shows whichever stop the
+   feed has most recently scrolled under it. ---- */
+let liveBase = 0;      // the stop the clock is actually on
+let spyBase  = null;   // the stop the card is currently showing
+let spyRaf   = null;
+
+function cardEdge(){
+  const h = document.querySelector(".head");
+  return h ? h.getBoundingClientRect().bottom + 1 : 0;
+}
+/* the last row FULLY covered by the card — its bottom has passed the card's
+   bottom edge, not just its top */
+function coveredBase(){
+  const edge = cardEdge();
+  let gi = null;
+  for(const r of document.querySelectorAll(".rows .rowb")){
+    if(r.getBoundingClientRect().bottom <= edge) gi = parseInt(r.dataset.jump,10);
+    else break;
+  }
+  return gi;
+}
+/* swap the card's contents in place — never re-render the list, so scroll holds */
+function updateCard(base){
+  const all = allSorted();
+  const isLive = base === liveBase;
+  const nowM = new Date().getHours()*60 + new Date().getMinutes();
+  const head = document.querySelector(".head");
+  if(!head) return;
+  head.dataset.base = base;
+  head.innerHTML = headInner(all, base, isLive, nowM);
+}
+function onScroll(){
+  if(tab !== "now") return;
+  const gi = coveredBase();
+  const base = (gi == null) ? liveBase : gi;
+  if(base === spyBase) return;
+  spyBase = base;
+  updateCard(base);
 }
 
 /* infinite scroll: grow the window as the sentinel comes into view */
@@ -489,7 +544,7 @@ function paint(){
 }
 
 document.querySelectorAll(".app-nav button").forEach(b=>
-  b.addEventListener("click",()=>{ tab=b.dataset.tab; viewIdx=null; paint(); }));
+  b.addEventListener("click",()=>{ tab=b.dataset.tab; paint(); }));
 
 document.addEventListener("click",e=>{
   const c=e.target.closest("[data-copy]");
@@ -500,23 +555,23 @@ document.addEventListener("click",e=>{
     });
     return;
   }
-  // tap the previous / up-next row -> show that stop as the card
-  const nx=e.target.closest("[data-next]");
-  if(nx){ viewIdx=parseInt(nx.dataset.next,10); paint(); return; }
-  const pv=e.target.closest("[data-prev]");
-  if(pv){ viewIdx=parseInt(pv.dataset.prev,10); paint(); return; }
-  // tap a row in the Home list -> show that stop in the header
+  // tap a row -> glide it up under the card (the card then shows it)
   const jm=e.target.closest("[data-jump]");
   if(jm){
-    viewIdx = parseInt(jm.dataset.jump,10);
-    shownCount = 24;
-    paint();
-    const v=document.getElementById("view"); if(v) v.scrollTop = 0;
+    const v=document.getElementById("view"), head=document.querySelector(".head");
+    if(v && head){
+      const delta = jm.getBoundingClientRect().top - head.getBoundingClientRect().bottom;
+      v.scrollBy({ top: delta, behavior: "smooth" });
+    }
     return;
   }
-  // back to following the clock
+  // Live -> back to the top, following the clock
   const lv=e.target.closest("[data-live]");
-  if(lv){ viewIdx=null; paint(); return; }
+  if(lv){
+    const v=document.getElementById("view");
+    if(v) v.scrollTo({ top: 0, behavior: "smooth" });
+    return;
+  }
   const sum=e.target.closest("details.daygrp > summary");
   if(sum){
     const det=sum.parentElement;
@@ -538,12 +593,21 @@ function tick(){
   if(el) el.textContent = hhmm(new Date());
 }
 
+/* the feed scrolls; the card follows whatever goes under it */
+document.getElementById("view").addEventListener("scroll", onScroll, { passive:true });
+
 window.addEventListener("resize", moveNavInd);
 window.addEventListener("orientationchange",()=>{ if(tab==="now") setTimeout(paint,250); else setTimeout(moveNavInd,250); });
 
 tick(); paint();
 setInterval(tick, 15000);
-setInterval(()=>{ if(tab==="now" && nowKey()!==lastKey) paint(); }, 30000);
+/* advance the live stop without yanking a view the user has scrolled */
+setInterval(()=>{
+  if(tab !== "now" || nowKey() === lastKey) return;
+  const v = document.getElementById("view");
+  if(v && v.scrollTop > 2) return;
+  paint();
+}, 30000);
 
 if("serviceWorker" in navigator){
   window.addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));

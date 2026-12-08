@@ -649,3 +649,78 @@ body.tab-scan main{ display:flex; flex-direction:column; gap:10px; overflow-y:au
 a.scan-row{ text-decoration:none; }
 a.scan-row .rb-n{ white-space:normal; }
 a.scan-row .rb-n i{ display:block; font-style:normal; font-size:11.5px; opacity:.72; margin-top:2px; }
+
+
+/* ---------- 17. NOW CARD — rebuilt to the mockup ----------
+   time range + dates · progress bar · Now/label + title + picture · notes box */
+.hc-times{ display:flex; align-items:flex-start; justify-content:space-between; gap:10px; }
+.hc-t{ display:flex; flex-direction:column; }
+.hc-t-end{ align-items:flex-end; text-align:right; }
+.hc-hh{ font-size:clamp(32px,10.5vw,42px); font-weight:800; letter-spacing:-1.2px; line-height:1;
+  color:#FFC24B; font-variant-numeric:tabular-nums; }
+.hc-d{ font-size:12.5px; font-weight:750; margin-top:5px; opacity:.96; }
+.hc-dash{ font-size:clamp(24px,8vw,32px); font-weight:800; color:#FFC24B; opacity:.85;
+  line-height:1; margin-top:6px; }
+.hc-bar{ height:12px; border-radius:99px; margin:15px 0 12px; overflow:hidden;
+  background:rgba(255,255,255,.34); box-shadow:inset 0 1px 0 rgba(255,255,255,.5); }
+.hc-bar > i{ display:block; height:100%; border-radius:99px;
+  background:linear-gradient(180deg,#A4EC5B,#7ACC3F); }
+.hc-row{ display:flex; gap:12px; align-items:stretch; }
+.hc-main{ flex:1; min-width:0; border-radius:18px; padding:12px 14px;
+  background:rgba(255,255,255,.14); border:1px solid rgba(255,255,255,.22);
+  display:flex; flex-direction:column; justify-content:center; }
+.hc-label{ display:flex; align-items:baseline; justify-content:space-between; gap:8px; }
+.hc-now{ font-size:13.5px; font-weight:800; color:#CBFB6A; }
+.hc-live{ font:inherit; font-size:11px; font-weight:800; letter-spacing:.6px; text-transform:uppercase;
+  color:#CBFB6A; background:none; border:0; padding:0; cursor:pointer; }
+.hc-left{ font-size:12.5px; font-weight:700; opacity:.9; }
+.hc-title{ font-size:26px; font-weight:800; line-height:1.1; margin-top:7px;
+  display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; }
+.hc-img{ flex:0 0 auto; width:104px; height:104px; border-radius:18px; overflow:hidden; position:relative;
+  background-color:rgba(52,14,34,.30); background-size:cover; background-position:center;
+  display:flex; align-items:center; justify-content:center; box-shadow:inset 0 1px 0 rgba(255,255,255,.35); }
+.hc-img .hero-art{ position:absolute; inset:0; display:flex; align-items:center; justify-content:center; }
+.hc-img svg{ height:64%; aspect-ratio:120/90; width:auto; color:#fff;
+  filter:drop-shadow(0 2px 7px rgba(24,4,16,.45)); }
+.hc-notes{ margin-top:12px; border-radius:16px; padding:13px 15px;
+  background:rgba(255,255,255,.14); border:1px solid rgba(255,255,255,.22); }
+.hc-note{ font-size:13px; line-height:1.45; }
+.hc-notes .row{ margin-top:10px; }
+.hc-notes .row:first-child{ margin-top:0; }
+
+/* ---------- the hero is a FIXED height — it must not resize as you scroll ---------- */
+:root{ --hero-h:360px; }
+.head{ height:var(--hero-h); display:flex; flex-direction:column; }
+.hc-times, .hc-bar, .hc-row{ flex:0 0 auto; }
+.hc-notes{ flex:1 1 auto; min-height:0; overflow:hidden; display:flex; flex-direction:column; }
+.hc-note{ flex:0 0 auto; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; }
+.hc-notes .row{ margin-top:auto; }
+
+
+/* ---------- 16. STICKY INFO-CENTRE HEADER (scroll-spy) ----------
+   The clock+Now card pins to the top; the feed scrolls beneath it and the card
+   shows whichever stop has just gone under it. The strip above the card is
+   repainted with the page's own gradient so rows never show through it. */
+.headwrap{
+  position:sticky; top:0; z-index:5; flex:0 0 auto;
+  padding-top:calc(12px + env(safe-area-inset-top));
+}
+.headwrap::before{
+  content:""; position:absolute; left:0; right:0; top:0;
+  height:calc(12px + env(safe-area-inset-top));
+  background-image:var(--page-grad);
+  background-attachment:fixed; background-size:cover; background-repeat:no-repeat;
+}
+/* the wrapper carries the top inset now — main starts flush */
+body.tab-now main{ padding-top:0; }
+/* rows sit straight under the card: no bridging into it any more */
+.rows{ margin-top:2px; }
+.rows > .hop:first-child{ margin-top:0; }
+.rows > .rowb.tight:first-child{ margin-top:0; }
+
+/* the fallback line-art must fill the square — .sq svg{height:68%} resolves
+   against .hero-art, which had no height, so the art collapsed to 0x0 */
+.sq .hero-art{ position:absolute; inset:0; display:flex; align-items:center; justify-content:center; }
+/* clamp the card title: an unclamped 3-line title grows the card, which shifts
+   the rows and makes the spy flip-flop at the boundary */
+.now-title{ display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; }
