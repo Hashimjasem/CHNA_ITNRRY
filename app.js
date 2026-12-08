@@ -356,6 +356,11 @@ function feedTokens(all, base, count){
   return tok;
 }
 
+/* feed rows: each stop's box is as tall as the time it takes. Clamped so
+   10-minute hops stay tappable and the 8-hour sleep doesn't run off the page. */
+const ROW_MIN = 40, ROW_PXPM = 1.2, ROW_MAX = 160;
+const rowH = mins => Math.round(Math.max(ROW_MIN, Math.min(ROW_MAX, mins * ROW_PXPM)));
+
 /* everything else is just a time and a title, in small rectangles */
 function rowsInner(all, base, count){
   const tok = feedTokens(all, base, count);
@@ -391,7 +396,8 @@ function rowsInner(all, base, count){
       return;
     }
     if(k.t === "mark"){ html += hopHtml(k.mode, k.time, k.km); return; }
-    html += `<button class="rowb${k.tight ? " tight" : ""}" data-jump="${k.gi}">
+    const dur = (minutes(endOf(all, k.gi)) - minutes(k.it.t) + 1440) % 1440;
+    html += `<button class="rowb${k.tight ? " tight" : ""}" data-jump="${k.gi}" style="--rowh:${rowH(dur)}px">
       <span class="rb-t">${esc(shortRange(k.it.t))}</span>
       <span class="rb-n">${esc(k.it.title)}</span></button>`;
   });
