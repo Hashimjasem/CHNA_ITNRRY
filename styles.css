@@ -75,7 +75,11 @@ body{
    The app is designed for one phone size (393 × 852). On anything wider
    the stage is cropped to that exact ratio rather than stretching. */
 .stage{
-  position:fixed; inset:0; height:100dvh; width:100%;
+  /* inset:0 spans the REAL viewport — deliberately no height here.
+     In iOS standalone `height:100dvh` resolved to roughly the safe-area
+     height, so the shell stopped ~90px short of the bottom and the nav
+     floated above a visible gap. */
+  position:fixed; inset:0; width:100%;
   overflow:hidden;
   display:flex; flex-direction:column;
 }
