@@ -7,6 +7,7 @@
 
 const pad  = n => String(n).padStart(2,"0");
 const dstr = x => x.getFullYear()+"-"+pad(x.getMonth()+1)+"-"+pad(x.getDate());
+const addDay = d => { const [y,m,dd]=d.split("-").map(Number); return dstr(new Date(y,m-1,dd+1)); };
 const hhmm = x => pad(x.getHours())+":"+pad(x.getMinutes());
 const esc  = s => (s||"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const minutes = t => { const [a,b]=t.split(":").map(Number); return a*60+b; };
@@ -219,15 +220,20 @@ function plusMin(t,n){
 function endOf(list,i){
   if(i<0||i>=list.length) return "00:00";
   if(list[i].te) return list[i].te;                       // explicit end time
-  return (i+1<list.length) ? list[i+1].t : plusMin(list[i].t,60);
+  const nx = list[i+1];
+  if(!nx) return plusMin(list[i].t,60);
+  // the day's last stop runs past midnight — it ends when the next day
+  // opens, at the morning the carry-over sleep hands over to (the wake)
+  if(nx.d !== list[i].d) return (nx.t === "00:00" && nx.te) ? nx.te : nx.t;   // night ends when the next day's plan starts
+  return nx.t;
 }
 function rangeLabel(list,i){
   if(i<0||i>=list.length) return "";
   return shortRange(list[i].t)+" \u2013 "+shortRange(endOf(list,i));
 }
 function pctThrough(startT,endT,nowM){
-  const s=minutes(startT), e=minutes(endT);
-  if(e<=s) return 100;
+  let s=minutes(startT), e=minutes(endT);
+  if(e<=s){ e+=1440; if(nowM<s) nowM+=1440; }             // range runs past midnight
   if(nowM<=s) return 0;
   if(nowM>=e) return 100;
   return Math.round((nowM-s)/(e-s)*100);
@@ -255,9 +261,10 @@ function headInner(all, base, isLive, nowM){
   const img = it.img ? "assets/"+it.img+".webp" : null;
   homeKind = kindOf(it);
   const start = it.t, end = endOf(all, base);
+  const wraps = minutes(end) <= minutes(start);           // the stop runs past midnight
   const pct   = isLive ? pctThrough(start, end, nowM) : 0;
   const mins  = m => m >= 60 ? Math.floor(m/60)+"h "+pad(m%60)+"m" : m+" mins";
-  let left = minutes(end) - nowM; if(left < 0) left = 0;
+  let left = minutes(end) - nowM; if(left < 0 && wraps) left += 1440; if(left < 0) left = 0;
   let dur  = minutes(end) - minutes(start); if(dur < 0) dur += 1440;
   const label = isLive
     ? `<span class="hc-now">Now</span><span class="hc-left">${esc(mins(left))} left</span>`
@@ -268,7 +275,7 @@ function headInner(all, base, isLive, nowM){
     <div class="hc-times">
       <div class="hc-t"><span class="hc-hh">${esc(start)}</span><span class="hc-d">${esc(dmy(it.d))}</span></div>
       <span class="hc-dash">–</span>
-      <div class="hc-t hc-t-end"><span class="hc-hh">${esc(end)}</span><span class="hc-d">${esc(dmy(it.d))}</span></div>
+      <div class="hc-t hc-t-end"><span class="hc-hh">${esc(end)}</span><span class="hc-d">${esc(dmy(wraps ? addDay(it.d) : it.d))}</span></div>
     </div>
     <div class="hc-bar"><i style="width:${pct}%"></i></div>
     <div class="hc-row">
