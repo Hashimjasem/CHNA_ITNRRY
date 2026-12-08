@@ -715,10 +715,13 @@ a.scan-row .rb-n i{ display:block; font-style:normal; font-size:11.5px; opacity:
   background-image:var(--page-grad);
   background-attachment:fixed; background-size:cover; background-repeat:no-repeat;
 }
-/* the wrapper carries the top inset now — main starts flush */
-body.tab-now main{ padding-top:0; }
-/* rows sit straight under the card: no bridging into it any more */
+/* the wrapper carries the top inset now — main starts flush, and the hero
+   sits directly on the feed: a 2px join, or a travel marker riding up into it */
+body.tab-now main{ padding-top:0; gap:0; }
 .rows{ margin-top:2px; }
+/* the first marker/row joins the hero directly. The base sheet's
+   `.rows > .hop:first-child{margin-top:-25px}` "bridge" pulled the marker up
+   under the header — with a sticky hero that just hides it. */
 .rows > .hop:first-child{ margin-top:0; }
 .rows > .rowb.tight:first-child{ margin-top:0; }
 
