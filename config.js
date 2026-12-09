@@ -76,13 +76,3 @@ const NEARBY = {
     {cat:"seven",   name:"7-Eleven · Xingang West Rd 40",    q:"7-11便利店 新港西路40号", c:"guangzhou"}
   ]
 };
-
-/* ---------- Amap JS API (Web端) — used ONLY by the Scan tab ----------
-   Public by design: this key is meant to live in the page, and the
-   Amap console locks it to hashimjasem.github.io. The Web服务 key
-   used for build-time geocoding is a different key and must never
-   appear here. */
-const AMAP_JS = {
-  key:      "d4f3422dc9c42563b6c4e984150dab1c",
-  security: "98876e8387386172949043c0336fdca2"
-};

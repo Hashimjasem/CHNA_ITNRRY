@@ -13,13 +13,6 @@ const esc  = s => (s||"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt
 const minutes = t => { const [a,b]=t.split(":").map(Number); return a*60+b; };
 const sorted  = list => list.slice().sort((a,b)=>minutes(a.t)-minutes(b.t));
 
-function mapUrl(it){
-  if(it.gm) return "https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(it.gm);
-  if(!it.q) return null;
-  const city = (typeof CITY_CN!=="undefined" && CITY_CN[it.c]) || "";
-  return "https://uri.amap.com/search?keyword="+encodeURIComponent(it.q)+(city?("&city="+encodeURIComponent(city)):"");
-}
-
 function tagHtml(it){
   const T = { vintage:"vintage", halal:"halal", hk:"Hong Kong", tbc:"TBC", train:"train", anchor:"anchor" };
   return ((it.tags)||[]).map(t => T[t] ? `<span class="tag ${t}">${T[t]}</span>` : "").join("");
@@ -415,13 +408,72 @@ function rowsInner(all, base, count){
   return html;
 }
 
+/* ---- home: a vertical carousel of stop cards — two to a screen, snapping one
+   card at a time. Only the Now card carries the timeline. Tap a card for details. ---- */
+function cardLabel(all, i){
+  if(i === liveBase)   return { cls:"now",  text:"Now" };
+  if(i === liveBase+1) return { cls:"next", text:"next" };
+  return { cls:"", text: shortDay(all[i].d) };
+}
+function cardHtml(all, i){
+  const it = all[i], end = endOf(all, i);
+  const isNow = i === liveBase;
+  const img = it.img ? "assets/"+it.img+".webp" : null;
+  const wraps = minutes(end) <= minutes(it.t);
+  const dmy = d => { const [y,m,dd] = d.split("-"); return dd+"/"+m+"/"+y.slice(2); };
+  const lab = cardLabel(all, i);
+  const pct = isNow ? pctThrough(it.t, end, nowMins()) : 0;
+  return `<article class="pcard${isNow?" is-now":""}" data-card="${i}">
+    <div class="pc-img"${img?` style="background-image:url('${img}')"`:""}>${img?"":heroArt(kindOf(it))}</div>
+    <div class="pc-body">
+      <div class="pc-lab ${lab.cls}">${esc(lab.text)}</div>
+      <h2 class="pc-title">${esc(it.title)}</h2>
+      <div class="pc-time"><b>${esc(it.t)}</b> – ${esc(end)}<span class="pc-d">${esc(dmy(wraps?addDay(it.d):it.d))}</span></div>
+      ${isNow?`<div class="pc-bar"><i style="width:${pct}%"></i></div>`:""}
+    </div>
+  </article>`;
+}
+function nowMins(){ const n=new Date(); return n.getHours()*60 + n.getMinutes(); }
+
 function renderNow(){
   const now = new Date(), today = dstr(now), mins = now.getHours()*60 + now.getMinutes();
   const all = allSorted();
   const n = nowIndex(all, mins, today);
-  liveBase = n.base; spyBase = n.base; homeBase = n.base;
-  return headHtml(all, n.base, n.live, mins)
-       + `<div class="rows">${rowsInner(all, n.base, shownCount)}</div>`;
+  liveBase = n.base; homeBase = n.base;
+  return `<div class="carousel" id="carousel">` + all.map((it,i)=>cardHtml(all,i)).join("") + `</div>`;
+}
+
+/* tap a card -> a tinted info card in the middle of the page */
+function infoHtml(it){
+  const rows = [it.title, it.q, it.addr, it.zh].filter(Boolean);
+  const dmy = d => { const [y,m,dd] = d.split("-"); return dd+"/"+m+"/"+y.slice(2); };
+  const lab = it.title === (allSorted()[liveBase]||{}).title ? "Now" : shortDay(it.d);
+  return `<div class="infowrap" data-info-close>
+    <div class="info-card" data-info-stop>
+      <div class="info-head">
+        <span class="info-lab">${esc(lab)}</span>
+        <span class="info-day">${esc(dmy(it.d))}</span>
+      </div>
+      <h3 class="info-title">${esc(it.title)}</h3>
+      ${it.place?`<div class="info-place">${esc(it.place)}</div>`:""}
+      ${it.note?`<p class="info-note">${esc(it.note)}</p>`:""}
+      ${rows.length?`<div class="crows">`+rows.map(v=>
+        `<div class="cr"><span class="cr-v">${esc(v)}</span>`+
+        `<button class="cr-b" data-copy="${esc(v)}" aria-label="Copy">⧉</button></div>`).join("")+`</div>`:""}
+      ${it.q?`<div class="info-links"><a class="info-link" href="https://map.baidu.com/search/${encodeURIComponent(it.q)}" target="_blank" rel="noopener">Baidu Maps ↗</a></div>`:""}
+      <button class="info-close" data-info-x>Close</button>
+    </div>
+  </div>`;
+}
+function openInfo(it){
+  closeInfo();
+  const d = document.createElement("div");
+  d.innerHTML = infoHtml(it);
+  document.body.appendChild(d.firstElementChild);
+}
+function closeInfo(){
+  const el = document.querySelector(".infowrap");
+  if(el) el.remove();
 }
 
 /* ---- scroll-spy: the card is the info centre — it shows whichever stop the
@@ -455,14 +507,8 @@ function updateCard(base){
   if(head){ head.dataset.base = base; head.innerHTML = headInner(all, base, isLive, nowM, "now"); }
   if(nxt) nxt.innerHTML = headInner(all, base+1, false, 0, "next");
 }
-function onScroll(){
-  if(tab !== "now") return;
-  const gi = coveredBase();
-  const base = (gi == null) ? liveBase : gi;
-  if(base === spyBase) return;
-  spyBase = base;
-  updateCard(base);
-}
+/* the carousel: no sticky card, so no scroll-spy needed */
+function onScroll(){}
 
 /* infinite scroll: grow the window as the sentinel comes into view */
 let sentinelObs = null;
@@ -561,8 +607,12 @@ function paint(){
   const isHome = tab==="now";
   document.body.className = isHome ? ("tab-now kind-"+(homeKind||"landmark")) : ("tab-"+tab);
   document.documentElement.style.removeProperty("--home-img");
-  if(isHome){ lastKey = nowKey(); watchSentinel(); }
-  if(tabChanged) v.scrollTop = 0;
+  if(isHome){ lastKey = nowKey(); }
+  if(tabChanged){
+    v.scrollTop = 0;
+    const nc = document.querySelector(".pcard.is-now");
+    if(nc) nc.scrollIntoView({ block:"start" });
+  }
   lastTab = tab;
 }
 
@@ -570,6 +620,16 @@ document.querySelectorAll(".app-nav button").forEach(b=>
   b.addEventListener("click",()=>{ tab=b.dataset.tab; paint(); }));
 
 document.addEventListener("click",e=>{
+  // tap a card -> the tinted info card
+  const card=e.target.closest("[data-card]");
+  if(card && !e.target.closest("[data-copy]")){
+    const it = allSorted()[parseInt(card.dataset.card,10)];
+    if(it) openInfo(it);
+    return;
+  }
+  if(e.target.closest("[data-info-x]") || (e.target.classList && e.target.classList.contains("infowrap"))){
+    closeInfo(); return;
+  }
   const c=e.target.closest("[data-copy]");
   if(c){
     navigator.clipboard.writeText(c.dataset.copy).then(()=>{
