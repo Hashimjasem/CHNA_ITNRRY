@@ -254,14 +254,13 @@ function nowIndex(all, mins, today){
 
 /* the card's contents — time range · progress · Now + title + picture · notes.
    Swapped in place on scroll, so the sticky card always shows the covered stop. */
-/* the four copy rows: name · Chinese name · address · Chinese address */
+/* the four copy rows: name · Chinese name · address · Chinese address (values only) */
 function cardRows(it){
-  const rows = [["name", it.title], ["Chinese name", it.q], ["address", it.addr], ["Chinese address", it.zh]]
-    .filter(r => r[1]);
+  const rows = [it.title, it.q, it.addr, it.zh].filter(Boolean);
   if(!rows.length) return "";
-  return `<div class="crows">` + rows.map(([k,v]) =>
-    `<div class="cr"><span class="cr-k">${esc(k)}</span><span class="cr-v">${esc(v)}</span>` +
-    `<button class="cr-b" data-copy="${esc(v)}" aria-label="Copy ${esc(k)}">⧉</button></div>`).join("") + `</div>`;
+  return `<div class="crows">` + rows.map(v =>
+    `<div class="cr"><span class="cr-v">${esc(v)}</span>` +
+    `<button class="cr-b" data-copy="${esc(v)}" aria-label="Copy">⧉</button></div>`).join("") + `</div>`;
 }
 
 function headInner(all, base, isLive, nowM, which){
