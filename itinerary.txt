@@ -21,182 +21,182 @@
 
 
 == 2026-12-08 | Tue 8 Dec · Futian | shenzhen
-00:00-07:30 | Sleep | Luohu hotel, Sungang | Down for the night. | 中民时代广场 | img:sleep
+00:00-07:30 | Sleep | Luohu hotel, Sungang | Down for the night. | 中民时代广场 | img:sleep | addr:Anting Hotel, Room 1411, 14th Floor, Block A, Zhongmin Times Plaza, Luohu, Shenzhen | zh:广东省深圳市罗湖区中民时代广场A座14楼安廷酒店1411
 
-07:00-07:30 | Wake up | Luohu hotel, Sungang | Up and out. | 中民时代广场 | img:wakeup
+07:00-07:30 | Wake up | Luohu hotel, Sungang | Up and out. | 中民时代广场 | img:wakeup | addr:Anting Hotel, Room 1411, 14th Floor, Block A, Zhongmin Times Plaza, Luohu, Shenzhen | zh:广东省深圳市罗湖区中民时代广场A座14楼安廷酒店1411
 
-07:30-08:15 | Morning Routine | Luohu hotel, Sungang | Up, washed, out the door. | 中民时代广场  via:none | img:morningroutine
+07:30-08:15 | Morning Routine | Luohu hotel, Sungang | Up, washed, out the door. | 中民时代广场  via:none | img:morningroutine | addr:Anting Hotel, Room 1411, 14th Floor, Block A, Zhongmin Times Plaza, Luohu, Shenzhen | zh:广东省深圳市罗湖区中民时代广场A座14楼安廷酒店1411
 
-13:30-14:00 | 7-Eleven — lunch on the go | 250 m from the hotel, Sungang | Grab lunch and water before the run across to Futian. | 7-11便利店@shenzhen | km:0.25  via:walk | img:7eleven
+13:30-14:00 | 7-Eleven — lunch on the go | 250 m from the hotel, Sungang | Grab lunch and water before the run across to Futian. | 7-11便利店@shenzhen | km:0.25  via:walk | img:7eleven | addr:7-Eleven, 2008-9 Sungang East Rd, Luohu, Shenzhen | zh:深圳市罗湖区笋岗东路2008-9号
 
-14:30-16:00 | Huaqiangbei electronics market | Futian | GPU repair drop-off here — expect ¥150–700, done same/next day. | 华强北
+14:30-16:00 | Huaqiangbei electronics market | Futian | GPU repair drop-off here — expect ¥150–700, done same/next day. | 华强北 | addr:Huaqiangbei Pedestrian Street, Huaqiangbei Rd, Futian, Shenzhen | zh:深圳市福田区华强北路（华强北步行街）
 
-16:00-16:45 | Retro cameras & CCDs — Modern Window Digital Plaza | Huaqiangbei, beside metro Exit E2 | A multi-floor camera market — floors 2–3 are mostly CCD compacts; test before you buy. The vintage pick of Huaqiangbei. | 现代之窗数码广场 #vintage  via:walk
+16:00-16:45 | Retro cameras & CCDs — Modern Window Digital Plaza | Huaqiangbei, beside metro Exit E2 | A multi-floor camera market — floors 2–3 are mostly CCD compacts; test before you buy. The vintage pick of Huaqiangbei. | 现代之窗数码广场 #vintage  via:walk | addr:Modern Window Digital Plaza, 1080 Huaqiangbei Rd, Futian, Shenzhen | zh:深圳市福田区华强北路1080号现代之窗数码广场
 
-17:15-18:15 | Shenzhen Museum | Civic Centre, Futian | City history. Free, closed Mondays. | 深圳博物馆 #anchor
+17:15-18:15 | Shenzhen Museum | Civic Centre, Futian | City history. Free, closed Mondays. | 深圳博物馆 #anchor | addr:Shenzhen Museum, Block A, Civic Centre, Fuzhong Rd, Futian, Shenzhen | zh:深圳市福田区福中路市民中心A区
 
-18:30-19:15 | One Avenue — the stroll | Futian | Open-air mall along the 800 m central street. | 卓悦中心 #anchor
+18:30-19:15 | One Avenue — the stroll | Futian | Open-air mall along the 800 m central street. | 卓悦中心 #anchor | addr:One Avenue, 348 Fuhua 1st Rd, Futian, Shenzhen | zh:深圳市福田区福华一路348号卓悦中心
 
-19:15-20:15 | Dinner — on One Avenue | Futian | 100+ restaurants on the avenue — judge by ingredients; halal not verified here. | 卓悦中心 | img:chinesefood
+19:15-20:15 | Dinner — on One Avenue | Futian | 100+ restaurants on the avenue — judge by ingredients; halal not verified here. | 卓悦中心 | img:chinesefood | addr:One Avenue, 348 Fuhua 1st Rd, Futian, Shenzhen | zh:深圳市福田区福华一路348号卓悦中心
 
-20:15-21:00 | One Avenue — after dark | Futian | The avenue lights up, and the LED towers around it are the night-photo shot. | 卓悦中心
+20:15-21:00 | One Avenue — after dark | Futian | The avenue lights up, and the LED towers around it are the night-photo shot. | 卓悦中心 | addr:One Avenue, 348 Fuhua 1st Rd, Futian, Shenzhen | zh:深圳市福田区福华一路348号卓悦中心
 
-21:15-22:00 | Lianhuashan Park — the night view | Futian | Summit over the CBD, free. Wrapping up the night. | 莲花山公园 #anchor
+21:15-22:00 | Lianhuashan Park — the night view | Futian | Summit over the CBD, free. Wrapping up the night. | 莲花山公园 #anchor | addr:Lianhuashan Park, 6030 Hongli Rd, Futian, Shenzhen | zh:深圳市福田区红荔路6030号莲花山公园
 
-22:15-23:00 | Night-market wander | Dongmen, Luohu | The stalls run late and it is 1.3 km from the hotel. | 东门步行街
+22:15-23:00 | Night-market wander | Dongmen, Luohu | The stalls run late and it is 1.3 km from the hotel. | 东门步行街 | addr:Dongmen Pedestrian Street, Dongmen Middle Rd, Luohu, Shenzhen | zh:深圳市罗湖区东门中路东门步行街
 
-23:00-23:20 | Back to the hotel | Sungang, Luohu | via:didi
+23:00-23:20 | Back to the hotel | Sungang, Luohu | via:didi | img:hotelshnzn | addr:Anting Hotel, Room 1411, 14th Floor, Block A, Zhongmin Times Plaza, Luohu, Shenzhen | zh:广东省深圳市罗湖区中民时代广场A座14楼安廷酒店1411
 
-23:20-23:50 | Night routine | Luohu hotel, Sungang | Wash, pack for tomorrow, bed. | 中民时代广场  via:none | img:nightroutine
+23:20-23:50 | Night routine | Luohu hotel, Sungang | Wash, pack for tomorrow, bed. | 中民时代广场  via:none | img:nightroutine | addr:Anting Hotel, Room 1411, 14th Floor, Block A, Zhongmin Times Plaza, Luohu, Shenzhen | zh:广东省深圳市罗湖区中民时代广场A座14楼安廷酒店1411
 
-23:50 | Sleep | Sungang, Luohu | Lights out. | 中民时代广场 | img:sleep  via:none
+23:50 | Sleep | Sungang, Luohu | Lights out. | 中民时代广场 | img:sleep  via:none | addr:Anting Hotel, Room 1411, 14th Floor, Block A, Zhongmin Times Plaza, Luohu, Shenzhen | zh:广东省深圳市罗湖区中民时代广场A座14楼安廷酒店1411
 
 
 == 2026-12-09 | Wed 9 Dec · Nanshan | shenzhen
-08:45-09:30 | Morning Routine | Luohu hotel, Sungang | Up, washed, out the door. | 中民时代广场  via:none | img:morningroutine
+09:00-10:00 | Wake up & freshen up | Luohu hotel, Sungang | A slower start — 60 minutes to get ready. | 中民时代广场  via:none | img:wakeup | addr:Anting Hotel, Room 1411, 14th Floor, Block A, Zhongmin Times Plaza, Luohu, Shenzhen | zh:广东省深圳市罗湖区中民时代广场A座14楼安廷酒店1411
 
-08:15-08:45 | Wake up | Luohu hotel, Sungang | Up and out. | 中民时代广场  via:none | img:wakeup
+10:00-10:30 | Luckin Coffee — downstairs | By the hotel, Luohu | A coffee before the run across town. | 瑞幸咖啡 | img:luckin  km:0.1  via:walk | addr:Anting Hotel, Room 1411, 14th Floor, Block A, Zhongmin Times Plaza, Luohu, Shenzhen | zh:广东省深圳市罗湖区中民时代广场A座14楼安廷酒店1411
 
-09:30-12:30 | Splendid China Folk Village | Nanshan / OCT | Miniature China — the theme park for this day. | 锦绣中华
+11:00-11:45 | OK Brisket & Sandwich | Modern Window annex, Huaqiangbei | Halal brisket and sandwiches — opens 11:00. First stop of the day. | OK牛·Brisket&Sandwich 华强北 | img:okbrisket  #halal | addr:Modern Window, 1080 Huaqiangbei Rd, Futian | zh:深圳市福田区华强北路1080号现代之窗
 
-12:30-13:30 | Lunch | OCT area |  | 华侨城 | img:chinesefood
+12:40-14:00 | ZZER 只二 — vintage & luxury bags | Poly Cultural Plaza C L2, Houhai | A 2,000 m² self-service consignment warehouse — bags, shoes, jewellery, watches. Scan-to-price app, no staff trailing you. | ZZER只二透明仓 保利文化广场C区L2 | img:zzer  #vintage  #anchor | addr:Poly Cultural Plaza Zone C L2, 4 Wenxin 6th Rd, Nanshan | zh:深圳市南山区文心六路4号保利文化广场C区L2
 
-14:00-15:30 | Nantou Ancient City | Nanshan | Restored old town — plus a 中古 / vintage-shop cluster in the lanes. | 南头古城 #vintage #anchor | img:oldchina
+14:10-15:40 | Shenzhen Talent Park | Houhai, Nanshan | Waterfront, skyline reflections. Free. A walk — bikes aren't allowed inside. | 人才公园 | img:talentpark #anchor | addr:3329 Keyuan South Rd, Nanshan | zh:深圳市南山区粤海街道科苑南路3329号
 
-16:00-17:00 | Old Paradise bookstore, OCT Loft | 华侨城创意园北区A5栋 | Second-hand books, tapes and vinyl in the art district. | 旧天堂书店 #vintage
+15:55-17:25 | Nantou Ancient City | Nanshan | Restored old town — plus a 中古 / vintage-shop cluster in the lanes. | 南头古城 #vintage #anchor | img:nantou | addr:Nantou Old Town, Shennan Blvd × Nanxin Rd, Nanshan | zh:深圳市南山区南头街道深南大道与南新路交界北侧
 
-17:00-18:30 | Shenzhen Talent Park | Shenzhen Bay, Nanshan | Waterfront, skyline views. Free. | 人才公园 #anchor
+17:40-18:20 | MixC World | Nanshan | Mall + dining + the Bay area. The inflatable elephant hangs off the facade. | 万象天地 #anchor | img:mixc | addr:9668 Shennan Blvd, Nanshan | zh:深圳市南山区深南大道9668号
 
-18:30-19:30 | MixC World | Nanshan | Mall + dining + the Bay area. | 万象天地 #anchor
+18:20-18:55 | Haus Nowhere | Inside MixC World | Gentle Monster's retail-art space — the sculpture is the draw. | 万象天地 HAUS NOWHERE | img:haus | addr:inside MixC World, 9668 Shennan Blvd, Nanshan | zh:深圳市南山区深南大道9668号万象天地
 
-19:30-20:30 | Dinner — 1001 Western Region @ OCT Harbour | OCT Harbour, Nanshan | Halal Uyghur; waterfront. | 欢乐海岸 #halal | img:chinesefood
+19:10-20:40 | Dinner — 1001 Western Region | Coast City 5F, Houhai | Xinjiang halal (1001西域). Lunch 11:00-14:00, dinner 17:00-22:00. | 海岸城购物中心 5楼 #halal | img:uyghur | addr:Coast City Shopping Centre 5F, unit 501-8 (above the cinema), 33 Wenxin 5th Rd, Nanshan | zh:广东省深圳市南山区粤海街道文心五路33号海岸城购物中心5楼501-8号（海岸影城楼上）
 
-21:00-22:30 | OCT Loft by night | Nanshan | You were here at 16:00 — bars and galleries after dark, a different place. | 华侨城创意园
+20:55-22:15 | Shenzhen Bay Park — the greenway | Shenzhen Bay, Nanshan | The 15 km coastal greenway, lit skyline after dark. | 深圳湾公园 | img:shenzhenbay #anchor | addr:Shenzhen Bay Park, Binhai Blvd, Nanshan | zh:深圳市南山区滨海大道深圳湾公园
 
-22:30-23:15 | Back to the hotel | Sungang, Luohu | via:didi
+22:30-23:15 | Back to the hotel | Sungang, Luohu | via:didi | img:hotelshnzn | addr:Anting Hotel, Room 1411, 14th Floor, Block A, Zhongmin Times Plaza, Luohu, Shenzhen | zh:广东省深圳市罗湖区中民时代广场A座14楼安廷酒店1411
 
-23:15-23:45 | Night routine | Luohu hotel, Sungang | Wash, pack for tomorrow, bed. | 中民时代广场  via:none | img:nightroutine
+23:15-23:45 | Night routine | Luohu hotel, Sungang | Wash, pack for tomorrow, bed. | 中民时代广场  via:none | img:nightroutine | addr:Anting Hotel, Room 1411, 14th Floor, Block A, Zhongmin Times Plaza, Luohu, Shenzhen | zh:广东省深圳市罗湖区中民时代广场A座14楼安廷酒店1411
 
-23:45 | Sleep | Sungang, Luohu | Lights out. | 中民时代广场 | img:sleep  via:none
+23:45 | Sleep | Sungang, Luohu | Lights out. | 中民时代广场 | img:sleep  via:none | addr:Anting Hotel, Room 1411, 14th Floor, Block A, Zhongmin Times Plaza, Luohu, Shenzhen | zh:广东省深圳市罗湖区中民时代广场A座14楼安廷酒店1411
 
 
 == 2026-12-10 | Thu 10 Dec · Hong Kong #1 (antiques) | shenzhen
-06:00-06:45 | Morning Routine | Luohu hotel, Sungang | Up, washed, out the door. | 中民时代广场  via:none | img:morningroutine
+06:00-06:45 | Morning Routine | Luohu hotel, Sungang | Up, washed, out the door. | 中民时代广场  via:none | img:morningroutine | addr:Anting Hotel, Room 1411, 14th Floor, Block A, Zhongmin Times Plaza, Luohu, Shenzhen | zh:广东省深圳市罗湖区中民时代广场A座14楼安廷酒店1411
 
-05:30-06:00 | Wake up | Luohu hotel, Sungang | Up and out. | 中民时代广场  via:none | img:wakeup
+05:30-06:00 | Wake up | Luohu hotel, Sungang | Up and out. | 中民时代广场  via:none | img:wakeup | addr:Anting Hotel, Room 1411, 14th Floor, Block A, Zhongmin Times Plaza, Luohu, Shenzhen | zh:广东省深圳市罗湖区中民时代广场A座14楼安廷酒店1411
 
 06:45 | Didi to Luohu port | Luohu, Shenzhen | Port open 06:30–24:00. | 罗湖口岸 #hk | img:drive  #hop via:didi
 
-07:00-07:15 | Buy tickets at Lo Wu | Lo Wu, Shenzhen | Ticket machines and the booth are before the gates — Octopus card or a single journey. | gm:Lo Wu Control Point  via:none | img:traintickets
+07:00-07:15 | Buy tickets at Lo Wu | Lo Wu, Shenzhen | Ticket machines and the booth are before the gates — Octopus card or a single journey. | gm:Lo Wu Control Point  via:none | img:traintickets | addr:Lo Wu Control Point, Lo Wu Station, North District, New Territories, HK | zh:香港新界北區羅湖羅湖站（羅湖管制站）
 
-07:15-08:15 | Cross into Hong Kong (Lo Wu) | Shenzhen → Hong Kong | ~45–55 min, HK$52.20. Passport only — no visa needed. | gm:Lo Wu Control Point #hk  #hop via:train
+07:15-08:15 | Cross into Hong Kong (Lo Wu) | Shenzhen → Hong Kong | ~45–55 min, HK$52.20. Passport only — no visa needed. | gm:Lo Wu Control Point #hk  #hop via:train | addr:Lo Wu Control Point, Lo Wu Station, North District, New Territories, HK | zh:香港新界北區羅湖羅湖站（羅湖管制站）
 
-08:30-09:30 | Tsim Sha Tsui | Kowloon | Harbourfront, museums. | gm:Tsim Sha Tsui #hk
+08:30-09:30 | Tsim Sha Tsui | Kowloon | Harbourfront, museums. | gm:Tsim Sha Tsui #hk | addr:Tsim Sha Tsui, Yau Tsim Mong, Kowloon, HK | zh:香港九龍油尖旺區尖沙咀
 
-09:30 | Star Ferry → Central | TST Pier | The classic crossing; the cheapest harbour cruise there is. | gm:Star Ferry Tsim Sha Tsui #hk  #hop via:ferry
+09:30 | Star Ferry → Central | TST Pier | The classic crossing; the cheapest harbour cruise there is. | gm:Star Ferry Tsim Sha Tsui #hk  #hop via:ferry | addr:Tsim Sha Tsui, Yau Tsim Mong, Kowloon, HK | zh:香港九龍油尖旺區尖沙咀
 
-10:00-10:40 | Central | Hong Kong Island | Mid-Levels escalator, IFC, harbour views. | gm:Central Hong Kong #hk
+10:00-10:40 | Central | Hong Kong Island | Mid-Levels escalator, IFC, harbour views. | gm:Central Hong Kong #hk | addr:Central, Hong Kong Island, HK | zh:香港中環
 
-10:40-11:00 | IFC mall + harbour view | Central, Hong Kong Island | Roof garden over the harbour. | gm:IFC Mall Hong Kong #hk  via:walk
+10:40-11:00 | IFC mall + harbour view | Central, Hong Kong Island | Roof garden over the harbour. | gm:IFC Mall Hong Kong #hk  via:walk | addr:ifc mall, 8 Finance St, Central, HK | zh:香港中環金融街8號國際金融中心商場
 
-11:00-12:30 | Antiques — Hollywood Road + Cat Street | Sheung Wan / Central | THE antique row: 荷李活道 + 摩罗上街 (Cat Street). Curios, jade, old cameras, Mao-era goods. Shops ~11:00–18:00, many shut Sunday. | gm:Hollywood Road Sheung Wan #hk #vintage  via:walk
+11:00-12:30 | Antiques — Hollywood Road + Cat Street | Sheung Wan / Central | THE antique row: 荷李活道 + 摩罗上街 (Cat Street). Curios, jade, old cameras, Mao-era goods. Shops ~11:00–18:00, many shut Sunday. | gm:Hollywood Road Sheung Wan #hk #vintage  via:walk | addr:Central, Hong Kong Island, HK | zh:香港中環
 
-13:00-14:00 | Lunch | Sheung Wan |  | gm:Sheung Wan #hk | img:chinesefood  via:walk
+13:00-14:00 | Lunch | Sheung Wan |  | gm:Sheung Wan #hk | img:chinesefood  via:walk | addr:Sheung Wan, Central & Western District, Hong Kong Island, HK | zh:香港上環
 
-14:30-16:00 | Mong Kok — vintage + shopping | Kowloon | 古着 boutiques (Fa Yuen St + upstairs shops) plus the Ladies' Market. | gm:Mong Kok #hk #vintage
+14:30-16:00 | Mong Kok — vintage + shopping | Kowloon | 古着 boutiques (Fa Yuen St + upstairs shops) plus the Ladies' Market. | gm:Mong Kok #hk #vintage | addr:Mong Kok, Yau Tsim Mong, Kowloon, HK | zh:香港九龍旺角
 
-18:00-19:00 | Dinner | Kowloon | Judged on ingredients — halal options in TST / Kowloon. | gm:Mong Kok #hk | img:chinesefood
+18:00-19:00 | Dinner | Kowloon | Judged on ingredients — halal options in TST / Kowloon. | gm:Mong Kok #hk | img:chinesefood | addr:Mong Kok, Yau Tsim Mong, Kowloon, HK | zh:香港九龍旺角
 
 19:30 | Return to Shenzhen via Luohu port | Hong Kong → Shenzhen | Port closes 24:00. | 罗湖口岸 #hk  #hop via:train
 
 20:00-21:30 | Late supper | Luohu | Back over the border; eat once you are through. | 罗湖
 
-21:30-22:30 | Back to the hotel | Sungang, Luohu | via:didi
+21:30-22:30 | Back to the hotel | Sungang, Luohu | via:didi | img:hotelshnzn | addr:Anting Hotel, Room 1411, 14th Floor, Block A, Zhongmin Times Plaza, Luohu, Shenzhen | zh:广东省深圳市罗湖区中民时代广场A座14楼安廷酒店1411
 
-22:30-23:00 | Night routine | Luohu hotel, Sungang | Wash, pack for tomorrow, bed. | 中民时代广场  via:none | img:nightroutine
+22:30-23:00 | Night routine | Luohu hotel, Sungang | Wash, pack for tomorrow, bed. | 中民时代广场  via:none | img:nightroutine | addr:Anting Hotel, Room 1411, 14th Floor, Block A, Zhongmin Times Plaza, Luohu, Shenzhen | zh:广东省深圳市罗湖区中民时代广场A座14楼安廷酒店1411
 
-23:00 | Sleep | Sungang, Luohu | Lights out. | 中民时代广场 | img:sleep  via:none
+23:00 | Sleep | Sungang, Luohu | Lights out. | 中民时代广场 | img:sleep  via:none | addr:Anting Hotel, Room 1411, 14th Floor, Block A, Zhongmin Times Plaza, Luohu, Shenzhen | zh:广东省深圳市罗湖区中民时代广场A座14楼安廷酒店1411
 
 
 == 2026-12-11 | Fri 11 Dec · Lantau: Ngong Ping + Disney | shenzhen
-06:15-07:00 | Morning Routine | Luohu hotel, Sungang | Up, washed, out the door. | 中民时代广场  via:none | img:morningroutine
+06:15-07:00 | Morning Routine | Luohu hotel, Sungang | Up, washed, out the door. | 中民时代广场  via:none | img:morningroutine | addr:Anting Hotel, Room 1411, 14th Floor, Block A, Zhongmin Times Plaza, Luohu, Shenzhen | zh:广东省深圳市罗湖区中民时代广场A座14楼安廷酒店1411
 
-05:45-06:15 | Wake up | Luohu hotel, Sungang | Up and out. | 中民时代广场  via:none | img:wakeup
+05:45-06:15 | Wake up | Luohu hotel, Sungang | Up and out. | 中民时代广场  via:none | img:wakeup | addr:Anting Hotel, Room 1411, 14th Floor, Block A, Zhongmin Times Plaza, Luohu, Shenzhen | zh:广东省深圳市罗湖区中民时代广场A座14楼安廷酒店1411
 
-07:00 | HSR: Futian → West Kowloon | Shenzhen → Hong Kong | ~14 min, ¥68. Book ahead — peak trains sell out. | gm:West Kowloon Station #hk | img:bullettrain  #hop via:train
+07:00 | HSR: Futian → West Kowloon | Shenzhen → Hong Kong | ~14 min, ¥68. Book ahead — peak trains sell out. | gm:West Kowloon Station #hk | img:bullettrain  #hop via:train | addr:West Kowloon Station, 3 Austin Rd West, TST, Kowloon, HK | zh:香港九龍尖沙咀柯士甸道西3號西九龍站
 
-09:00 | To Tung Chung | West Kowloon → Tung Chung | ~30 min. Buy Ngong Ping 360 tickets online first — the cable-car queue is the time sink. | gm:Tung Chung Station #hk  #hop via:train
+09:00 | To Tung Chung | West Kowloon → Tung Chung | ~30 min. Buy Ngong Ping 360 tickets online first — the cable-car queue is the time sink. | gm:Tung Chung Station #hk  #hop via:train | addr:West Kowloon Station, 3 Austin Rd West, TST, Kowloon, HK | zh:香港九龍尖沙咀柯士甸道西3號西九龍站
 
-10:00-11:30 | Ngong Ping 360 cable car + Big Buddha | Tung Chung → Ngong Ping | A quick raid — up, Buddha, monastery, back down; be off the plateau by 13:00. ~HK$295 return / HK$365 crystal; opens 10:00 weekdays. WEATHER: the cable car suspends in rainstorm, thunderstorm, lightning or high wind — today's forecast is showery. Fallback: Lantau Bus 23 from Tung Chung still reaches the Buddha. | gm:Ngong Ping 360 Tung Chung #hk #anchor | img:cablecar
+10:00-11:30 | Ngong Ping 360 cable car + Big Buddha | Tung Chung → Ngong Ping | A quick raid — up, Buddha, monastery, back down; be off the plateau by 13:00. ~HK$295 return / HK$365 crystal; opens 10:00 weekdays. WEATHER: the cable car suspends in rainstorm, thunderstorm, lightning or high wind — today's forecast is showery. Fallback: Lantau Bus 23 from Tung Chung still reaches the Buddha. | gm:Ngong Ping 360 Tung Chung #hk #anchor | img:cablecar | addr:Ngong Ping 360 Tung Chung Terminal, 11 Tat Tung Rd, Lantau, HK | zh:香港大嶼山東涌達東路11號東涌纜車站
 
-13:30 | Back to Tung Chung, then HSR to Futian | Ngong Ping → Shenzhen | ~4 hours in Hong Kong door to door. Back in Shenzhen by mid-afternoon. | gm:West Kowloon Station #hk  #hop via:train
+13:30 | Back to Tung Chung, then HSR to Futian | Ngong Ping → Shenzhen | ~4 hours in Hong Kong door to door. Back in Shenzhen by mid-afternoon. | gm:West Kowloon Station #hk  #hop via:train | addr:West Kowloon Station, 3 Austin Rd West, TST, Kowloon, HK | zh:香港九龍尖沙咀柯士甸道西3號西九龍站
 
-15:30-17:30 | Zhongshuge bookstore + Bay Glory ferris wheel | OH Bay, Bao'an, Shenzhen | Freed by parking Disney AND by cutting Hong Kong to a morning. The photogenic mirrored-ceiling bookstore plus the waterfront wheel. ~40 min from Futian by Didi. | 欢乐港湾 #anchor
+15:30-17:30 | Zhongshuge bookstore + Bay Glory ferris wheel | OH Bay, Bao'an, Shenzhen | Freed by parking Disney AND by cutting Hong Kong to a morning. The photogenic mirrored-ceiling bookstore plus the waterfront wheel. ~40 min from Futian by Didi. | 欢乐港湾 #anchor | addr:Zhongshuge, Shop L1-021 OH Bay East, 1 Haifu Rd, Bao'an, Shenzhen | zh:深圳市宝安区新安街道海府路1号华侨城欢乐港湾东L1-021
 
-19:30-20:30 | Dinner — back in Luohu | Wenjin Rd, Luohu | Halal, on the way home from Bao'an. | 穆斯林宾馆清真餐厅 #halal | img:chinesefood
+19:30-20:30 | Dinner — back in Luohu | Wenjin Rd, Luohu | Halal, on the way home from Bao'an. | 穆斯林宾馆清真餐厅 #halal | img:chinesefood | addr:Changi T1 L3 unit 03-53 / T2 L3 COOK HOUSE | zh:新加坡樟宜机场T1 3楼03-53号 / T2 3楼美食广场
 
-21:00-22:30 | OH Bay waterfront at sunset | Bao'an | The wheel and the waterfront on golden hour, right after Zhongshuge. | 欢乐港湾
+21:00-22:30 | OH Bay waterfront at sunset | Bao'an | The wheel and the waterfront on golden hour, right after Zhongshuge. | 欢乐港湾 | addr:Zhongshuge, Shop L1-021 OH Bay East, 1 Haifu Rd, Bao'an, Shenzhen | zh:深圳市宝安区新安街道海府路1号华侨城欢乐港湾东L1-021
 
-22:30-23:15 | Back to the hotel | Sungang, Luohu | via:didi
+22:30-23:15 | Back to the hotel | Sungang, Luohu | via:didi | img:hotelshnzn | addr:Anting Hotel, Room 1411, 14th Floor, Block A, Zhongmin Times Plaza, Luohu, Shenzhen | zh:广东省深圳市罗湖区中民时代广场A座14楼安廷酒店1411
 
-23:15-23:45 | Night routine | Luohu hotel, Sungang | Wash, pack for tomorrow, bed. | 中民时代广场  via:none | img:nightroutine
+23:15-23:45 | Night routine | Luohu hotel, Sungang | Wash, pack for tomorrow, bed. | 中民时代广场  via:none | img:nightroutine | addr:Anting Hotel, Room 1411, 14th Floor, Block A, Zhongmin Times Plaza, Luohu, Shenzhen | zh:广东省深圳市罗湖区中民时代广场A座14楼安廷酒店1411
 
-23:45 | Sleep | Sungang, Luohu | Lights out. | 中民时代广场 | img:sleep  via:none
+23:45 | Sleep | Sungang, Luohu | Lights out. | 中民时代广场 | img:sleep  via:none | addr:Anting Hotel, Room 1411, 14th Floor, Block A, Zhongmin Times Plaza, Luohu, Shenzhen | zh:广东省深圳市罗湖区中民时代广场A座14楼安廷酒店1411
 
 
 == 2026-12-12 | Sat 12 Dec · Yunhai Angel Bay (Dapeng) | shenzhen
-08:15-09:00 | Morning Routine | Luohu hotel, Sungang | Up, washed, out the door. | 中民时代广场  via:none | img:morningroutine
+08:15-09:00 | Morning Routine | Luohu hotel, Sungang | Up, washed, out the door. | 中民时代广场  via:none | img:morningroutine | addr:Anting Hotel, Room 1411, 14th Floor, Block A, Zhongmin Times Plaza, Luohu, Shenzhen | zh:广东省深圳市罗湖区中民时代广场A座14楼安廷酒店1411
 
-07:45-08:15 | Wake up | Luohu hotel, Sungang | Up and out. | 中民时代广场  via:none | img:wakeup
+07:45-08:15 | Wake up | Luohu hotel, Sungang | Up and out. | 中民时代广场  via:none | img:wakeup | addr:Anting Hotel, Room 1411, 14th Floor, Block A, Zhongmin Times Plaza, Luohu, Shenzhen | zh:广东省深圳市罗湖区中民时代广场A座14楼安廷酒店1411
 
-09:00-11:30 | Didi to Yunhai Angel Bay | Luohu → Dapeng New District | ~1½–2 h each way — the long haul of the trip. Beach is free and normally walk-in; on busy weekends the resort has run a booking cap (~1,000/day) via the "云海天使湾" mini-program — check it the day before. This is a Saturday. | 云海天使湾 | img:drive  #hop via:didi
+09:00-11:30 | Didi to Yunhai Angel Bay | Luohu → Dapeng New District | ~1½–2 h each way — the long haul of the trip. Beach is free and normally walk-in; on busy weekends the resort has run a booking cap (~1,000/day) via the "云海天使湾" mini-program — check it the day before. This is a Saturday. | 云海天使湾 | img:drive  #hop via:didi | addr:Yunhai Angel Bay, Jinsha West Rd, Dapeng New District, Shenzhen | zh:深圳市大鹏新区金沙西路云海天使湾
 
-11:30-15:00 | Yunhai Angel Bay | Yunhai Resort, Jinsha West Rd, Dapeng | Free beach. Capsule train ¥15/¥25, 09:00–20:30 — ~5 min, SUSPENDED IN RAIN. Deer lawn, ocean swing, white stairs, cliff boardwalk. WEATHER: showers are forecast and a stopped train plus a grey sea kills the point of the trip — decide on the morning. | 云海天使湾 #anchor
+11:30-15:00 | Yunhai Angel Bay | Yunhai Resort, Jinsha West Rd, Dapeng | Free beach. Capsule train ¥15/¥25, 09:00–20:30 — ~5 min, SUSPENDED IN RAIN. Deer lawn, ocean swing, white stairs, cliff boardwalk. WEATHER: showers are forecast and a stopped train plus a grey sea kills the point of the trip — decide on the morning. | 云海天使湾 #anchor | addr:Yunhai Angel Bay, Jinsha West Rd, Dapeng New District, Shenzhen | zh:深圳市大鹏新区金沙西路云海天使湾
 
-16:00 | Golden hour at the bay | Angel Beach / cliff boardwalk | 16:00–19:00 is the light — the "orange sea" sunset is the whole reason to come this far.  via:walk
+16:00 | Golden hour at the bay | Angel Beach / cliff boardwalk | 16:00–19:00 is the light — the "orange sea" sunset is the whole reason to come this far.  via:walk | addr:Yunhai Angel Bay, Jinsha West Rd, Dapeng New District, Shenzhen | zh:深圳市大鹏新区金沙西路云海天使湾
 
-18:00-19:00 | TBC — RAIN SWAP: stay in Shenzhen | Futian / Nanshan | If it is wet, skip the 4-hour round trip entirely. Shenzhen Museum, MOCAUP, Huaqiangbei and the malls are all indoors and rain-proof, and you already have them as anchors. | 深圳博物馆 #tbc
+18:00-19:00 | TBC — RAIN SWAP: stay in Shenzhen | Futian / Nanshan | If it is wet, skip the 4-hour round trip entirely. Shenzhen Museum, MOCAUP, Huaqiangbei and the malls are all indoors and rain-proof, and you already have them as anchors. | 深圳博物馆 #tbc | addr:Shenzhen Museum, Block A, Civic Centre, Fuzhong Rd, Futian, Shenzhen | zh:深圳市福田区福中路市民中心A区
 
 19:30 | Didi back to Luohu | Dapeng → Luohu | ~1½–2 h. Eat once you're back. | 罗湖  #hop via:didi
 
-21:00-22:00 | Dinner — Shenzhen Muslim Hotel Restaurant | Wenjin Rd, Luohu | Halal. ~¥150–260 for two. | 穆斯林宾馆清真餐厅 #halal | img:chinesefood
+21:00-22:00 | Dinner — Shenzhen Muslim Hotel Restaurant | Wenjin Rd, Luohu | Halal. ~¥150–260 for two. | 穆斯林宾馆清真餐厅 #halal | img:chinesefood | addr:Shenzhen Muslim Hotel Restaurant, 2F Muslim Hotel, 2013 Wenjin South Rd, Luohu, Shenzhen | zh:深圳市罗湖区文锦南路2013号穆斯林宾馆2楼
 
 
-22:00-22:30 | Back to the hotel | Luohu hotel, Sungang | | 中民时代广场  via:didi
+22:00-22:30 | Back to the hotel | Luohu hotel, Sungang | | 中民时代广场  via:didi | img:hotelshnzn | addr:Anting Hotel, Room 1411, 14th Floor, Block A, Zhongmin Times Plaza, Luohu, Shenzhen | zh:广东省深圳市罗湖区中民时代广场A座14楼安廷酒店1411
 
-22:30-23:00 | Night routine | Luohu hotel, Sungang | Wash, pack for tomorrow, bed. | 中民时代广场  via:none | img:nightroutine
+22:30-23:00 | Night routine | Luohu hotel, Sungang | Wash, pack for tomorrow, bed. | 中民时代广场  via:none | img:nightroutine | addr:Anting Hotel, Room 1411, 14th Floor, Block A, Zhongmin Times Plaza, Luohu, Shenzhen | zh:广东省深圳市罗湖区中民时代广场A座14楼安廷酒店1411
 
-23:00 | Sleep | Sungang, Luohu | Lights out. | 中民时代广场 | img:sleep  via:none
+23:00 | Sleep | Sungang, Luohu | Lights out. | 中民时代广场 | img:sleep  via:none | addr:Anting Hotel, Room 1411, 14th Floor, Block A, Zhongmin Times Plaza, Luohu, Shenzhen | zh:广东省深圳市罗湖区中民时代广场A座14楼安廷酒店1411
 
 
 == 2026-12-13 | Sun 13 Dec · Luohu → Guangzhou | guangzhou
-08:15-09:00 | Morning Routine | Luohu hotel, Sungang | Up, washed, out the door. | 中民时代广场  via:none | img:morningroutine
+08:15-09:00 | Morning Routine | Luohu hotel, Sungang | Up, washed, out the door. | 中民时代广场  via:none | img:morningroutine | addr:Anting Hotel, Room 1411, 14th Floor, Block A, Zhongmin Times Plaza, Luohu, Shenzhen | zh:广东省深圳市罗湖区中民时代广场A座14楼安廷酒店1411
 
-07:45-08:15 | Wake up | Luohu hotel, Sungang | Up and out. | 中民时代广场  via:none | img:wakeup
+07:45-08:15 | Wake up | Luohu hotel, Sungang | Up and out. | 中民时代广场  via:none | img:wakeup | addr:Anting Hotel, Room 1411, 14th Floor, Block A, Zhongmin Times Plaza, Luohu, Shenzhen | zh:广东省深圳市罗湖区中民时代广场A座14楼安廷酒店1411
 
-09:00-10:30 | Antique flea — Shenzhen Antiques City | 罗湖区新秀路168号 | The city's only real antique market; weekend flea at the south gate (~10:00–17:00). Ceramics, jade, coins, calligraphy. | 深圳古玩城 #vintage @shenzhen
+09:00-10:30 | Antique flea — Shenzhen Antiques City | 罗湖区新秀路168号 | The city's only real antique market; weekend flea at the south gate (~10:00–17:00). Ceramics, jade, coins, calligraphy. | 深圳古玩城 #vintage @shenzhen | addr:Shenzhen Antiques City, 168 Xinxiu Rd, Luohu, Shenzhen | zh:深圳市罗湖区新秀路168号
 
-11:00-12:00 | Dongmen — last shopping | Dongmen, Luohu |  | 东门步行街@shenzhen #anchor
+11:00-12:00 | Dongmen — last shopping | Dongmen, Luohu |  | 东门步行街@shenzhen #anchor | addr:Dongmen Pedestrian Street, Dongmen Middle Rd, Luohu, Shenzhen | zh:深圳市罗湖区东门中路东门步行街
 
-12:00-13:00 | Halal lunch near hotel | Luohu |  | 穆斯林宾馆清真餐厅@shenzhen #halal | img:chinesefood
+12:00-13:00 | Halal lunch near hotel | Luohu |  | 穆斯林宾馆清真餐厅@shenzhen #halal | img:chinesefood | addr:Shenzhen Muslim Hotel Restaurant, 2F Muslim Hotel, 2013 Wenjin South Rd, Luohu, Shenzhen | zh:深圳市罗湖区文锦南路2013号穆斯林宾馆2楼
 
-13:55-14:20 | Check out — Shenzhen hotel | Sungang, Luohu
+13:55-14:20 | Check out — Shenzhen hotel | Sungang, Luohu | addr:Anting Hotel, Room 1411, 14F Block A, Zhongmin Times Plaza, 3012 Sungang East Rd, Luohu, Shenzhen | zh:广东省深圳市罗湖区笋岗东路3012号中民时代广场A座14楼安廷酒店1411
 
 14:20 | Didi to Futian station | Luohu → Futian | ~20 min. | 福田站@shenzhen | img:drive  #hop via:didi
 
-14:45 | G-train → Guangzhou South | Shenzhen → Guangzhou | ~35 min. Confirm your train leaves from Futian. | 广州南站 | img:bullettrain  #hop via:train
+14:45 | G-train → Guangzhou South | Shenzhen → Guangzhou | ~35 min. Confirm your train leaves from Futian. | 广州南站 | img:bullettrain  #hop via:train | addr:Guangzhou South Railway Station, 133 Nanzhan South Rd, Panyu, Guangzhou | zh:广州市番禺区石壁街道南站南路133号
 
-15:30-16:00 | Arrive Guangzhou South | Panyu, Guangzhou |  | 广州南站
+15:30-16:00 | Arrive Guangzhou South | Panyu, Guangzhou |  | 广州南站 | addr:Guangzhou South Railway Station, 133 Nanzhan South Rd, Panyu, Guangzhou | zh:广州市番禺区石壁街道南站南路133号
 
-16:00-17:30 | TBC — Baomo Garden + Shawan Ancient Town | Shawan, Panyu | ~25 min from Guangzhou South. Deciding whether to fit this here. | 沙湾古镇 #tbc #anchor | img:oldchina
+16:00-17:30 | TBC — Baomo Garden + Shawan Ancient Town | Shawan, Panyu | ~25 min from Guangzhou South. Deciding whether to fit this here. | 沙湾古镇 #tbc #anchor | img:oldchina | addr:Guangzhou South Railway Station, 133 Nanzhan South Rd, Panyu, Guangzhou | zh:广州市番禺区石壁街道南站南路133号
 
-17:30-18:15 | Check in — hotel near Yongqing Fang | Liwan, Guangzhou |  | 永庆坊
+17:30-18:15 | Check in — hotel near Yongqing Fang | Liwan, Guangzhou |  | 永庆坊 | addr:Yongqing Fang, 99 Enning Rd, Liwan, Guangzhou | zh:广州市荔湾区恩宁路99号
 
-18:30-19:30 | Yongqing Fang | Liwan | Restored old-quarter lanes. | 永庆坊 #anchor  via:walk | img:oldchina
+18:30-19:30 | Yongqing Fang | Liwan | Restored old-quarter lanes. | 永庆坊 #anchor  via:walk | img:oldchina | addr:Yongqing Fang, 99 Enning Rd, Liwan, Guangzhou | zh:广州市荔湾区恩宁路99号
 
-19:30-20:30 | Lizhiwan Canal — lights + dinner | Liwan |  | 荔枝湾 | img:oldchina #anchor  via:walk
+19:30-20:30 | Lizhiwan Canal — lights + dinner | Liwan |  | 荔枝湾 | img:oldchina #anchor  via:walk | addr:Lizhiwan Canal, 94 Longjin West Rd, Liwan, Guangzhou | zh:广州市荔湾区龙津西路94号
 
-21:00-22:30 | Yongqing Fang + Lizhiwan at night | Liwan | The lanes light up — walk it after dinner. | 永庆坊  via:walk | img:oldchina
+21:00-22:30 | Yongqing Fang + Lizhiwan at night | Liwan | The lanes light up — walk it after dinner. | 永庆坊  via:walk | img:oldchina | addr:Yongqing Fang, 99 Enning Rd, Liwan, Guangzhou | zh:广州市荔湾区恩宁路99号
 
 22:30-23:15 | Back to the hotel | Liwan, Guangzhou | via:didi
 
@@ -210,19 +210,19 @@
 
 07:15-07:45 | Wake up | Liwan, Guangzhou | Up and out. | 永庆坊  via:none | img:wakeup
 
-08:30-09:00 | Didi to Zhongda fabric market | Liwan → Haizhu | ~25 min. | 广州中大门 | img:drive  #hop via:didi
+08:30-09:00 | Didi to Zhongda fabric market | Liwan → Haizhu | ~25 min. | 广州中大门 | img:drive  #hop via:didi | addr:Zhongda Gate (Jufeng Textile), 82 Xingang West Rd, Haizhu, Guangzhou | zh:广州市海珠区新港西路82号广州中大门
 
-09:00-10:30 | Jufeng Textile — meeting | Zhongda Gate, 82 Xingang West Rd, 5F, C area 9, Haizhu | Knit-fabric ready-stock showroom. +86 189 2240 8172. Be there for 09:00. | 广州中大门
+09:00-10:30 | Jufeng Textile — meeting | Zhongda Gate, 82 Xingang West Rd, 5F, C area 9, Haizhu | Knit-fabric ready-stock showroom. +86 189 2240 8172. Be there for 09:00. | 广州中大门 | addr:Zhongda Gate (Jufeng Textile), 82 Xingang West Rd, Haizhu, Guangzhou | zh:广州市海珠区新港西路82号广州中大门
 
-10:40-11:00 | To the agent | Zhongda → Kecun | ~10 min by Didi. | 客村  #hop via:didi
+10:40-11:00 | To the agent | Zhongda → Kecun | ~10 min by Didi. | 客村  #hop via:didi | addr:Zhongda Gate (Jufeng Textile), 82 Xingang West Rd, Haizhu, Guangzhou | zh:广州市海珠区新港西路82号广州中大门
 
-11:00-12:30 | Agent meeting | Caizhi Mansion, 448 Guangzhou Ave South, Haizhu | Arrive ~10:50. | 财智大厦
+11:00-12:30 | Agent meeting | Caizhi Mansion, 448 Guangzhou Ave South, Haizhu | Arrive ~10:50. | 财智大厦 | addr:Caizhi Mansion, 448 Guangzhou Ave South, Haizhu, Guangzhou | zh:广州市海珠区广州大道南448号财智大厦
 
 12:30-13:30 | Lunch | Haizhu |  | 客村 | img:chinesefood
 
-14:00-15:30 | Hualin Jade Street | 荔湾华林新街 / 西来正街 | Guangzhou's real jade & curio hub — Grade-A jade down to rough. | 华林玉器街 #vintage
+14:00-15:30 | Hualin Jade Street | 荔湾华林新街 / 西来正街 | Guangzhou's real jade & curio hub — Grade-A jade down to rough. | 华林玉器街 #vintage | addr:Hualin Jade Street, Hualin New St, Liwan, Guangzhou | zh:广州市荔湾区华林新街华林玉器街
 
-16:00-17:30 | Dongshankou vintage cluster | 庙前西街 / 恤孤院路 | The city's 古着 / 中古 boutique quarter — vintage clothing + independent design. | 东山口古着群 #vintage #anchor
+16:00-17:30 | Dongshankou vintage cluster | 庙前西街 / 恤孤院路 | The city's 古着 / 中古 boutique quarter — vintage clothing + independent design. | 东山口古着群 #vintage #anchor | addr:Dongshankou (Miaoqian West St / Xuguyuan Rd), Yuexiu, Guangzhou | zh:广州市越秀区东山口庙前西街/恤孤院路
 
 18:00-19:30 | TBC — evening in Guangzhou | Liwan / Yuexiu | Needs a pick. Canton Tower is parked — re-add it, or Shamian Island as the alternative. | 广州
 
@@ -239,28 +239,28 @@
 
 06:15-07:00 | Leave hotel → Baiyun Airport | Liwan → Guangzhou Baiyun (CAN) | ~50–70 min. 2 h+ before an international flight. | 广州白云国际机场 | img:drive  #hop via:didi
 
-10:15-11:15 | CAN → Singapore | Guangzhou Baiyun → Changi | ~4 h. Through-ticket: bags are checked all the way to Perth, so you stay AIRSIDE in Singapore. All times on this leg are assumed — pin them to your ticket when booked. | gm:Guangzhou Baiyun International Airport | img:fly  #hop via:plane
+10:15-11:15 | CAN → Singapore | Guangzhou Baiyun → Changi | ~4 h. Through-ticket: bags are checked all the way to Perth, so you stay AIRSIDE in Singapore. All times on this leg are assumed — pin them to your ticket when booked. | gm:Guangzhou Baiyun International Airport | img:fly  #hop via:plane | addr:Perth Airport, Terminal 1 (international arrivals) | zh:珀斯机场T1航站楼（国际到达）
 
-14:20-15:00 | Land Changi — stay airside | Singapore Changi | 12-hour stopover, all of it airside. Skip Jewel — it's landside and needs immigration. Airside substitute: ride the T2↔T3 Skytrain past the Rain Vortex. | gm:Singapore Changi Airport  #hop via:plane
+14:20-15:00 | Land Changi — stay airside | Singapore Changi | 12-hour stopover, all of it airside. Skip Jewel — it's landside and needs immigration. Airside substitute: ride the T2↔T3 Skytrain past the Rain Vortex. | gm:Singapore Changi Airport  #hop via:plane | addr:Changi T3, Level 3 transit north (Ambassador lounge, unit 03-15) | zh:新加坡樟宜机场T3中转区3楼（Ambassador 休息室 03-15号）
 
-15:00-15:45 | Shower | Ambassador Transit Hotel lounge, T2 or T3 | Shower-only package ~S$20, the cheapest way to reset after a night flight. Prayer rooms in every terminal, airside, 24 h. | gm:Changi Airport Terminal 3
+15:00-15:45 | Shower | Ambassador Transit Hotel lounge, T2 or T3 | Shower-only package ~S$20, the cheapest way to reset after a night flight. Prayer rooms in every terminal, airside, 24 h. | gm:Changi Airport Terminal 3 | addr:Changi T3, Level 3 transit north, unit 03-15 (next to Movie Theatre) | zh:新加坡樟宜机场T3中转区3楼03-15号（电影院旁）
 
-15:45-16:45 | Halal late lunch | T3 — Encik Tan or Fathima Nasi Lemak (both 24 h, under S$10) | Both airside. T1 also has SG Hawker (Encik Tan + Kaveri, 24 h). | gm:Changi Airport Terminal 3 #halal | img:chinesefood
+15:45-16:45 | Halal late lunch | T3 — Encik Tan or Fathima Nasi Lemak (both 24 h, under S$10) | Both airside. T1 also has SG Hawker (Encik Tan + Kaveri, 24 h). | gm:Changi Airport Terminal 3 #halal | img:chinesefood | addr:Changi T3, Level 2 unit 02-K6 / L3 Singapore Food Street | zh:新加坡樟宜机场T3中转区（02-K6 / 3楼美食街）
 
-17:00-18:00 | Rooftop pool | T1 Aerotel, L3 near gate D40 | Airside pool. Sources conflict on price and hours (~S$17–28; closes around midnight) — check at the desk. Skytrain between terminals. | gm:Changi Airport Terminal 1  via:walk
+17:00-18:00 | Rooftop pool | T1 Aerotel, L3 near gate D40 | Airside pool. Sources conflict on price and hours (~S$17–28; closes around midnight) — check at the desk. Skytrain between terminals. | gm:Changi Airport Terminal 1  via:walk | addr:Changi T1, Level 3 above Gate D40 | zh:新加坡樟宜机场T1中转区3楼D40登机口上方
 
-18:30-19:30 | Halal dinner | T1 — KopiKakis, SG Hawker · T2 — Kaveri |  | gm:Changi Airport Terminal 1 #halal | img:chinesefood  via:walk
+18:30-19:30 | Halal dinner | T1 — KopiKakis, SG Hawker · T2 — Kaveri |  | gm:Changi Airport Terminal 1 #halal | img:chinesefood  via:walk | addr:Changi T1 L3 unit 03-53 / T2 L3 COOK HOUSE | zh:新加坡樟宜机场T1 3楼03-53号 / T2 3楼美食广场
 
-19:30-21:00 | Butterfly Garden, then the free cinema | T3 — Butterfly Garden L2–3 (24 h, free); cinema L3 (24 h, free) | Both free and open round the clock. The cinema sits next to the Ambassador hotel; it closes Thursdays 11:00–16:00 only. | gm:Changi Airport Terminal 3  via:walk
+19:30-21:00 | Butterfly Garden, then the free cinema | T3 — Butterfly Garden L2–3 (24 h, free); cinema L3 (24 h, free) | Both free and open round the clock. The cinema sits next to the Ambassador hotel; it closes Thursdays 11:00–16:00 only. | gm:Changi Airport Terminal 3  via:walk | addr:Changi T3, Butterfly Garden L2-3; Movie Theatre L3 | zh:新加坡樟宜机场T3中转区蝴蝶园2-3楼、3楼电影院
 
-21:00-22:00 | Night routine | Changi transit area | Freshen up and set an alarm — the nap is tonight's sleep. | gm:Singapore Changi Airport  via:none | img:nightroutine
+21:00-22:00 | Night routine | Changi transit area | Freshen up and set an alarm — the nap is tonight's sleep. | gm:Singapore Changi Airport  via:none | img:nightroutine | addr:Changi T3, Level 3 transit north (Ambassador lounge, unit 03-15) | zh:新加坡樟宜机场T3中转区3楼（Ambassador 休息室 03-15号）
 
-22:00-01:30 | Nap — 3½ h | Transit hotel room (Ambassador T3, 6 h block from ~S$171) or a free 24 h snooze lounge | The free lounges are the budget option; a room is the comfortable one. Book the block before you land. | gm:Changi Airport Terminal 3  via:walk
+22:00-01:30 | Nap — 3½ h | Transit hotel room (Ambassador T3, 6 h block from ~S$171) or a free 24 h snooze lounge | The free lounges are the budget option; a room is the comfortable one. Book the block before you land. | gm:Changi Airport Terminal 3  via:walk | addr:Changi T3, Level 3 transit north (Ambassador lounge, unit 03-15) | zh:新加坡樟宜机场T3中转区3楼（Ambassador 休息室 03-15号）
 
 
 == 2026-12-16 | Wed 16 Dec · Changi → Perth | shenzhen
-01:40 | Gate — with buffer | Changi transit area | Leave the nap with ~2 h before boarding, not 45 minutes. | gm:Singapore Changi Airport  #hop via:walk
+01:40 | Gate — with buffer | Changi transit area | Leave the nap with ~2 h before boarding, not 45 minutes. | gm:Singapore Changi Airport  #hop via:walk | addr:Perth Airport, Terminal 1 (international arrivals) | zh:珀斯机场T1航站楼（国际到达）
 
-02:20-03:20 | SIN → Perth | Singapore → Perth | ~5 h. Same time zone as Singapore and China — no clock change. | gm:Singapore Changi Airport | img:fly  #hop via:plane
+02:20-03:20 | SIN → Perth | Singapore → Perth | ~5 h. Same time zone as Singapore and China — no clock change. | gm:Singapore Changi Airport | img:fly  #hop via:plane | addr:Perth Airport, Terminal 1 (international arrivals) | zh:珀斯机场T1航站楼（国际到达）
 
-07:20 | Land Perth | Perth Airport (PER) | Home. | gm:Perth Airport  #hop via:plane
+07:20 | Land Perth | Perth Airport (PER) | Home. | gm:Perth Airport  #hop via:plane | addr:Perth Airport, Terminal 1 (international arrivals) | zh:珀斯机场T1航站楼（国际到达）

@@ -50,6 +50,11 @@ for (const raw of text.split(/\r?\n/)) {
   }
   const img = imt || (f[5] || "").replace(/^img:/i, "").trim();
   if (img) it.img = img;
+  // addr: / zh: pipe fields (may sit anywhere after the image) — free text, so kept as fields not tokens
+  for (const x of f) {
+    if (/^addr:/i.test(x)) it.addr = x.replace(/^addr:/i, "").trim();
+    else if (/^zh:/i.test(x)) it.zh = x.replace(/^zh:/i, "").trim();
+  }
   // coords resolve LAST — it.q / it.gm only exist once the map field is parsed
   const co = COORDS[it.q || it.gm || it.place || it.title || ""];
   if (co && co.length === 2) { it.lat = co[0]; it.lon = co[1]; }
@@ -69,6 +74,8 @@ for (const it of items) {
   if (it.c)     p.push(`c:${q(it.c)}`);
   if (it.gm)    p.push(`gm:${q(it.gm)}`);
   if (it.img)   p.push(`img:${q(it.img)}`);
+  if (it.addr)  p.push(`addr:${q(it.addr)}`);
+  if (it.zh)    p.push(`zh:${q(it.zh)}`);
   if (it.te)    p.push(`te:${q(it.te)}`);
   if (it.via)   p.push(`via:${q(it.via)}`);
   if (it.km !== undefined) p.push(`km:${it.km}`);
