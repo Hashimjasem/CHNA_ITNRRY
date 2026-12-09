@@ -423,8 +423,9 @@ function cardHtml(all, i){
   const dmy = d => { const [y,m,dd] = d.split("-"); return dd+"/"+m+"/"+y.slice(2); };
   const lab = cardLabel(all, i);
   const pct = isNow ? pctThrough(it.t, end, nowMins()) : 0;
-  return `<article class="pcard${isNow?" is-now":""}" data-card="${i}">
-    <div class="pc-img"${img?` style="background-image:url('${img}')"`:""}>${img?"":heroArt(kindOf(it))}</div>
+  return `<article class="pcard${isNow?" is-now":""}" data-card="${i}"${img?` style="background-image:url('${img}')"`:""}>
+    ${img?"":`<div class="pc-art">${heroArt(kindOf(it))}</div>`}
+    <div class="pc-tint"></div>
     <div class="pc-body">
       <div class="pc-lab ${lab.cls}">${esc(lab.text)}</div>
       <h2 class="pc-title">${esc(it.title)}</h2>
@@ -440,7 +441,11 @@ function renderNow(){
   const all = allSorted();
   const n = nowIndex(all, mins, today);
   liveBase = n.base; homeBase = n.base;
-  return `<div class="carousel" id="carousel">` + all.map((it,i)=>cardHtml(all,i)).join("") + `</div>`;
+  /* past stops drop off the carousel entirely — they live in the Full tab */
+  const from = Math.max(0, liveBase);
+  return `<div class="carousel" id="carousel">`
+       + all.slice(from).map((it,k)=>cardHtml(all, from+k)).join("")
+       + `</div>`;
 }
 
 /* tap a card -> a tinted info card in the middle of the page */
@@ -687,8 +692,8 @@ setInterval(tick, 15000);
 /* advance the live stop without yanking a view the user has scrolled */
 setInterval(()=>{
   if(tab !== "now" || nowKey() === lastKey) return;
-  const v = document.getElementById("view");
-  if(v && v.scrollTop > 2) return;
+  const c = document.getElementById("carousel");
+  if(c && c.scrollTop > 2) return;         // the carousel is the scroller, not #view
   paint();
 }, 30000);
 

@@ -92,9 +92,8 @@ body{
     height:100dvh;
     width:calc(100dvh * 393 / 852);
     max-width:100%;
-    border-radius:40px; overflow:hidden;
-    box-shadow:0 44px 110px -44px rgba(0,0,0,.9), 0 0 0 1px rgba(255,255,255,.10),
-               inset 0 1px 0 rgba(255,255,255,.14);
+    overflow:hidden;
+    box-shadow:0 44px 110px -44px rgba(0,0,0,.9);
   }
 }
 
@@ -720,13 +719,18 @@ body.tab-now #view{ overflow:hidden; }
 .carousel{ height:100%; overflow-y:auto; scroll-snap-type:y mandatory; -webkit-overflow-scrolling:touch;
            padding:8px 14px; box-sizing:border-box; }
 .pcard{ scroll-snap-align:start; scroll-snap-stop:always; height:calc(50% - 8px); margin-bottom:8px;
-        border-radius:22px; overflow:hidden; display:flex; flex-direction:column; position:relative;
-        background:rgba(255,255,255,.14); border:1px solid rgba(255,255,255,.2); }
+        border-radius:22px; overflow:hidden; display:flex; flex-direction:column; justify-content:flex-end;
+        position:relative; background-size:cover; background-position:center;
+        background-color:rgba(255,255,255,.14); border:1px solid rgba(255,255,255,.2); }
 .pcard.is-now{ box-shadow:inset 0 0 0 2px rgba(203,251,106,.75); }
-.pc-img{ flex:1 1 auto; min-height:0; background-size:cover; background-position:center;
-         display:flex; align-items:center; justify-content:center; }
-.pc-img svg{ height:50%; aspect-ratio:120/90; width:auto; color:#fff; }
-.pc-body{ flex:0 0 auto; padding:11px 14px 13px; }
+/* the art fallback fills the card when there's no photo */
+.pc-art{ position:absolute; inset:0; z-index:1; display:flex; align-items:center; justify-content:center; }
+.pc-art svg{ flex:0 0 auto; width:min(60vw,240px); height:auto; aspect-ratio:120/90; color:#fff; opacity:.9; }
+/* 50% tint glass over the whole card, so the text stays readable */
+.pc-tint{ position:absolute; inset:0; background:rgba(46,8,42,.5);
+          backdrop-filter:blur(3px); -webkit-backdrop-filter:blur(3px); }
+.pc-body{ position:relative; z-index:2; flex:0 0 auto; padding:12px 15px 14px; color:#fff;
+          background:linear-gradient(to top, rgba(18,2,18,.42), rgba(18,2,18,0)); }
 .pc-lab{ font-size:11px; font-weight:800; letter-spacing:.7px; text-transform:uppercase; opacity:.9; }
 .pc-lab.now{ color:#CBFB6A; } .pc-lab.next{ color:#E0B0FF; }
 .pc-title{ font-size:20px; font-weight:800; line-height:1.12; margin:4px 0 0;
