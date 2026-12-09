@@ -295,7 +295,7 @@ function headInner(all, base, isLive, nowM, which){
       </div>
       <div class="hc-img"${img ? ` style="background-image:url('${img}')"` : ""}>${img ? "" : heroArt(kindOf(it))}</div>
     </div>
-    ${cardRows(it)}`;
+    ${which === "next" ? "" : cardRows(it)}`;
 }
 
 /* the sticky info-centre card: pinned to the top, showing whichever stop the
@@ -304,14 +304,8 @@ function headHtml(all, base, isLive, nowM){
   homeImg = null; homeKind = kindOf(all[base]);
   return `<div class="headwrap">
     <section class="head" data-base="${base}">${headInner(all, base, isLive, nowM, "now")}</section>
+    <section class="head nextcard" id="nextcard">${headInner(all, base+1, false, 0, "next")}</section>
   </div>`;
-}
-
-/* the stop after the Now card — rendered as a full card at the head of the feed */
-function nextCardHtml(all, base){
-  const it = all[base+1];
-  if(!it) return "";
-  return `<section class="head nextcard" data-jump="${base+1}">${headInner(all, base+1, false, 0, "next")}</section>`;
 }
 
 /* ---- travel sits BETWEEN the stops as a mini marker ---- */
@@ -352,7 +346,7 @@ function coordNear(all, start, step){
 
 /* build the feed as tokens so a marker can measure the stops either side of it */
 function feedTokens(all, base, count){
-  const from = base+2, slice = all.slice(from, from+count), tok = [];
+  const from = base+1, slice = all.slice(from, from+count), tok = [];
   let lastD=null, wasMarker=false;
   slice.forEach((it,i)=>{
     const gi = from+i;
@@ -405,7 +399,7 @@ function rowsInner(all, base, count){
   });
 
   // pass 2 — render
-  let html = nextCardHtml(all, base);
+  let html = "";
   tok.forEach(k => {
     if(k.drop) return;
     if(k.t === "seam"){
@@ -418,7 +412,7 @@ function rowsInner(all, base, count){
       <span class="rb-t">${esc(shortRange(k.it.t))}</span>
       <span class="rb-n">${esc(k.it.title)}</span></button>`;
   });
-  if(base+2+count < all.length) html += `<div class="sentinel" id="more"></div>`;
+  if(base+1+count < all.length) html += `<div class="sentinel" id="more"></div>`;
   return html;
 }
 
@@ -458,22 +452,9 @@ function updateCard(base){
   const isLive = base === liveBase;
   const nowM = new Date().getHours()*60 + new Date().getMinutes();
   const head = document.querySelector(".head");
-  if(!head) return;
-  head.dataset.base = base;
-  head.innerHTML = headInner(all, base, isLive, nowM, "now");
-}
-/* when the card advances, the feed shifts too — the "next" card absorbs the row
-   that just passed — so re-render the list and hold the scroll on an anchor row */
-function refreshFeed(base){
-  const rows = document.querySelector(".rows");
-  if(!rows) return;
-  const root = document.getElementById("view");
-  const at = () => rows.querySelector('.rowb[data-jump="'+base+'"]');
-  const before = at(), top = before ? before.getBoundingClientRect().top : null;
-  rows.innerHTML = rowsInner(allSorted(), base, shownCount);
-  const after = at();
-  if(top != null && after) root.scrollTop += (after.getBoundingClientRect().top - top);
-  watchSentinel();
+  const nxt  = document.getElementById("nextcard");
+  if(head){ head.dataset.base = base; head.innerHTML = headInner(all, base, isLive, nowM, "now"); }
+  if(nxt) nxt.innerHTML = headInner(all, base+1, false, 0, "next");
 }
 function onScroll(){
   if(tab !== "now") return;
@@ -482,7 +463,6 @@ function onScroll(){
   if(base === spyBase) return;
   spyBase = base;
   updateCard(base);
-  refreshFeed(base);
 }
 
 /* infinite scroll: grow the window as the sentinel comes into view */
