@@ -80,42 +80,47 @@
 23:45 | Sleep | Sungang, Luohu | Lights out. | 中民时代广场 | img:sleep  via:none | addr:Anting Hotel, Room 1411, 14th Floor, Block A, Zhongmin Times Plaza, Luohu, Shenzhen | zh:广东省深圳市罗湖区中民时代广场A座14楼安廷酒店1411
 
 
-== 2026-12-10 | Thu 10 Dec · Hong Kong #1 (antiques) | shenzhen
-06:00-06:45 | Morning Routine | Luohu hotel, Sungang | Up, washed, out the door. | 中民时代广场  via:none | img:morningroutine | addr:Anting Hotel, Room 1411, 14th Floor, Block A, Zhongmin Times Plaza, Luohu, Shenzhen | zh:广东省深圳市罗湖区中民时代广场A座14楼安廷酒店1411
+== 2026-12-10 | Thu 10 Dec · Hong Kong #1 (vintage & fleas) | shenzhen
 
-05:30-06:00 | Wake up | Luohu hotel, Sungang | Up and out. | 中民时代广场  via:none | img:wakeup | addr:Anting Hotel, Room 1411, 14th Floor, Block A, Zhongmin Times Plaza, Luohu, Shenzhen | zh:广东省深圳市罗湖区中民时代广场A座14楼安廷酒店1411
+09:30-10:15 | Morning routine | Luohu hotel, Sungang | A slow start — no alarm today. | 中民时代广场  via:none | img:morningroutine | addr:Anting Hotel, Room 1411, 14th Floor, Block A, Zhongmin Times Plaza, Luohu, Shenzhen | zh:广东省深圳市罗湖区中民时代广场A座14楼安廷酒店1411
 
-06:45 | Didi to Luohu port | Luohu, Shenzhen | Port open 06:30–24:00. | 罗湖口岸 #hk | img:drive  #hop via:didi
+10:15-10:45 | Breakfast — Yelimiya Liancheng | Chunfeng Rd, Luohu | Halal Xinjiang — baked buns (samsa) and fresh yoghurt. ~2 km from the hotel, ~10 min by Didi. Take the day bags — you go straight to the port from here. If it's shut, the Lanzhou noodle shop on Bao'an South Rd is the closest backup. | 耶丽米娅·清真西域主题餐厅 联城店@shenzhen | img:chinesefood #halal | addr:Yelimiya Liancheng, G/F Liancheng Building, Chunfeng Rd at Wenjin South Rd, Luohu, Shenzhen | zh:深圳市罗湖区春风路与文锦南路交汇处联城联合大厦首层
 
-07:00-07:15 | Buy tickets at Lo Wu | Lo Wu, Shenzhen | Ticket machines and the booth are before the gates — Octopus card or a single journey. | gm:Lo Wu Control Point  via:none | img:traintickets | addr:Lo Wu Control Point, Lo Wu Station, North District, New Territories, HK | zh:香港新界北區羅湖羅湖站（羅湖管制站）
+11:00 | Didi to Luohu port | Luohu, Shenzhen | From the breakfast, ~10 min. Port open 06:30–24:00. | 罗湖口岸 #hk #hop via:didi
 
-07:15-08:15 | Cross into Hong Kong (Lo Wu) | Shenzhen → Hong Kong | ~45–55 min, HK$52.20. Passport only — no visa needed. | gm:Lo Wu Control Point #hk  #hop via:train | addr:Lo Wu Control Point, Lo Wu Station, North District, New Territories, HK | zh:香港新界北區羅湖羅湖站（羅湖管制站）
+11:10-11:30 | Buy tickets at Lo Wu | Lo Wu, Shenzhen | Ticket machines and the booth are before the gates. · Octopus (cheapest for the day): add it to Apple Wallet in the Octopus app, or grab the Tourist card at the counter — covers the MTR, the tram and the return. Lo Wu fares ~HK$52 vs ~HK$55.50 single. · One line rides all the way: East Rail, straight down to Kowloon — no changes. | gm:Lo Wu Control Point #hk | img:traintickets | addr:Lo Wu Control Point, Lo Wu Station, North District, New Territories, HK | zh:香港新界北區羅湖羅湖站（羅湖管制站）
 
-08:30-09:30 | Tsim Sha Tsui | Kowloon | Harbourfront, museums. | gm:Tsim Sha Tsui #hk | addr:Tsim Sha Tsui, Yau Tsim Mong, Kowloon, HK | zh:香港九龍油尖旺區尖沙咀
+11:30-12:30 | Cross into Hong Kong (Lo Wu) | Shenzhen → Hong Kong | Mainland exit first, then Hong Kong arrival — same building, follow the crowd. Passport out and ready for both queues. 40–50 min including the lines. | gm:Lo Wu Control Point #hk #hop via:train | addr:Lo Wu Control Point, Lo Wu Station, North District, New Territories, HK | zh:香港新界北區羅湖羅湖站（羅湖管制站）
 
-09:30 | Star Ferry → Central | TST Pier | The classic crossing; the cheapest harbour cruise there is. | gm:Star Ferry Tsim Sha Tsui #hk  #hop via:ferry | addr:Tsim Sha Tsui, Yau Tsim Mong, Kowloon, HK | zh:香港九龍油尖旺區尖沙咀
+12:30 | Arrive in Hong Kong — Lo Wu | Lo Wu, Hong Kong | No visa needed — Australian passport, 90 days, no forms. Tonight's re-entry to the mainland is a fresh entry, also visa-free (30 days), no paperwork. Keep the passport and your hotel booking handy for both ways. This station is the way home tonight — the port runs to 24:00. | gm:Lo Wu Station #hk | addr:Lo Wu Station, North District, New Territories, HK | zh:香港新界北區羅湖站
 
-10:00-10:40 | Central | Hong Kong Island | Mid-Levels escalator, IFC, harbour views. | gm:Central Hong Kong #hk | addr:Central, Hong Kong Island, HK | zh:香港中環
+12:40 | East Rail — Lo Wu → Mong Kok East | Kowloon | ~40 min straight down, no changes. Out at Mong Kok East — the vintage streets are a short walk. | gm:Mong Kok East Station #hk #hop via:train
 
-10:40-11:00 | IFC mall + harbour view | Central, Hong Kong Island | Roof garden over the harbour. | gm:IFC Mall Hong Kong #hk  via:walk | addr:ifc mall, 8 Finance St, Central, HK | zh:香港中環金融街8號國際金融中心商場
+13:20-14:00 | Vintage bags — Milan Station | Sai Yeung Choi Street South, Mong Kok | Hong Kong's best-known second-hand luxury handbag shop — 20+ years of LV, Chanel, Hermès, pre-owned and new. How to find: the shopfront at 1A–1K Sai Yeung Choi Street South, ground floor — more second-hand shops run along the same street and Fa Yuen St. | 米蘭站@hongkong #vintage #anchor | addr:G/F, 1A-1K Sai Yeung Choi Street South, Mong Kok, Kowloon, HK | zh:香港九龍旺角西洋菜南街1A-1K號地下
 
-11:00-12:30 | Antiques — Hollywood Road + Cat Street | Sheung Wan / Central | THE antique row: 荷李活道 + 摩罗上街 (Cat Street). Curios, jade, old cameras, Mao-era goods. Shops ~11:00–18:00, many shut Sunday. | gm:Hollywood Road Sheung Wan #hk #vintage  via:walk | addr:Central, Hong Kong Island, HK | zh:香港中環
+14:00-14:45 | Lunch — Mong Kok | Mong Kok, Kowloon | The market's the menu: street bites around the stalls. Keep it meat-free to stay easy on halal, or sit down at Bushra — TST Centre, Mody Rd (halal, a short hop south). | gm:Mong Kok #hk | img:chinesefood | addr:Mong Kok, Yau Tsim Mong, Kowloon, HK | zh:香港九龍旺角
 
-13:00-14:00 | Lunch | Sheung Wan |  | gm:Sheung Wan #hk | img:chinesefood  via:walk | addr:Sheung Wan, Central & Western District, Hong Kong Island, HK | zh:香港上環
+14:45-15:30 | Ladies' Market — the flea market | Tung Choi Street, Mong Kok | A kilometre of tarped stalls along Tung Choi Street — bags, jackets, souvenirs, everything. Bargain: open at ~20% under. How to find: the stall rows on Tung Choi Street between Argyle Street and Dundas Street. | 女人街@hongkong #hk | addr:Tung Choi Street, Mong Kok, Kowloon, HK | zh:香港九龍旺角通菜街（女人街）
 
-14:30-16:00 | Mong Kok — vintage + shopping | Kowloon | 古着 boutiques (Fa Yuen St + upstairs shops) plus the Ladies' Market. | gm:Mong Kok #hk #vintage | addr:Mong Kok, Yau Tsim Mong, Kowloon, HK | zh:香港九龍旺角
+15:30 | To Sham Shui Po | Kowloon | Tsuen Wan line, two stops, ~10 min. | #hk #hop via:train
 
-18:00-19:00 | Dinner | Kowloon | Judged on ingredients — halal options in TST / Kowloon. | gm:Mong Kok #hk | img:chinesefood | addr:Mong Kok, Yau Tsim Mong, Kowloon, HK | zh:香港九龍旺角
+15:50-16:50 | Apliu Street — the flea market | Sham Shui Po, Kowloon | The real flea: second-hand electronics, old cameras, watches, coins and radios — street stalls with the better-quality shops behind. How to find: the stall rows line Apliu Street between Nam Cheong Street and Kweilin Street. Test anything electric; bargain hard. | 鴨寮街@hongkong #hk #anchor | addr:Apliu Street, Sham Shui Po, Kowloon, HK | zh:香港九龍深水埗鴨寮街（南昌街—桂林街一段）
 
-19:30 | Return to Shenzhen via Luohu port | Hong Kong → Shenzhen | Port closes 24:00. | 罗湖口岸 #hk  #hop via:train
+16:50 | To Sheung Wan | Hong Kong Island | Tsuen Wan line to Central, ~15 min. | #hk #hop via:train
 
-20:00-21:30 | Late supper | Luohu | Back over the border; eat once you are through. | 罗湖
+17:10-18:10 | Cat Street — the antique flea | Upper Lascar Row, Sheung Wan | The antique flea market: a pedestrian lane of stalls — jade, coins, old cameras, posters, Mao-era odds. How to find: Upper Lascar Row, the lane between Queen's Road Central and Hollywood Road — Hollywood Road above is the serious-shops version. Shops wind down ~18:00. | 摩羅上街@hongkong #hk #anchor | addr:Upper Lascar Row, Sheung Wan, Hong Kong Island, HK | zh:香港上環摩羅上街（貓街）
 
-21:30-22:30 | Back to the hotel | Sungang, Luohu | via:didi | img:hotelshnzn | addr:Anting Hotel, Room 1411, 14th Floor, Block A, Zhongmin Times Plaza, Luohu, Shenzhen | zh:广东省深圳市罗湖区中民时代广场A座14楼安廷酒店1411
+18:10 | Return to Shenzhen via Lo Wu | Hong Kong → Shenzhen | Retrace: Sheung Wan → Admiralty (2 stops), then the East Rail straight to Lo Wu — ~50 min + the crossing. Port runs to 24:00. | gm:Lo Wu Control Point #hk #hop via:train
 
-22:30-23:00 | Night routine | Luohu hotel, Sungang | Wash, pack for tomorrow, bed. | 中民时代广场  via:none | img:nightroutine | addr:Anting Hotel, Room 1411, 14th Floor, Block A, Zhongmin Times Plaza, Luohu, Shenzhen | zh:广东省深圳市罗湖区中民时代广场A座14楼安廷酒店1411
+19:00-19:45 | Cross back through Luohu | Hong Kong → Shenzhen | A fresh mainland entry — passport only, no visa, no paperwork. | 罗湖口岸 #hop via:train
 
-23:00 | Sleep | Sungang, Luohu | Lights out. | 中民时代广场 | img:sleep  via:none | addr:Anting Hotel, Room 1411, 14th Floor, Block A, Zhongmin Times Plaza, Luohu, Shenzhen | zh:广东省深圳市罗湖区中民时代广场A座14楼安廷酒店1411
+19:45-21:15 | Late supper — Luohu | Wenjin Rd, Luohu | Eat once you're through. Shenzhen Muslim Hotel Restaurant (2F, Wenjin South Rd) is the dependable halal kitchen. | 穆斯林宾馆清真餐厅 #halal | img:chinesefood | addr:Shenzhen Muslim Hotel Restaurant, 2F Muslim Hotel, 2013 Wenjin South Rd, Luohu, Shenzhen | zh:深圳市罗湖区文锦南路2013号穆斯林宾馆2楼
+
+21:15-21:45 | Back to the hotel | Sungang, Luohu | via:didi | img:hotelshnzn | addr:Anting Hotel, Room 1411, 14th Floor, Block A, Zhongmin Times Plaza, Luohu, Shenzhen | zh:广东省深圳市罗湖区中民时代广场A座14楼安廷酒店1411
+
+21:45-22:30 | Night routine | Luohu hotel, Sungang | Wash, pack for tomorrow, bed. | 中民时代广场  via:none | img:nightroutine | addr:Anting Hotel, Room 1411, 14th Floor, Block A, Zhongmin Times Plaza, Luohu, Shenzhen | zh:广东省深圳市罗湖区中民时代广场A座14楼安廷酒店1411
+
+22:30 | Sleep | Sungang, Luohu | Lights out. | 中民时代广场 | img:sleep  via:none | addr:Anting Hotel, Room 1411, 14th Floor, Block A, Zhongmin Times Plaza, Luohu, Shenzhen | zh:广东省深圳市罗湖区中民时代广场A座14楼安廷酒店1411
 
 
 == 2026-12-11 | Fri 11 Dec · Lantau: Ngong Ping + Disney | shenzhen

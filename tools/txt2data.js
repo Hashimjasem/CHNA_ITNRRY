@@ -48,7 +48,8 @@ for (const raw of text.split(/\r?\n/)) {
       it.q = q; it.c = c;
     }
   }
-  const img = imt || (f[5] || "").replace(/^img:/i, "").trim();
+  let img = imt || "";
+  if (!img && f[5] && !/^(addr|zh):/i.test(f[5])) img = f[5].replace(/^img:/i, "").trim();
   if (img) it.img = img;
   // addr: / zh: pipe fields (may sit anywhere after the image) — free text, so kept as fields not tokens
   for (const x of f) {
