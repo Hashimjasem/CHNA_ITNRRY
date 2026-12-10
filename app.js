@@ -465,7 +465,6 @@ function infoHtml(it){
       ${rows.length?`<div class="crows">`+rows.map(v=>
         `<div class="cr"><span class="cr-v">${esc(v)}</span>`+
         `<button class="cr-b" data-copy="${esc(v)}" aria-label="Copy">⧉</button></div>`).join("")+`</div>`:""}
-      ${it.q?`<div class="info-links"><a class="info-link" href="https://map.baidu.com/search/${encodeURIComponent(it.q)}" target="_blank" rel="noopener">Baidu Maps ↗</a></div>`:""}
       <button class="info-close" data-info-x>Close</button>
     </div>
   </div>`;
