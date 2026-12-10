@@ -79,13 +79,13 @@ body{
    The phone is the target device. The old desktop "iPhone 16 frame"
    test constraint was removed — the stage simply spans the screen. */
 .stage{
-  /* inset:0 spans the viewport. In iOS standalone the layout viewport can
-     resolve SHORT of the screen (793 of 852 = the safe-area height, the
-     `dvh`-style quirk) — which floats the nav ~59px above the bottom.
-     `lvh` (the large viewport) = the full screen, so the stage stretches
-     back to 852 and the nav lands on the bottom edge. No plain `dvh`. */
+  /* inset:0 spans the shell's REAL viewport. The iOS standalone shell
+     renders the app ~59px short of the physical screen (the 793-of-852
+     quirk) — and vh/lvh stretch PAST that edge, which clips the nav
+     (the cut-off bug). Do NOT add a height here. The shell's bottom
+     strip is color-matched by the html/body background, so it reads
+     as the app's bottom. */
   position:fixed; inset:0; width:100%;
-  height:100vh; height:100lvh;
   overflow:hidden;
   display:flex; flex-direction:column;
 }
@@ -484,7 +484,11 @@ a.btn:active, button.btn:active{ transform:scale(.95); background:#F7DEE6; }
 .app-nav{
   position:relative; z-index:20; flex:0 0 auto;
   display:flex; gap:6px;
-  margin:0 var(--sp) max(8px, calc(var(--safe-bot) - 16px));
+  /* flush at the bottom of the shell's REAL viewport (793px on this device —
+     the shell clips app content 59px short of the screen). The strip below
+     is the shell's own; it's colour-matched to the page, so the pill reads
+     as the bottom-most element. */
+  margin:0 var(--sp) 0;
   padding:7px;
   border-radius:26px;
   background:rgba(255,255,255,.18);
