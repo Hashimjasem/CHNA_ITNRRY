@@ -79,11 +79,13 @@ body{
    The phone is the target device. The old desktop "iPhone 16 frame"
    test constraint was removed — the stage simply spans the screen. */
 .stage{
-  /* inset:0 spans the REAL viewport — deliberately no height here.
-     In iOS standalone `height:100dvh` resolved to roughly the safe-area
-     height, so the shell stopped ~90px short of the bottom and the nav
-     floated above a visible gap. */
+  /* inset:0 spans the viewport. In iOS standalone the layout viewport can
+     resolve SHORT of the screen (793 of 852 = the safe-area height, the
+     `dvh`-style quirk) — which floats the nav ~59px above the bottom.
+     `lvh` (the large viewport) = the full screen, so the stage stretches
+     back to 852 and the nav lands on the bottom edge. No plain `dvh`. */
   position:fixed; inset:0; width:100%;
+  height:100vh; height:100lvh;
   overflow:hidden;
   display:flex; flex-direction:column;
 }
